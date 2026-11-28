@@ -54,8 +54,7 @@ For a passive crystal, `Crystal Load Capacitance` accepts only `6`, `8`, or `10`
 ```
 
 
-(wtp-section)=
-(pico-wtp)=
+(pico-management)=
 ## Pico management
 
 A Pico runs its own saved schedules. Save its management profile in **Setup → Fleet**, then choose it under **Device**. USB management uses interface 4, with Console on 0 and Logging on 6. Interfaces 2/3 are reserved and inert in application images. The optional RFBench image uses them for its bench commands.

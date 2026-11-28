@@ -39,7 +39,7 @@
 Check that the installed transmitter executable lists `--history-observation` in its help. Before enabling observations, verify the station prerequisites provisioned by Wsprry History.
 
 - The local non-login account `wsprry-history-reader` has its own primary group and belongs to `wsprry-history-observe`. Its sole optional extra group is `systemd-journal` where needed for the separate journal read policy.
-- The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of the observer group.
+- The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of `wsprry-history-observe` and `systemd-journal`, and keep journal access with the reader.
 - The standard `wsprrypi.service` runs as root with group `www-data` and umask `0077`. Keep the reader separate from existing service and operator accounts. Only its exact UID may read the observation socket.
 
 1. Run `systemctl cat wsprrypi.service` and identify the effective `ExecStart`. Keep the active executable and all existing arguments. Review saved **Enable on Boot** and **Enable scheduling** before planning the backend restart. Finish any active transmission and make sure the station is safe to restart.

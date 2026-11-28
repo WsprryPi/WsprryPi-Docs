@@ -166,7 +166,7 @@ This endpoint is used for:
 
 ## Pi endpoint and Fleet resources
 
-Paths below are backend paths; browser requests prepend `/wsprrypi`. Existing peer, Host, Origin, request-intent, authority, and revision checks remain required. WTP execution listeners and all generic `/api/control/v1/jobs` routes are retired.
+Paths below are backend paths; browser requests prepend `/wsprrypi`. Existing peer, Host, Origin, request-intent, authority, and revision checks remain required.
 
 - `GET /api/control/v1/host/fleet` and `GET /api/control/v1/host/fleet/operations` read held legacy assignments and durable duties. They do not reconnect or dispatch. Assignment mutations refuse with `migration_required`.
 - `GET /api/control/v1/host/devices` and discovery resources supply management profiles and hints. **Use this device** backend selection is unavailable.
@@ -265,9 +265,11 @@ Engineering mTLS and explicitly supported consumer station/AP management use the
 | `/wsprrypi/api/control/v1/member/configuration` | Coordinated selected-Pico atomic editor; GET context then POST changed known fields with exact member target/revision. |
 | `/wsprrypi/api/control/v1/config` | Read-only current selected-Pico configuration projection; ordinary saves use the coordinated merge editor. |
 
-The coordinated editor uses the current merge update strategy. It preserves Pico-owned settings outside the form and safely refuses unknown configuration fields before mutation. Null password means preserve; arrays replace atomically; explicit false/zero retain their meaning. Ordinary edits are not whole-configuration resets. Schedules-only saves preserve unrelated drafts. These resources configure the selected device; its native scheduler retains execution authority. See the [compatibility contract](https://github.com/WsprryPi/WsprryPi/blob/devel/docs/wtp-configuration-compatibility.md).
+The coordinated editor uses the current merge update strategy. It preserves Pico-owned settings outside the form and safely refuses unknown configuration fields before mutation. Null password means preserve; arrays replace atomically; explicit false/zero retain their meaning. Ordinary edits are not whole-configuration resets. Schedules-only saves preserve unrelated drafts. These resources configure the selected device; its native scheduler retains execution authority.
 
 ### Local Pi device-owned scheduling
+
+For this Pi's immediate output controls, `GET /api/control/v1/host/local-output` reports the local output hold. The protected `POST /api/control/v1/host/local-output/recover` action takes `{"confirmed":true}` and clears the hold only after native output inactivity is confirmed. If output is still unconfirmed, use the local Stop control to retry cleanup before reconciling the hold.
 
 The local target's `/api/control/v1/targets/{device_id}/context` advertises `pi-scheduling` with `activation: next_occurrence`. Read current settings, then save the complete candidate through `PUT .../settings`, retaining its scheduling enable value. Use the returned binding, capability revision, strong `If-Match`, fresh operation ID, and protected browser session. Solar policy may be saved for a safely staged or native target. Local routes do not provide remote Pi pairing or remote administration.
 
@@ -287,4 +289,4 @@ Scheduling on can still be held by Transmit off, ownership, recovery, frequency,
 
 `GET /api/control/v1/host/retirements` reads the local controller's saved assignment identities and retirement states. `POST` records an explicitly reviewed retirement under that document's strong revision. The server assigns assignment IDs; callers cannot supply retirement proof. Accepted or unknown work keeps retirement pending. An exact retained request can recover its result after restart; it does not authorize another retirement or resume the assignment.
 
-These Control/1 operations preserve independent scheduling authority and operation receipts. See the [browser API contract](https://github.com/WsprryPi/WsprryPi/blob/devel/docs/wtp-browser-api.md) for the closed request documents and error handling.
+These Control/1 operations preserve independent scheduling authority and operation receipts. The selected device validates the complete request and returns a receipt for the admitted operation.
