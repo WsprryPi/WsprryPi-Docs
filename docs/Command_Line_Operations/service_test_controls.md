@@ -5,6 +5,9 @@
 - `--no-web`  
   Disable browser listener operation. With the installer’s `--no-web` option, Apache/PHP and the browser service are omitted; the backend and maintenance worker remain available. This does not disable device management transports.
 
+- `--history-observation`\
+  Enable the local observation socket on a supported Linux transmitter backend. The option is off by default. Supply the flag once, without a value. It applies to this process and has no saved setting.
+
 - `-w`, `--web-port <port>`  
   HTTP REST API port (default: 31415).
 
@@ -28,6 +31,48 @@
 
 - `--use-shutdown`, `--no-shutdown`  
   Enable or disable shutdown monitoring.
+
+---
+
+## Configure Wsprry History observations
+
+Check that the installed transmitter executable lists `--history-observation` in its help. Before enabling observations, verify the station prerequisites provisioned by Wsprry History.
+
+- The local non-login account `wsprry-history-reader` has its own primary group and belongs to `wsprry-history-observe`. Its sole optional extra group is `systemd-journal` where needed for the separate journal read policy.
+- The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of the observer group.
+- The standard `wsprrypi.service` runs as root with group `www-data` and umask `0077`. Keep the reader separate from existing service and operator accounts. Only its exact UID may read the observation socket.
+
+1. Run `systemctl cat wsprrypi.service` and identify the effective `ExecStart`. Keep the active executable and all existing arguments. Review saved **Enable on Boot** and **Enable scheduling** before planning the backend restart. Finish any active transmission and make sure the station is safe to restart.
+2. Create or edit the dedicated drop-in. Review existing drop-ins before changing the service.
+
+   ```bash
+   history_dropin_dir=/etc/systemd/system/wsprrypi.service.d
+   sudo mkdir -p "$history_dropin_dir"
+   sudoedit "$history_dropin_dir/60-history-observation.conf"
+   ```
+
+3. Clear the previous `ExecStart` in the drop-in, then set it to the existing command with `--history-observation` appended. This example uses the standard installed backend.
+
+   ```ini
+   [Service]
+   ExecStart=
+   ExecStart=/usr/local/bin/wsprrypi -J \
+     --state-directory \
+     /var/lib/wsprrypi/application-state \
+     --history-observation
+   ```
+
+4. Apply the change during the planned restart. Check the service status, then check that `/run/wsprrypi-observation/producer.sock` exists. The configured Wsprry History reader must also confirm it can connect to the expected backend.
+
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl restart wsprrypi.service
+   systemctl status wsprrypi.service
+   ```
+
+If the socket is absent or the reader cannot connect, use [Wsprry History observation troubleshooting](../Advanced_Operations/configuration_troubleshooting.md#wsprry-history-observations-are-missing). The read-only socket is local to the station. Enabling it leaves the saved transmit and scheduling settings in place.
+
+To disable observations, remove the flag from the override. If this was the only customization, remove the drop-in created for it. Reload systemd and apply the change during a planned backend restart.
 
 ---
 
