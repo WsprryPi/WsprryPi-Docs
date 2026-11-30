@@ -218,6 +218,8 @@ These source instructions do not establish installed-service or Pi/RF qualificat
 
 The candidate station package targets Raspberry Pi OS Bookworm, 64-bit, with Python 3.11 and `python3-venv`. Use the Linux transmitter installer and a compatible WsprryPi executable with the bare `--history-observation` option. Reserve 512 MiB for the queue plus a 1 GiB free-space floor on the station filesystem. The reader and forwarder run locally. The collector and PostgreSQL run on a separate host.
 
+Budget a further 256 MiB for the protected local History database and its SQLite working files. The Pi and its enrolled Picos share this allocation. [Initialize local History](../Command_Line_Operations/service_test_controls.md#initialize-local-history) before starting collection on a previously RAM-only station.
+
 Open `config/history-station.json` in the WsprryPi checkout you will install. From a Wsprry Insights checkout containing the recorded revision, run the manifest’s `build` command exactly as shown. Compare the station artifact’s SHA-256 digest with `sha256` in that manifest. The same file identifies the compatible producer. Copy the station artifact to the Pi. Supply its absolute path during the first installation.
 
 ```sh

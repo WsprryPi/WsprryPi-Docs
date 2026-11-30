@@ -49,3 +49,14 @@ For clock-error measurements, see [Interpreting Test Tone Measurements](../Advan
 - Direct CLI options are transient. Saved service settings use SQLite; listener edits require backend restart. See [Saved Settings and Local Maintenance](saved_settings.md).
 - Some advanced features are CLI-only.
 - Root privileges (`sudo`) are required for RF output.
+
+## Initialize local History
+
+On a Linux transmitting Pi, start the backend with the bare `--history-observation` option. On a new station with no History store, initialize it once while the backend is running.
+
+```sh
+sudo wsprrypi history-enrollment \
+  initialize
+```
+
+A Pi that records only its own transmissions can use this command without a Pico or a UDP log collector. An enrolled Pico shares the local History storage allocation with the Pi. The read-only History socket and the collector forwarding setting have separate roles. [Forward station history](../Install/index.md#forward-station-history)
