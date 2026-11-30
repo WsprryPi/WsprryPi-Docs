@@ -89,9 +89,9 @@ Check the uppercase site locator, ordered millidegree window bounds, decimal CW 
 
 In [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md), distinguish the editable draft from **Saved scheduling** and active application. Save the disabled policy and confirm readback before explicitly enabling it. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
 
-## Wsprry History observations are missing
+## Wsprry Insights observations are missing
 
-Check the transmitting Pi's backend first. Wsprry History observations use a separate socket from the browser and the Logs page. If `--history-observation` is absent from the service command, the socket is expected to be absent.
+Check the transmitting Pi's backend first. Wsprry Insights observations use a separate socket from the browser and the Logs page. If `--history-observation` is absent from the service command, the socket is expected to be absent.
 
 ```bash
 systemctl show wsprrypi.service \
@@ -110,7 +110,7 @@ The directory should be `0750` and the socket `0660`, both owned by root and the
 - `active_listener` means an active or ambiguous endpoint prevented startup. Check for another backend instance before changing any files.
 - `unsupported_role` or `unsupported_platform` means the option requires a supported Linux transmitter backend. For `initialization_failed`, retain the backend journal and service settings for diagnosis.
 
-An unavailable observation socket allows ordinary transmitter operation to continue under the saved policy. A restart clears the volatile replay buffer. If Wsprry History reports a gap after restart or overrun, preserve the gap in collection records and resume from the available observations. Use [the service setup procedure](../Command_Line_Operations/service_test_controls.md#configure-wsprry-history-observations) if correcting the problem requires a planned restart.
+An unavailable observation socket allows ordinary transmitter operation to continue under the saved policy. A backend restart clears the native Pi replay buffer. Enrolled Pico receipts have their own durable store and checkpoint. If Wsprry Insights reports a gap after restart or overrun, preserve the gap in collection records and resume from the available observations. Use [the service setup procedure](../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations) if correcting the problem requires a planned restart.
 
 ## Browser unavailable or saved state cannot open
 

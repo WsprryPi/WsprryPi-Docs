@@ -34,12 +34,12 @@
 
 ---
 
-## Configure Wsprry History observations
+## Configure Wsprry Insights observations
 
-Check that the installed transmitter executable lists `--history-observation` in its help. Before enabling observations, verify the station prerequisites provisioned by Wsprry History.
+Check that the installed transmitter executable lists `--history-observation` in its help. Before enabling observations, verify the station prerequisites provisioned by Wsprry Insights.
 
-- The local non-login account `wsprry-history-reader` has its own primary group and belongs to `wsprry-history-observe`. Its sole optional extra group is `systemd-journal` where needed for the separate journal read policy.
-- The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of `wsprry-history-observe` and `systemd-journal`, and keep journal access with the reader.
+- The local non-login account `wsprry-history-reader` has its own primary group and belongs to `wsprry-history-observe`. The packaged reader runs without journal access.
+- The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of `wsprry-history-observe` and `systemd-journal`.
 - The standard `wsprrypi.service` runs as root with group `www-data` and umask `0077`. Keep the reader separate from existing service and operator accounts. Only its exact UID may read the observation socket.
 
 1. Run `systemctl cat wsprrypi.service` and identify the effective `ExecStart`. Keep the active executable and all existing arguments. Review saved **Enable on Boot** and **Enable scheduling** before planning the backend restart. Finish any active transmission and make sure the station is safe to restart.
@@ -62,7 +62,7 @@ Check that the installed transmitter executable lists `--history-observation` in
      --history-observation
    ```
 
-4. Apply the change during the planned restart. Check the service status, then check that `/run/wsprrypi-observation/producer.sock` exists. The configured Wsprry History reader must also confirm it can connect to the expected backend.
+4. Apply the change during the planned restart. Check the service status, then check that `/run/wsprrypi-observation/producer.sock` exists. The configured Wsprry Insights reader must also confirm it can connect to the expected backend.
 
    ```bash
    sudo systemctl daemon-reload
@@ -70,7 +70,7 @@ Check that the installed transmitter executable lists `--history-observation` in
    systemctl status wsprrypi.service
    ```
 
-If the socket is absent or the reader cannot connect, use [Wsprry History observation troubleshooting](../Advanced_Operations/configuration_troubleshooting.md#wsprry-history-observations-are-missing). The read-only socket is local to the station. Enabling it leaves the saved transmit and scheduling settings in place.
+If the socket is absent or the reader cannot connect, use [Wsprry Insights observation troubleshooting](../Advanced_Operations/configuration_troubleshooting.md#wsprry-insights-observations-are-missing). The read-only socket is local to the station. Enabling it leaves the saved transmit and scheduling settings in place.
 
 To disable observations, remove the flag from the override. If this was the only customization, remove the drop-in created for it. Reload systemd and apply the change during a planned backend restart.
 

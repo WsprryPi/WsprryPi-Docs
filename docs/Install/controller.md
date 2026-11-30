@@ -2,7 +2,7 @@
 
 A controller-only host runs the WsprryPi dashboard and manages other transmitters. Each managed Pi or Pico owns its settings, schedules, and output. The controller needs no station settings or connected RF hardware.
 
-For Wsprry History, enable observations on each eligible Linux transmitter that executes its own transmissions. The controller-only host supplies no local transmission observations. See [transmitter service setup](../Command_Line_Operations/service_test_controls.md#configure-wsprry-history-observations).
+For Wsprry Insights, enable observations on each eligible Linux transmitter host that supplies native observations or enrolled Pico receipts. The controller-only host supplies no local transmission observations. See [transmitter service setup](../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations).
 
 ## Select a bundle
 

@@ -39,7 +39,7 @@ Collection continues when a browser closes or its view is paused. The Pi support
 
 Console remains available while logs are collected. Firmware maintenance releases the Logging interface and reacquires it after the matching device reconnects. A changed device identity is not enrolled automatically. A saved policy remains selectable so it can be disabled after removing its Fleet profile.
 
-Pico USB logging supplies diagnostic journal records. Wsprry History completion coverage for Pico transmissions is planned separately.
+Pico USB logging supplies diagnostic journal records. An enrolled Pico sends its completion records over Station Wi-Fi to the Pi’s receipt store. Wsprry Insights reads those receipts through the observation socket.
 
 ## Missing or interrupted logs
 
@@ -92,7 +92,7 @@ Disable export and network collection independently, save, and check the display
 
 The log page reads the Pi's systemd journal. Retention follows the host's journald configuration. Network imports use the real `wsprrypi-log.service` journal unit. They share the host journal's storage and retention budget, so enabling a collector increases competition with other history. Queues are volatile; journald is the durable history. Collector kernel drops, application drops, and journald rate-limit drops are separate.
 
-Wsprry History uses a separate, opt-in observation socket for finite transmissions executed locally by a Pi. Its recent observations are held in a bounded memory buffer. A backend restart clears that buffer, and a slow or disconnected reader can miss records. Longer journal retention cannot recover those observations. A completed observation reflects confirmed execution and cleanup. Ambiguous failures are recorded as unknown. An empty observation history leaves transmission coverage uncertain. See [Wsprry History service setup](../../Command_Line_Operations/service_test_controls.md#configure-wsprry-history-observations).
+Wsprry Insights uses a separate, opt-in observation socket for finite transmissions executed locally by a Pi. The backend holds recent native Pi observations in a bounded memory buffer. A backend restart clears that buffer, and a slow or disconnected reader can miss records. Longer journal retention cannot recover those observations. A completed observation reflects confirmed execution and cleanup. Ambiguous failures are recorded as unknown. An empty observation history leaves transmission coverage uncertain. See [Wsprry Insights service setup](../../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations).
 
 Use `journalctl -u wsprrypi.service -u wsprrypi-log.service` on the Pi to inspect available records from both units. Available boots depend on the host's storage and retention settings; inspect them with:
 
