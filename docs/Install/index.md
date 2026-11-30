@@ -213,3 +213,19 @@ The installer admits private application state, imports an existing INI once, an
 If a state transition is established or incomplete, a failed update retains the compatible new executable and prior recovery assets and withholds automatic service restart. Correct the reported error before rerunning the installer. If first state admission was interrupted, [resume its original operation](../Command_Line_Operations/saved_settings.md#resume-interrupted-initial-state-admission) first; the installer does not automatically resume an incomplete existing root. Do not replace it with an older INI-writing executable or remove private state to force initialization. The older version-specific rollback instructions do not apply after this transition.
 
 These source instructions do not establish installed-service or Pi/RF qualification of an unpublished build. Use the intended release's installation instructions and qualification status when it is published.
+
+## Forward station history
+
+The candidate station package targets Raspberry Pi OS Bookworm, 64-bit, with Python 3.11 and `python3-venv`. Use the Linux transmitter installer and a compatible WsprryPi executable with the bare `--history-observation` option. Reserve 512 MiB for the queue plus a 1 GiB free-space floor on the station filesystem. The reader and forwarder run locally. The collector and PostgreSQL run on a separate host.
+
+Build the pinned Wsprry Insights revision with `python3 packaging/build.py --revision HEAD --output /tmp/insights-packages`. The WsprryPi installer's `config/history-station.json` records the revision, file name, expected SHA-256 digest, and compatible producer. Copy the station artifact to the Pi. Supply its absolute path during the first installation.
+
+```sh
+sudo env HISTORY_STATION_ARTIFACT=/root/wsprry-history-station-0.1.0.pyz \
+  bash scripts/install.sh --forward-station-history
+sudo /opt/wsprry-history/bin/python -m wsprry_history.install_status
+```
+
+**Forward station history** defaults to off. The interactive installer accepts the same choice. Unattended reruns keep the saved choice and reuse the cached artifact. Opt-in provisions the dedicated accounts and appends the observation flag to the selected backend command. The reader and forwarder wait for enrollment, including after reboot. Pending status lists missing local inputs without opening a queue. Once enrolled, check the forwarder’s queue status for the last durable central acceptance.
+
+Follow [Enroll a station](https://github.com/WsprryPi/Wsprry-Insights/blob/main/docs/transmission.md#enroll-a-station) to configure the verified Pi identity, the collector endpoint, trust, and the credential. An attached Pico requires its own explicit assignment under that Pi. A collector outage leaves queued observations and both source checkpoints on the Pi. Rerun the installer with `--no-forward-station-history` to stop both services and remove installer-managed activation. The queue, trust, credentials, and assignments remain available for later opt-in. If an administrator supplied the observation override, review it before changing the saved choice.
