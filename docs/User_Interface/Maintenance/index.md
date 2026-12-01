@@ -34,9 +34,11 @@ If a controller-access change is unconfirmed, use **Check saved result**. Refres
 
 Use **Repair current configuration** to repair supported saved settings through the backend. It retains valid values and fills missing or invalid values from current defaults. Review all settings afterward. Repair does not replace a database file, erase established authority/history, or bypass a storage or recovery hold.
 
+On a Pi 5 with RP1 support, Repair keeps a valid onboard GPIO4 or GPIO20 selection. If Si5351 is the saved backend, Repair keeps Si5351 selected.
+
 ## Reset to Stock
 
-**Reset to defaults** asks for confirmation before replacing supported local configuration values with defaults through the owning backend. Reconfigure station and hardware preferences before transmitting. Reset retains established scheduling and ownership history; it cannot repair a missing or corrupt established database or clear output uncertainty.
+**Reset to defaults** asks for confirmation before replacing the saved local configuration with the installed defaults. On a Pi 5 with RP1 support, this selects onboard RP1 output on GPIO4 and sets **Transmit** to off, even if GPIO20 or Si5351 was previously selected. Review the station and hardware settings before transmitting. Reset retains established scheduling and ownership history; it cannot repair a missing or corrupt established database or clear output uncertainty.
 
 ## Backup and restore
 

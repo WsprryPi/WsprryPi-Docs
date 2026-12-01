@@ -20,7 +20,10 @@ Use the **RF Output Path** switch to choose between GPIO and Si5351. The switch 
 
 If saved transmitter settings prevent startup, **Setup** shows **Recover saved settings**. Transmission controls remain unavailable until startup is verified. The displayed values are an unconfirmed draft. Opening the page or editing a field does not save anything.
 
-Correct the reported values, then choose **Save corrected settings**. Choose **Repair missing settings** to retain compatible saved values and fill missing settings from the installed defaults. **Restore default settings** requires a separate confirmation and replaces the saved settings. Review the station, output, and enable-on-boot settings before saving. After a valid save, normal startup resumes using the saved enable-on-boot policy.
+Correct the reported values, then choose **Save corrected settings**. Review the station, output, and enable-on-boot settings before saving. After a valid save, normal startup resumes using the saved enable-on-boot policy.
+
+- **Repair missing settings** keeps compatible saved values and fills missing settings from the installed defaults. On a Pi 5 with RP1 support, this preserves the saved onboard pin (GPIO4 or GPIO20) or an explicit Si5351 selection.
+- **Restore default settings** opens a separate **Confirm restore defaults** button. Confirming replaces the saved settings and unsaved recovery edits with the installed defaults. On a Pi 5 with RP1 support, the saved output becomes onboard RP1 on GPIO4 with **Transmit** off.
 
 Recovery remains restricted to eligible local-network clients even when **Network Safety** is saved as Off. Saving retains that preference. Recovery access does not enable the other protected management controls while it is Off.
 
@@ -41,6 +44,8 @@ The output controls select the transmit pin and drive; frequency calibration is 
 ### Transmit Pin
 
 GPIO4 and GPIO20 are the supported direct RF output choices. The selected pin is reserved by the GPIO backend even when transmission is disabled, because WsprryPi must retain ownership of the configured RF path for startup and safe-state handling.
+
+On a Pi 5 with RP1 support, the first validated startup after an upgrade keeps the saved GPIO4 or GPIO20 selection and the saved **Transmit** setting when it converts an older `gpio` backend to `rp1-gpclk`. For example, a station configured for GPIO20 with transmission off comes back with GPIO20 selected and transmission still off.
 
 On Pi 5, the route panel distinguishes **Requested** from **Active**. Selecting the other pin or None creates a draft; it does not autosave or redirect committed work. When the transmitter is completely idle, choose **Switch route** for GPIO4 or GPIO20. Choose **Remove route** for None. Choose **Cancel** to restore the persisted selection without changing the Pi.
 

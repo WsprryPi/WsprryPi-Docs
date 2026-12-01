@@ -16,6 +16,8 @@ By default, `REMOVE_RP1_GPCLK_DKMS=auto` removes the attributable provider insta
 
 If installation or required cleanup fails, preserve the error and recovery files. Do not delete ownership records to bypass a refusal.
 
+On a Pi 5 with RP1 support, the first startup that validates an older onboard GPIO configuration changes the saved backend from `gpio` to `rp1-gpclk`. It keeps the selected transmit pin (GPIO4 or GPIO20) and the saved **Transmit** setting. An explicit Si5351 selection stays selected. To check which GPIO route the provider is using, see **Active** in the [Transmit Pin panel](../User_Interface/Setup/Transmitter/index.md#transmit-pin).
+
 Application startup recovery applies only when the saved transmit backend is `rp1-gpclk`. Other backends do not require RP1 restoration support in the application executable or depend on provider recovery records. RP1 recovery does not change their saved transmit or boot settings.
 
 For RP1 operation, startup still requires an application executable with RP1 recovery support. If provider validation fails, an application with the required support can start idle for diagnostics. This does not authorize route restoration or output. An executable without the required recovery support is refused. See [development startup and recovery](../Install/beta7.md#startup-and-recovery-after-a-failed-update) for the limits of executable recovery after a failed installation.
