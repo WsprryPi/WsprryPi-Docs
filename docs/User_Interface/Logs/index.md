@@ -39,6 +39,8 @@ Collection continues when a browser closes or its view is paused. The Pi support
 
 Console remains available while logs are collected. Firmware maintenance releases the Logging interface and reacquires it after the matching device reconnects. A changed device identity is not enrolled automatically. A saved policy remains selectable so it can be disabled after removing its Fleet profile.
 
+Pico USB logging supplies diagnostic journal records. An enrolled Pico sends its completion records over Station Wi-Fi to the Pi’s receipt store. Wsprry Insights reads those receipts through the observation socket.
+
 ## Missing or interrupted logs
 
 - **Firmware logging disabled:** read the Pico's settings and enable export. Enable collection on this Pi separately.
@@ -89,6 +91,8 @@ Disable export and network collection independently, save, and check the display
 ## Journal history and retention
 
 The log page reads the Pi's systemd journal. Retention follows the host's journald configuration. Network imports use the real `wsprrypi-log.service` journal unit. They share the host journal's storage and retention budget, so enabling a collector increases competition with other history. Queues are volatile; journald is the durable history. Collector kernel drops, application drops, and journald rate-limit drops are separate.
+
+Wsprry Insights reads Pi transmission observations and enrolled Pico receipts through a separate, opt-in socket. Committed publications survive backend restarts in the local SQLite History store. A reader that falls behind the retained window can miss publications regardless of journal retention. [History retention and reader gaps](../../Advanced_Operations/configuration_troubleshooting.md#history-is-unavailable-or-a-reader-reports-a-gap)
 
 Use `journalctl -u wsprrypi.service -u wsprrypi-log.service` on the Pi to inspect available records from both units. Available boots depend on the host's storage and retention settings; inspect them with:
 

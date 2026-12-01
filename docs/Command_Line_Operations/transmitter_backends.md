@@ -114,12 +114,7 @@ Levels 1–4 select retained 2/4/6/8 mA drive, not calibrated RF power. Discover
   Select output clock. This option is not exposed in the Web UI.
 
 
-(pico-wtp-backend)=
+(pico-native-schedules)=
 ## Pico management and native schedules
 
-`--backend wtp` is retired. A Pico is managed through Fleet or its own browser and runs its own saved schedule. Choose a native backend for transmissions produced by this Pi. Neither a missing device nor a failed legacy connection selects a different output automatically.
-
-(pi-wtp-server-capability)=
-## Retired inbound execution
-
-The Pi exposes no WTP listener or `_wtp._tcp` advertisement. Device-owned recurrence, local stop, management pairing, and recovery use the selected device’s native management controls.
+A Pico runs its own saved schedule. Manage it through Fleet or its own browser and choose a native backend for transmissions produced by this Pi. Device-owned recurrence, local stop, management pairing, and recovery use the selected device’s native management controls.

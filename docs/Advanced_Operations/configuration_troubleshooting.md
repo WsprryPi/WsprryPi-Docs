@@ -89,6 +89,29 @@ Check the uppercase site locator, ordered millidegree window bounds, decimal CW 
 
 In [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md), distinguish the editable draft from **Saved scheduling** and active application. Save the disabled policy and confirm readback before explicitly enabling it. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
 
+## Wsprry Insights observations are missing
+
+Check the transmitting Pi's backend first. Wsprry Insights observations use a separate socket from the browser and the Logs page. If `--history-observation` is absent from the service command, the socket is expected to be absent.
+
+```bash
+systemctl show wsprrypi.service \
+  -p ExecStart -p User -p Group -p UMask
+sudo journalctl -b -u wsprrypi.service \
+  --grep='History observation unavailable'
+stat -c '%F %a %U:%G %n' \
+  /run/wsprrypi-observation \
+  /run/wsprrypi-observation/producer.sock
+```
+
+The directory should be `0750` and the socket `0660`, both owned by root and the `wsprry-history-observe` group. The reader verifies that the connected backend is running as UID 0. The backend accepts only the configured reader's UID. A group member or an administrator testing under a different UID cannot stand in for that reader.
+
+- `missing_identity` or `principal_conflict` means the station's accounts or groups are missing or invalid. Review the reader and forwarder prerequisites with the station administrator. The backend reads account identities at startup.
+- `unsafe_path` means the backend rejected the socket path, ownership, mode, ACL, or service umask. Preserve the reported state and check the owning service. Keep the expected root owner, group, and permissions.
+- `active_listener` means an active or ambiguous endpoint prevented startup. Check for another backend instance before changing any files.
+- `unsupported_role` or `unsupported_platform` means the option requires a supported Linux transmitter backend. For `initialization_failed`, retain the backend journal and service settings for diagnosis.
+
+If the socket is available but publications are missing, check the local History store and the reader’s checkpoint. [History is unavailable or a reader reports a gap](#history-is-unavailable-or-a-reader-reports-a-gap)
+
 ## Browser unavailable or saved state cannot open
 
 For a controller-only host, start with the [platform service and log checks](../Install/controller.md#local-command-and-service-paths).

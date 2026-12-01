@@ -202,6 +202,12 @@ On Raspberry Pi 5-family systems, the WsprryPi installer installs and validates 
 
 The installer packages the separate unprivileged UDP logging worker with the application and UI. New installations leave export and listening disabled. Enabling it requires working journald access and enforceable memory/PID cgroup controllers. Read the local installation state in **Logs → Logging on this Pi** before configuring it. The [Logs guide](../User_Interface/Logs/index.md#receive-udp-logs-on-this-pi) covers explicit bind/peer setup, plaintext trust, forwarding, service removal, retained policies and journal storage pressure.
 
+## Optional Wsprry Insights observations
+
+Each participating Linux transmitter supplies its own observations, including a Pi managed from another host. With Pico receipt collection enabled, the same read-only socket exposes receipts from enrolled Picos. Committed Pi publications and Pico receipts share the local SQLite History store and survive a backend restart. Reading or forwarding a publication leaves it subject to the station’s retention policy.
+
+For station account provisioning, enrollment, and retention limits, see [Forward station history](#forward-station-history). For local collection with an administrator-managed backend, see [Configure Wsprry Insights observations](../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations).
+
 ## SQLite source installations
 
 The SQLite implementation installs `wsprrypi.service` (backend), `wsprrypi-web.service` (browser HTTP/WebSocket process), and independent `wsprrypi-maintenance.service` (backup/recovery worker). Apache/PHP continues to serve the existing UI and proxy URLs. The browser service is part of WsprryPi, not an Apache module. See [System Internals](../Internals/index.md) for paths and data flow.

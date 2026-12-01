@@ -19,7 +19,7 @@ Follow the Pico manual’s installation and hardware checks before enabling a sc
 
 - **USB**: attach the Pico to the Pi running WsprryPi. Management and time use interface 4; Console remains on 0 and Logging on 6. Interfaces 2/3 are reserved and inert in application firmware. RFBench uses that allocation only for its independent bench commands.
 - **Consumer Wi-Fi (encrypted)**: use the Pico’s reachable hostname or address, its full device ID, and its password. Management uses HTTP port 80 with the existing encrypted Consumer-Radio channel.
-- **Engineering HTTPS**: use explicitly provisioned certificates, server identity, and management port. Certificate and hostname verification remain mandatory. There is no WTP port, WTP ALPN, or automatic carrier fallback.
+- **Engineering HTTPS**: use explicitly provisioned certificates, server identity, and management port. Certificate and hostname verification remain mandatory. The profile uses the specified management port and carrier for each connection.
 
 ## Pico browser controls
 
@@ -30,7 +30,7 @@ The Pico’s own browser configures its native schedules and provides native sto
 
 ### Attached USB Pico
 
-Open **Setup → Fleet**, select the attached Pico, read its identity, and compare the full device ID and USB serial. Save the named profile. Direct management discovery does not require a WTP sibling interface.
+Open **Setup → Fleet**, select the attached Pico, read its identity, and compare the full device ID and USB serial. Save the named profile.
 
 ### Nearby network Pico
 
