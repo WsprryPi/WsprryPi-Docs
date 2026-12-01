@@ -204,9 +204,9 @@ The installer packages the separate unprivileged UDP logging worker with the app
 
 ## Optional Wsprry Insights observations
 
-On a Linux transmitter, a WsprryPi build that lists `--history-observation` in its help can supply a read-only record of finite transmissions executed by that Pi. The installer leaves this option off. Each participating Pi provides its own observations, including a Pi managed from another host. On a Pi with an enrolled Pico and receipt collection enabled, the same socket also exposes durable Pico receipts. The trial store holds 2,048 completion and gap receipts per Pico. Reading or forwarding a receipt leaves it in the store. Sustained collection beyond that limit still requires qualification.
+Each participating Linux transmitter supplies its own observations, including a Pi managed from another host. With Pico receipt collection enabled, the same read-only socket exposes receipts from enrolled Picos. Committed Pi publications and Pico receipts share the local SQLite History store and survive a backend restart. Reading or forwarding a publication leaves it subject to the station’s retention policy.
 
-Wsprry Insights owns the station reader, account provisioning, and collection. Once those prerequisites are in place, [configure the WsprryPi service](../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations).
+For station account provisioning, enrollment, and retention limits, see [Forward station history](#forward-station-history). For local collection with an administrator-managed backend, see [Configure Wsprry Insights observations](../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations).
 
 ## SQLite source installations
 
@@ -219,3 +219,23 @@ The installer admits private application state, imports an existing INI once, an
 If a state transition is established or incomplete, a failed update retains the compatible new executable and prior recovery assets and withholds automatic service restart. Correct the reported error before rerunning the installer. If first state admission was interrupted, [resume its original operation](../Command_Line_Operations/saved_settings.md#resume-interrupted-initial-state-admission) first; the installer does not automatically resume an incomplete existing root. Do not replace it with an older INI-writing executable or remove private state to force initialization. The older version-specific rollback instructions do not apply after this transition.
 
 These source instructions do not establish installed-service or Pi/RF qualification of an unpublished build. Use the intended release's installation instructions and qualification status when it is published.
+
+## Forward station history
+
+Use 64-bit Raspberry Pi OS Bookworm or Trixie with the distribution’s Python 3 and `python3-venv` for the Insights station package. Use the Linux transmitter installer and a compatible WsprryPi executable with the bare `--history-observation` option. Reserve 512 MiB for the queue plus a 1 GiB free-space floor on the station filesystem. The reader and forwarder run locally. The collector and PostgreSQL run on a separate host.
+
+Budget a further 256 MiB for the protected local History database and its SQLite working files. The Pi and its enrolled Picos share this allocation. The Pi retains publications for seven days of trusted elapsed time when space permits. Under space pressure it expires the oldest publications first, including younger ones. [Initialize local History](../Command_Line_Operations/service_test_controls.md#initialize-local-history) before starting collection on a previously RAM-only station.
+
+Open `config/history-station.json` in the WsprryPi checkout you will install. From a Wsprry Insights checkout containing the recorded revision, run the manifest’s `build` command exactly as shown. Compare the station artifact’s SHA-256 digest with `sha256` in that manifest. The same file identifies the compatible producer. Copy the station artifact to the Pi. Supply its absolute path during the first installation.
+
+```sh
+sudo env HISTORY_STATION_ARTIFACT=/root/wsprry-history-station-0.1.0.pyz \
+  bash scripts/install.sh
+sudo /opt/wsprry-history/bin/python -I -m wsprry_history.station_control status
+```
+
+When upgrading from the previous History reader, stop old capture and let the existing forwarder deliver every queued item to the previous collector. Verify the queue has drained and the collector has acknowledged the deliveries before switching the collector, station package, and producer. If the collector is offline, retain the queue and resume the drain when it returns. Supply the matching station archive when upgrading an enabled station.
+
+A fresh station starts with forwarding off. Supplying the archive provisions the station accounts and services. The installer runs without a forwarding question. An ordinary WsprryPi rerun retains the saved choice, including an enabled station awaiting enrollment. Existing unattended installations can still use `--forward-station-history` and `--no-forward-station-history`. The station control reports enrollment, worker state, and the last recorded durable collector acknowledgment.
+
+Follow [Enroll a station](https://github.com/WsprryPi/Wsprry-Insights/blob/main/docs/transmission.md#enroll-a-station) to configure the verified Pi identity, the collector endpoint, trust, and the credential. An attached Pico requires its own explicit assignment under that Pi. A collector outage leaves queued observations and both source checkpoints on the Pi. Use [Wsprry Insights in Setup](../User_Interface/Setup/index.md#wsprry-insights) to read station status, enable or disable forwarding, or move a station to a different collector. For unattended installation, use `--forward-station-history` to enable an enrolled station or `--no-forward-station-history` to stop forwarding and remove installer-managed activation. The queue, trust, credentials, and assignments remain available for later opt-in. An administrator-owned observation override stays in place on opt-out. The station services still stop.

@@ -110,7 +110,7 @@ The directory should be `0750` and the socket `0660`, both owned by root and the
 - `active_listener` means an active or ambiguous endpoint prevented startup. Check for another backend instance before changing any files.
 - `unsupported_role` or `unsupported_platform` means the option requires a supported Linux transmitter backend. For `initialization_failed`, retain the backend journal and service settings for diagnosis.
 
-An unavailable observation socket allows ordinary transmitter operation to continue under the saved policy. A backend restart clears the native Pi replay buffer. Enrolled Pico receipts have their own durable store and checkpoint. If Wsprry Insights reports a gap after restart or overrun, preserve the gap in collection records and resume from the available observations. Use [the service setup procedure](../Command_Line_Operations/service_test_controls.md#configure-wsprry-insights-observations) if correcting the problem requires a planned restart.
+If the socket is available but publications are missing, check the local History store and the reader’s checkpoint. [History is unavailable or a reader reports a gap](#history-is-unavailable-or-a-reader-reports-a-gap)
 
 ## Browser unavailable or saved state cannot open
 
@@ -130,3 +130,9 @@ If the established SQLite state is missing, corrupt, or held, preserve the appli
 For an interrupted restore, select the existing job under **Recent backup or restore** and use **Refresh results**. After correcting the reported condition, **Recover this restore** resumes a confirmed held job. The [local maintenance commands](../Command_Line_Operations/saved_settings.md#backup-and-restore-from-a-local-terminal) provide status and resume if browser access is unavailable. Do not cancel a confirmed job as an upload or repeat confirmation after a lost reply.
 
 For an installer interruption during first state admission, use [Resume interrupted initial state admission](../Command_Line_Operations/saved_settings.md#resume-interrupted-initial-state-admission). This resumes the original admitted migration or initialization while the backend is stopped; it does not replace corrupt established state or resume a restore job.
+
+## History is unavailable or a reader reports a gap
+
+Check that the Linux transmitter backend has the bare `--history-observation` option and that the station has initialized its local History store. Keep the protected store and its incarnation file together. A missing database beside an existing incarnation file, an identity mismatch, unsafe permissions, or an interrupted initialization requires recovery. Preserve the files and the backend journal. Restoring an old signing key could reactivate a retired Pico assignment. Keep Pico ingress fenced during recovery. [Initialize local History](../Command_Line_Operations/service_test_controls.md#initialize-local-history)
+
+A reader that falls behind the retained window reports how many committed publications it missed. A publication can describe a start, terminal, Gap, or change of authority. The missed transmission count therefore remains unknown. A source-window gap, a Pico-reported Gap, and loss from the station forwarding queue identify different points where information became unavailable.
