@@ -4,11 +4,9 @@
 The saved-settings, separate browser service, and backup/restore procedures apply to builds that support SQLite state. Check the installed executable's help for these commands, and follow the installation instructions for that version.
 :::
 
-For the pinned RC.1 prerelease, see [RC.1 installation](rc1.md). For the development channel, see [Development installation](beta7.md). The normal installation commands below retain the stable channel.
+For a first local station, check [What you need](../requirements.md), review the prerequisites and system changes below, then follow [Install WsprryPi](#install-wspr) for the stable channel. After installation, continue with [Your first WSPR transmission](../first_transmission.md).
 
-For a host that manages remote Pi and Pico transmitters without local output, use the [controller-only installation guide](controller.md).
-
-Before installing, check [What you need](../requirements.md). After installation, continue with [Your first WSPR transmission](../first_transmission.md).
+For a development build, use [Development installation](beta7.md). For the pinned prerelease, use [RC.1 installation](rc1.md). For a host that manages remote transmitters without local output, use [Install a Controller-Only Host](controller.md).
 
 ## Gather Hardware
 

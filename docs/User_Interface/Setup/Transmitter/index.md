@@ -4,13 +4,11 @@ Choose **Device** beside the tabs first. **This Pi** retains the local backend s
 
 A paired Pi uses the same tabs with its own explicit **Read saved settings** and **Save this Pi’s settings** controls. Read its settings and verify its identity before editing output, calibration, or band GPIO values. The selected Pi’s draft stays separate from local autosave. A Pico attached to a managed Pi uses that Pi’s existing connection automatically; selecting it does not switch this controller’s output. See [Choose and edit a device](../index.md#choose-and-edit-a-device) for saved-result recovery and retained drafts.
 
-![Selected Pico transmitter settings](pico-transmitter.png)
-
-![Transmitter controls showing GPIO selection and frequency calibration](transmitter.jpg)
-
-The Transmitter tab on the Signal Setup page contains settings related to the active output hardware path and transmission behavior.
+Open **Setup → Transmitter**. For a local output, choose **This Pi** under **Device**.
 
 Use the **RF Output Path** switch to choose between GPIO and Si5351. The switch shows GPIO on the left and Si5351 on the right; switch it off for GPIO or on for Si5351. The same RF Output panel then shows only the settings for that hardware. On wide screens, those controls share one row. On smaller screens, they wrap or stack without changing their order.
+
+![This Pi selected on the Transmitter tab, with GPIO selected for RF Output Path and the local GPIO controls visible](transmitter.jpg)
 
 - **GPIO** - Available on earlier Raspberry Pi models and on Pi 5 when the installer-managed RP1 GPCLK provider and selected route are eligible.
 - **Si5351** - If detected, the Si5351 may be used on any supported Raspberry Pi.
@@ -90,7 +88,7 @@ Serial identity includes VID/PID. Without a serial, selection is tied to the hos
 
 ### I2C Address
 
-Selecting Si5351 or loading it as the active backend requests fresh inventory after the saved bus/address is populated. Stable-identity selection probes only the selected address. If it does not respond, choose the board's fitted address from **I2C Address** to check that address explicitly. The control remains editable after a failed check; a single-address result does not describe the whole range. Valid address changes use the form's normal autosave. For a generic numeric bus, WsprryPi checks only `0x60` through `0x6F`. Ordinary configuration and status reads use cached observations; they do not scan an inactive Si5351 merely to fill the form.
+Selecting Si5351 or loading it as the active backend requests fresh inventory after the saved bus/address is populated. Stable-identity selection probes only the selected address. If the selected address does not respond, choose the board's fitted address under **I2C Address** to check it. The control remains editable after a failed check; a single-address result does not describe the whole range. Valid address changes use the form's normal autosave. For a generic numeric bus, WsprryPi checks only `0x60` through `0x6F`. Ordinary configuration and status reads use cached observations; they do not scan an inactive Si5351 merely to fill the form.
 
 The scan has a two-second deadline plus at most 25 ms of cleanup attempts. Unchecked, checking, busy, timeout/error, and confirmed no compatible response are distinct states. Busy or failed discovery keeps the saved address visible as **unconfirmed**; timeout does not mean missing hardware. A completed scan that does not find the saved address requires an explicit detected selection.
 
@@ -227,7 +225,7 @@ Disable the Pico's own schedule and resolve pending, owned, or active work befor
 
 ### Shared Pico member resources
 
-The recurrence summary shows **WSPR dial** in Hz, or **not configured** when unset. Standalone WSPR centers its four tones 1,500 Hz above the saved dial, without random placement. Fleet WSPR assignment inputs are absolute RF centers.
+The recurrence summary shows **WSPR dial** in Hz, or **not configured** when unset. Standalone WSPR centers its four tones 1,500 Hz above the saved dial, without random placement.
 
 **Load member resources** reads application, station, saved/active hardware, recurrence, and supported pin choices as one reconciled observation. Confirm the device, boot, carrier, and observation time. Application/recurrence observations are read-only here; prepared jobs and standalone schedules keep their own authority and workflow.
 
@@ -245,7 +243,7 @@ In **Signal Setup**, under **Standalone station defaults**, use **Save station p
 
 Edit **Callsign**, **Locator**, and **Reported WSPR power (dBm)**, then choose **Save valid station fields**. Each field reports whether it was saved, cleared, or invalid. Invalid fields and edits made while a request is in flight stay in your browser draft. **Unset** power clears the saved draft; **0** is a valid reported value. Saving progress does not replace applied configuration, start output, resume STOP, or establish transmit readiness.
 
-Read progress again and compare device-saved values with your retained draft. **Discard station drafts and load progress** explicitly replaces your browser station draft with the selected Pico's saved progress. A draft belonging to another Pico or boot must be discarded before saving to the new selection.
+Read progress again and compare device-saved values with your retained draft. **Discard station drafts and load progress** explicitly replaces your browser station draft with the selected Pico's saved progress. If the draft belongs to another Pico or an earlier boot, discard it before saving to the selected Pico.
 
 **Apply saved station progress** applies the device-saved station, rather than unsaved text in the form. It requires a complete saved station and a fresh read. Consumer profile-owned station application remains in Pico transactional setup; Signal Setup can retain independent drafts but does not bypass that authority. Read the result and member resources afterward to inspect applied state and restart needs.
 
@@ -273,6 +271,8 @@ WsprryPi's complete member station/configuration saves remain atomic. The separa
 ### Saved and active member hardware
 
 Reported WSPR dBm is message metadata, not measured power or RF drive. Supporting firmware offers selectable Direct GPIO and [Si5351 RF output](../../../Install/pico.md#si5351-rf-output), including a complete I²C pair, reference, drive, and loopback settings. The Si5351 controls are independent of WsprryPi's local synthesizer backend. The displayed controls depend on the selected Pico's supported capabilities. Automatic Si5351 correction requires enabled GPS with a validated UTC/PPS association and a separate loopback measurement; it does not establish absolute RF accuracy. Waveform controls are unavailable in this editor. Supporting firmware also offers independent GPIO drive, amplifier timing, and [LPF / band selector controls](../../../Install/pico.md#lpf-and-band-selector). Amplifier pin and polarity can be set in this member editor or on the Pico’s Radio pins page. Changes preserve timing and drive settings and require an explicit Pico restart. Missing resource support leaves the compatible standalone editor available; malformed or unsupported advertised resources are refused without silently substituting another save.
+
+![LPF and band selector controls on the selected Pico](pico-transmitter.png)
 
 **Saved** hardware is the persisted plan; **Active** is the boot's observed plan. Null active state means unknown, even if another pin-choice display has a value. Changed pins require a restart and latch output inhibition for the boot. Saving the old pins again or changing station does not clear that latch. Storage faults and hardware application faults are separate: `output_disable_failed` may mean new settings were stored while shutdown was unconfirmed. Resolve the fault and read back before another deliberate action.
 

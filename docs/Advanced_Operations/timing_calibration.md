@@ -6,7 +6,7 @@ Use these procedures when transmission timing or RF frequency accuracy needs dir
 
 WsprryPi uses wall-clock time to determine the start of WSPR transmissions, so keep the system clock synchronized to within one second. A WSPR transmission starts on an even UTC minute and runs for about two minutes.
 
-Wall-clock synchronization and GPIO frequency calibration are related but distinct. Synchronization keeps UTC time correct. A system clock frequency estimate describes the rate error of the Raspberry Pi clock in parts per million (PPM). WsprryPi can use that rate estimate to correct GPIO RF frequency.
+Wall-clock synchronization and GPIO frequency calibration are related but distinct. Synchronization keeps the Pi's clock aligned with UTC. A system clock frequency estimate describes the rate error of the Raspberry Pi clock in parts per million (PPM). WsprryPi can use that rate estimate to correct GPIO RF frequency.
 
 ## Frequency Calibration
 

@@ -1,11 +1,11 @@
 (log-card)=
 # Logs
 
-![Logs toolbar with view, stream, options, and local logging controls](controls.jpg)
-
 The Logs page reads the Pi's systemd journal and streams new records while the browser view is running.
 
-Choose **Source** to show **All sources**, **Local Pi**, an attached Pico, or a network origin observed through a configured peer. Attached Picos appear before collection is enabled. Each Pico is identified by its saved name or USB serial and stable device ID. Selecting a source only filters the journal; save a USB device in Fleet before enabling its collection.
+Choose **Source** to show **All sources**, **Local Pi**, an attached Pico, or a network origin observed through a configured peer. Attached Picos appear before collection is enabled. Each Pico entry shows its stable device ID and either its saved name or its USB serial. Selecting a source only filters the journal; save a USB device in Fleet before enabling its collection.
+
+![Connected log stream with All sources selected and Refresh stream and Pause view available](controls.jpg)
 
 The source selector and Pico log prefixes use the saved Fleet name when available, with the reported hostname as a fallback. Displayed names omit a terminal `.local`; log prefixes retain the bracketed short device ID. Refresh sources to read a renamed Fleet profile. Journal records and exports keep the full reported hostname, boot, and event sequence. When the Pico has UTC, the displayed timestamp is its event time. Otherwise, **received** marks the Pi's receipt time. A host receipt time does not establish the Pico's clock accuracy.
 
@@ -20,8 +20,6 @@ The toolbar keeps the viewing actions available above the records:
 - **Local logging** opens the **Logging on this Pi** dialog for this Pi's UDP export, USB forwarding, and network collection settings.
 
 The stream status, such as **Connected**, uses the same shape and text styling as the toolbar buttons. It reports the browser's viewing connection and is not an action button. A connected stream does not establish collector or sender health.
-
-![Log options dialog with severity, source refresh, export and Pico collection controls](options.jpg)
 
 Close either dialog with **Close**, the close icon, or **Escape**. Closing **Logging on this Pi** keeps an unsaved draft available while the page remains open; choose **Save logging on this Pi** to apply it.
 
@@ -42,6 +40,10 @@ Console remains available while logs are collected. Firmware maintenance release
 Pico USB logging supplies diagnostic journal records. An enrolled Pico sends its completion records over Station Wi-Fi to the Pi’s receipt store. Wsprry Insights reads those receipts through the observation socket.
 
 ## Missing or interrupted logs
+
+If **Log options** reports that the source list is unavailable, select **Refresh sources** to retry. Journal viewing remains available.
+
+![Log options reports an unavailable source list and offers Refresh sources](options.jpg)
 
 - **Firmware logging disabled:** read the Pico's settings and enable export. Enable collection on this Pi separately.
 - **Logging interface busy or disconnected:** close any other tool using the dedicated Logging port, check the data cable, and refresh the source list. The collector retries the same saved device; tty ordering does not select another Pico.

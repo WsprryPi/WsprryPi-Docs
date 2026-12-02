@@ -11,21 +11,16 @@ Configure Transmitter <Setup/Transmitter/index>
 Configure WSPR and CW <Setup/Signal_Setup/index>
 Device-owned Scheduling <Setup/Scheduling/index>
 Configure Device I/O <Setup/Pi_IO/index>
-Operate Transmissions <Operations/index>
-View Reception Reports <Spots/index>
-View Logs <Logs/index>
-Maintenance <Maintenance/index>
 ```
 
-![WsprryPi UI](overview.jpg)
+For a new station, follow [Your first WSPR transmission](../first_transmission.md). On an installed station:
 
-For a new station, follow [Your first WSPR transmission](../first_transmission.md). For everyday operation:
+- Open [Setup](Setup/index.md) to select the device and edit its settings.
+- Use [Operation](Operations/index.md) to start, monitor, or stop transmissions.
+- Check [Spots](Spots/index.md) for reception reports and [Logs](Logs/index.md) for diagnostic records.
+- Open [Maintenance](Maintenance/index.md) for recovery, test tones, updates, and support bundles.
 
-1. Confirm the header indicators show a connection to the backend.
-2. Review the transmitter, station, and schedule settings under **Setup**.
-3. Start, monitor, and stop transmissions on **Operation**.
-4. Check **Spots** for reception reports and **Logs** for diagnostic records.
-5. Use **Maintenance** for recovery, test tones, updates, and support bundles.
+![Operation with transmission paused, the reboot policy disabled, and the next WSPR dial frequency displayed](overview.jpg)
 
 ## Browser requirements
 
@@ -39,7 +34,7 @@ The navbar provides page links, controller connection status, and theme controls
 
 ### Transmission Indicator
 
-![Transmission Indicator](Transmission_Indicator.jpg)
+![Operation connection badges for disconnected, connecting, live link connected, and transmission in progress](Transmission_Indicator.jpg)
 
 The controller-status badge shows the application connection and transmission state:
 
@@ -80,11 +75,9 @@ Four links are available here:
 
 ### Web Page Mode
 
-![Web Page Mode](Mode_Switch.jpg)
+Use the theme switch in the navbar to change the appearance. The same paused station appears below in light mode on the left and dark mode on the right.
 
-WsprryPi supports a light and dark presentation mode in the web interface.
-
-![Light/Dark Mode](dark-theme.jpg)
+![Diagonal split of the Operation page showing the same station in light and dark modes](dark-theme.jpg)
 
 ## Card Header
 
@@ -106,17 +99,13 @@ The icon on the right powers off the Raspberry Pi. When selected, the transmissi
 
 #### Clock
 
-On the far right side of the card header is a clock displaying both local and UTC time:
-
-![Local and UTC Clock](Clock.jpg)
+The clock at the right of the card header shows local time and UTC.
 
 ## Application Pages / Card Bodies
 
 The card body contains the page-specific controls and data. You may need to scroll to see all options. The layout is responsive and is intended to remain usable on both phones and desktop browsers.
 
-Changes are saved as you make them.  The card header shows the save status.
-
-The save status also identifies errors and directs you to the fields that need attention.
+In ordinary Setup on **This Pi**, valid edits save automatically. Check the card header for the save result and any fields that need attention. For a paired Pi, select **Save this Pi’s settings** to save edits. [Scheduling](Setup/Scheduling/index.md) has separate controls to save a policy and enable the saved schedule.
 
 Information related to each page follows.
 

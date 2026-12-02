@@ -6,6 +6,8 @@ Use this walkthrough after [installing WsprryPi](Install/index.md) to configure 
 
 Open the web address printed by the installer, normally `http://{name}.local/wsprrypi/`, using your Pi's hostname. If name resolution fails, use its IP address. Connect from the Pi's directly connected network.
 
+If initial setup is pending, open [**Maintenance → Set up this transmitter**](User_Interface/Maintenance/index.md#set-up-this-transmitter). Review **Station** and **Operation**, keep transmission disabled, and select **Save initial settings**.
+
 On **Operation**, keep transmission disabled while configuring. Review the [transmission controls](User_Interface/Operations/index.md): disabling the scheduler lets a current transmission finish, while **Stop transmission** halts an ongoing transmission and disables future ones. Choose **Disable transmission on (re)boot** for the initial setup so a restart does not request transmission.
 
 Confirm the header indicator shows a backend connection. If it stays red, use [Logs](User_Interface/Logs/index.md) and [configuration troubleshooting](Advanced_Operations/configuration_troubleshooting.md) before proceeding.
@@ -29,11 +31,11 @@ Open **Setup → Signal Setup**, select **WSPR**, and use [Configure WSPR](User_
 4. Review frequency correction for the selected backend and confirm the Pi's UTC is synchronized. See [timing and calibration](Advanced_Operations/timing_calibration.md) when either needs attention.
 5. Wait for valid changes to show **Saved**. Correct validation errors before leaving Setup. A saved configuration can still await runtime application.
 
-WSPR frequency entries are USB dial frequencies. Their nominal RF center is 1,500 Hz above the dial, plus optional random placement. The Operation page shows these separately. Legacy Fleet assignments used absolute RF centers; follow their separate workflow when adding remote outputs.
+WSPR frequency entries are USB dial frequencies. Their nominal RF center is 1,500 Hz above the dial, plus optional random placement. The Operation page shows these separately.
 
 ## Confirm schedule permission
 
-Before starting, review [Setup → Scheduling](User_Interface/Setup/Scheduling/index.md) for the intended Pi. **Enable scheduling** only prepares a draft: save the disabled policy, confirm readback, then explicitly enable the saved schedule. Keep solar selection off unless the target site and target clock prerequisites are satisfied. Transmit, ownership, and boot behavior remain separate permissions.
+Before starting, review [Setup → Scheduling](User_Interface/Setup/Scheduling/index.md) for the intended Pi. Select **Enable scheduling** to edit the draft. Leave **Use solar day/night selection** off for this trial. Select **Save disabled policy** and wait for the page to confirm the saved values. Review those values, then select **Enable saved schedule**. Transmit, ownership, and boot behavior remain separate permissions. See the {ref}`saved, disabled scheduling example <saved-disabled-schedule-example>` for the state to expect before selecting **Enable saved schedule**.
 
 ## Start and observe
 
@@ -46,5 +48,7 @@ Open [Spots](User_Interface/Spots/index.md) to check reception reports for the s
 ## Finish the trial
 
 Disable transmission to prevent another scheduled transmission. If one is already running and must end immediately, use **Stop transmission**. Confirm the reported state is inactive and verify output-off through the test setup. Keep the initial reboot policy disabled until ready to choose another policy.
+
+For subsequent sessions, use [Operation](User_Interface/Operations/index.md) to review station status or run another transmission. To change the station settings or schedule, choose the device in [Setup](User_Interface/Setup/index.md).
 
 For a configuration or startup problem, use [Configuration Troubleshooting](Advanced_Operations/configuration_troubleshooting.md). For installation errors, use [FAQ and Known Errors](FAQ/index.md). If you need more help, follow [Support](Support/index.md) and its support-bundle workflow.

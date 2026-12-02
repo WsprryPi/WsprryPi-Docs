@@ -8,11 +8,11 @@ Start here: [Open the WsprryPi Support GPT](https://chatgpt.com/g/g-6a43dc71d198
 ## Quick Start
 
 1. Open the WsprryPi Support GPT.
-2. Briefly describe what is going wrong.
+2. Describe the symptom, the expected result, and any error message.
 3. If you need developer help, [create and review a support bundle](../User_Interface/Maintenance/support_bundle.md).
-4. Keep the downloaded `.tar.gz` available in case the project developer requests it.
+4. Review the readable `.tar.gz` locally. After approving its contents, upload only the encrypted `.age` file through the private Dropbox File Request.
 
-You can still start with the GPT even if you do not already have a bundle.
+A problem description is enough to start troubleshooting with the GPT.
 
 ## What the GPT Can Help With
 
@@ -49,16 +49,16 @@ For the Pico's own browser, firmware, standalone scheduler, or device reset, use
 
 A support bundle gives a developer useful diagnostic context. It can help identify configuration, runtime, audio, WSPR decoding, upload, and Raspberry Pi environment issues.
 
-Create and download the readable candidate from the Maintenance page. Review it for information you do not want to share, approve the exact candidate, then upload only its encrypted `.age` file through the private Dropbox handoff. The [support-bundle guide](../User_Interface/Maintenance/support_bundle.md) explains support context, active I²C consent, review, encryption, receipts, Dropbox metadata, truthful upload reporting, GitHub correlation, and cleanup.
+Download the readable `.tar.gz` from **Maintenance** and inspect its contents locally. After approving that archive, upload only its encrypted `.age` file through the private Dropbox File Request. The [support-bundle guide](../User_Interface/Maintenance/support_bundle.md) explains support context, active I²C consent, review, encryption, receipts, Dropbox metadata, truthful upload reporting, GitHub correlation, and cleanup.
 
 ## Example Questions
 
 You can ask questions such as:
 
-- "I expected WsprryPi to transmit on 20m, but I do not see any spots. Can you review this support bundle and suggest what to check?"
-- "The application starts, but transmissions do not appear to run. What does this support bundle show?"
+- "I expected WsprryPi to transmit on 20m, but I do not see any spots. What should I check first?"
+- "The application starts, but transmissions do not appear to run. Which status or log message would explain why?"
 - "Can you look for configuration problems that might prevent WSPR uploads?"
-- "Does this bundle show any runtime errors or environment problems?"
+- "Which details from the error message would help diagnose the problem?"
 - "I do not have a support bundle yet. Can you walk me through collecting one?"
 
 ## What Not to Upload
@@ -70,8 +70,8 @@ Do not paste or upload:
 - Unrelated personal files
 - Private documents that are not part of the support request
 
-The support bundle is intended for diagnostics, but automatic redaction is best-effort. Always review it before attaching it to a public issue or sending it to another service.
+Automatic redaction can miss sensitive information. Keep the readable archive local. Use a description of the symptoms and reviewed error messages in GPT conversations and public issues.
 
 ## If the GPT Cannot Solve the Issue
 
-If the WsprryPi Support GPT cannot identify the problem, keep the support bundle and the GPT's summary. That information can make it easier to ask for help from the WsprryPi project or community.
+If the WsprryPi Support GPT cannot identify the problem, include the troubleshooting steps and their results when requesting help from the project or community.

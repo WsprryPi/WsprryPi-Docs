@@ -38,7 +38,7 @@ Enable or edit WSPR scheduling under [Setup → Scheduling](../Setup/Scheduling/
 
 If the selected device disappears or its profile changes, its output state becomes unknown and controls remain unavailable. Return to **This Pi (controller)** or **Controller (no local output)** and choose a current device explicitly. A failed connection does not confirm that output stopped.
 
-Entries labeled **legacy history** show retained controller-assignment and migration records. They do not operate the device’s current native schedule. Use the current managed-device entry for status and supported controls.
+Entries labeled **legacy history** show retained controller-assignment and migration records. Legacy Fleet WSPR assignments recorded frequencies as absolute RF centers. These records do not operate the device’s current native schedule. Use the current managed-device entry for status and supported controls.
 
 ## Initial Operations
 
@@ -48,7 +48,7 @@ Before enabling transmission, complete [the first-transmission checklist](../../
 
 With **This Pi (controller)** selected, the card shows this Pi’s current state and transmission plan, with controls to enable, disable, or stop transmissions.
 
-![Initial Operations](operation.jpg)
+![Local Operation controls with transmission paused, reboot transmission disabled, and Stop transmission unavailable](operation.jpg)
 
 - **Current State:** Gives you a color and textual representation of what the Pi is doing right now. If you are configured with valid parameters and transmissions are enabled, you see "Ready"
 
@@ -76,7 +76,7 @@ With **This Pi (controller)** selected, the card shows this Pi’s current state
 
     If a GPIO LPF pin is configured, that pin and the active high/low status are displayed after the frequency.
 
-- **Current Plan** or **Message Progression** shows the current plan to be transmitted, or the next plan in pause mode. For WSPR modes, it shows the WSPR frame type being transmitted, along with the callsign and locator. For CW modes, it shows the message and a cursor for the character being transmitted.
+- **Current Plan** or **Message Progression** shows the current transmission plan. When transmission is paused, it shows the next plan. For WSPR modes, it shows the WSPR frame type being transmitted, along with the callsign and locator. For CW modes, it shows the message and a cursor for the character being transmitted.
 
   - *Type1Single* is a standard Type 1 WSPR frame.
   - *Type2Single* sends a supported compound callsign, such as one with a prefix (`W0/`) or suffix (`/P`), and reported power. It does not carry a locator.

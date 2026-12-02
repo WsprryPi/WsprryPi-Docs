@@ -16,7 +16,7 @@ The actual CW mode is one of:
 
 - **QRSS** - QRSS is extremely slow-speed CW; the name is derived from the Q-code QRS (reduce your speed).  This mode, when displayed on a grabber's screen, is the most "CW-looking" of all the modes, with familiar dots and dashes.
 - **FSKCW** - FSKCW means Frequency Shift Keying CW. Dots and dashes use the mark frequency; internal gaps between elements, characters, and words use the lower space frequency. Gaps between repeats and the final tail have RF off. The upper trace contains the Morse information, and the lower trace shows the internal gaps.
-- **DFCW** - DFCW means Dual Frequency CW.  DFCW increases the average speed in LF transmissions (more impacted by QRN) by a factor of 2.5 to 3. In DFCW, the element *duration* is replaced by the element *frequency*. Dots and dashes do not have a different length, but they are transmitted on a different frequency. Due to this frequency shift, there is no space needed between the dots/dashes, and the character space can be reduced to the same dot length. The standard intra-element spacing multiplier is `0.333333`.
+- **DFCW** (Dual Frequency CW) sends dots and dashes of equal duration. The dash frequency is above the dot frequency by the configured shift. By default, the gap between elements lasts one-third of the dot duration.
 
 ## CW Timing
 

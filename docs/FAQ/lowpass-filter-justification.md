@@ -7,9 +7,7 @@ orphan: true
 Direct GPIO RF is a square-wave output, not a spectrally clean sine wave. An appropriate low-pass or band-pass filter is required between the Raspberry Pi and the antenna system to suppress harmonics and out-of-band switching products.
 
 :::{warning}
-Never treat a clean-looking carrier or a successful WSPR decode as proof that
-the complete RF output is suitable for an antenna. Verify the output with
-appropriate RF test equipment and use filtering for the selected band.
+Never treat a clean-looking carrier or a successful WSPR decode as proof that the complete RF output is suitable for an antenna. Verify the output with appropriate RF test equipment and use filtering for the selected band.
 :::
 
 ## What a Filter Can Do

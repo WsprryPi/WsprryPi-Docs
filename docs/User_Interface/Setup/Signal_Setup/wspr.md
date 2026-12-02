@@ -8,16 +8,16 @@ The planning preferences on this page belong to the **Pi host**. Pico member sta
 
 ## Station Identity
 
-Set your callsign and locator in the Station identity section. For normal Type 1 WSPR messages, use a valid callsign of six characters or fewer. The Grid Locator is the four-character Maidenhead locator for where you are transmitting.
+Set your callsign and locator in the Station identity section. For normal Type 1 WSPR messages, use a valid callsign of six characters or fewer. Enter a four- or six-character Maidenhead locator in **Grid Locator**. The Pi retains the station locator and encodes its first four characters in a Type 1 frame.
 
-If you need or desire to use callsign extensions, have a callsign longer than 6 characters, or want or need to use a six-character locator, you need to consider using Type 2 or 3 messages.
+For a callsign with an extension, a callsign longer than six characters, or a transmission that must report all six locator characters, use the examples below to identify the applicable message type or pair.
 
 ### WSPR Transmission Type Selection Examples
 
 | Callsign | Locator | Meaning | Allowed/Required Transmission |
 | --- | --- | --- | --- |
 | `AA0NT` | `EM18` | Standard callsign with 4-character locator | Type 1 single-frame |
-| `AA0NT` | `EM18IG` | Standard callsign with 6-character locator | Type 1/3 paired transmission should be used if full 6-character locator reporting is required |
+| `AA0NT` | `EM18IG` | Standard callsign with 6-character locator | Type 1 single-frame with `EM18` on air |
 | `<AA0NT>` | `EM18` | Explicit Type 3 callsign with 4-character locator | Not useful; Type 3 is intended for extended locator or hashed callsign use |
 | `<AA0NT>` | `EM18IG` | Explicit Type 3 callsign with 6-character locator | Type 1/3 paired transmission |
 | `W0/AA0NT` | `EM18` | Compound/prefixed callsign with 4-character locator | Type 2 single-frame |
@@ -35,11 +35,10 @@ If you need or desire to use callsign extensions, have a callsign longer than 6 
     AA0NT EM18
     ```
 
-- A normal callsign with a 6-character locator requires a **Type 1/3 pair** to remain self-identifying.
+- A normal callsign with a 6-character station locator uses **Type 1** with the four-character square.
 
     ```text
     AA0NT EM18
-    <AA0NT> EM18IG
     ```
 
 - A compound, portable, or prefixed callsign with a 4-character locator uses  **Type 2**.

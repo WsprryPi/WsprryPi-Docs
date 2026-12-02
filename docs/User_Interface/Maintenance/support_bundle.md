@@ -19,6 +19,8 @@ A support bundle may identify you, your station, equipment, or network. It can i
 6. Wait while the panel reports that the bundle is queued or being collected. Collection time varies, so the interface does not invent a percentage or completion estimate.
 7. When collection finishes, record the displayed case ID and select **Download readable candidate**.
 
+![Support request context and optional I2C probe controls](support-bundle.jpg)
+
 The active I²C option is off by default. Passive I²C information is collected either way. Selecting the option runs exactly:
 
 ```bash
@@ -143,8 +145,6 @@ The upload address comes from a signed, replaceable intake policy. This lets the
 Dropbox cannot read the encrypted bundle contents, but it can observe upload metadata such as the filename, size, upload time, network information, and the name and email address entered on its form. The WsprryPi maintainer may also receive the submitted name and email as Dropbox metadata.
 
 Opening the Dropbox page is not an upload. Dropbox displaying **Finished uploading** is provider-reported success. Recording that result in WsprryPi is your report of success. Neither is confirmation that the maintainer has received, decrypted, or accepted the bundle. Maintainer confirmation happens separately after receipt and validation.
-
-![Support request context and optional I2C probe controls](support-bundle.jpg)
 
 ## Continue the Support Request
 

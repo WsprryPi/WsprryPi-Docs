@@ -1,7 +1,7 @@
 (faq-and-known-errors)=
 # FAQ and Known Errors
 
-This section collects common installation issues, compatibility notes, and hardware questions that come up repeatedly when running WsprryPi.
+Use this page for installer errors, WSPR-15 support, GPIO signal quality, and filtering. If an installed station cannot save settings, start, or run its schedule, see [Configuration Troubleshooting](../Advanced_Operations/configuration_troubleshooting.md).
 
 ```{toctree}
 :maxdepth: 1

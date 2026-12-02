@@ -11,7 +11,6 @@ Start with [Transmission Timing and Calibration](timing_calibration.md) when a t
 Transmission Timing and Calibration <timing_calibration>
 Canonical Bands and WSPR Frequency Presets <canonical_bands>
 Saved Settings and INI Migration <ini_configuration>
-Configuration Troubleshooting <configuration_troubleshooting>
 REST API <rest_api>
 WebSocket Interface <websocket>
 Raspberry Pi 5 RP1 GPCLK <rp1_gpclk>
@@ -34,7 +33,7 @@ RF and Electrical Reference <rf_electrical>
 - [Saved Settings and INI Migration](ini_configuration.md) explains backend-owned state, one-time import, and the canonical local settings reference.
 
 (troubleshooting-cw-configuration-saves)=
-- [Configuration Troubleshooting](configuration_troubleshooting.md) explains recoverable CW timing validation and configuration reload failures.
+- [Configuration Troubleshooting](configuration_troubleshooting.md) covers saved settings, startup problems, scheduling holds, device connections, and missing history.
 
 (rest-and-websocket-interfaces)=
 (rest-api)=

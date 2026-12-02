@@ -15,6 +15,13 @@ The selected Pi runs accepted schedules without an open browser or management co
 3. Select **Save disabled policy**. Wait for the confirmed saved-value readback. A failed or unconfirmed save retains the draft and does not enable it.
 4. Select **Enable saved schedule** only after reviewing the confirmed saved policy. Unsaved or invalid entries keep this action unavailable.
 
+(saved-disabled-schedule-example)=
+```{figure} saved-disabled-policy.png
+:alt: Saved scheduling reads Disabled, the browser switch is on, and Enable saved schedule is available.
+
+Scheduling after a confirmed save. These excerpts show the saved state, the browser choice, and the action buttons. **Enable saved schedule** is now available. Transmit permission is off in this example.
+```
+
 Schedule permission, solar selection, **Transmit**, boot behavior, ownership, and immediate **Stop** are independent. Scheduling alone cannot grant ownership or turn on Transmit. Complete **Set up this transmitter** on [Maintenance](../../Maintenance/index.md) when required, and resolve any reported ownership hold. Review the target’s supported output and frequency policy before permitting transmission.
 
 ## Solar periods and frequency inheritance
