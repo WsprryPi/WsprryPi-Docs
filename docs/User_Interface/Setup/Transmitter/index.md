@@ -147,6 +147,21 @@ Names and discovery hints are not identity. Confirm the full device ID and expli
 
 Use the independent [Pico installation workflow](https://wsprrypico.readthedocs.io/en/devel/install.html) for the exact attached device. Stop the device’s schedules before an update, retain recovery assets, and follow the installer’s exclusive-access checks. A saved management profile alone does not authorize maintenance.
 
+#### Upgrade from RC3 to RC4
+
+Disable both saved schedules, confirm the Pico is idle, and leave it connected by USB in normal operating mode. On the connected Mac or Linux host, run this command in Bash as your ordinary user to install RC4 and preserve saved settings.
+
+```bash
+set -o pipefail
+curl -fsSL \
+  --connect-timeout 10 --max-time 60 --max-filesize 1048576 \
+  https://raw.githubusercontent.com/WsprryPi/WsprryPico/devel/scripts/install_usb.sh \
+  | bash -s -- upgrade --board pico2_w --version 1.0.0-rc.4 \
+      --initialize-history-storage --yes
+```
+
+Use `--initialize-history-storage` once, on the first upgrade from the legacy RC3 flash layout. It initializes the new 8 KiB History region. If the Pico already uses the current layout, including after a development firmware upgrade, omit `--initialize-history-storage` and keep `--yes`. The installer checks the installed layout and preserves existing History on subsequent upgrades.
+
 ### Pico status and recovery
 
 In the selected Pico settings, use **Read device status** for a current native execution observation. **Stop native schedules** disables both saved schedules and confirms inactive, unowned output when successful. If stop is unconfirmed, use **Read stop status** before another deliberate action. A disconnect does not prove output-off. Use local USB Console recovery when management is unavailable. Settings drafts remain separate from stop and status.
