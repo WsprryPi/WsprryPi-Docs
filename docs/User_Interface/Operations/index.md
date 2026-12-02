@@ -72,9 +72,11 @@ With **This Pi (controller)** selected, the card shows this Pi’s current state
   - *Transmit Enabled* permits or prevents output. The saved schedule must also be enabled under **Setup → Scheduling** before recurring transmissions can run.  If you disable it, the configuration saves immediately; any in-progress transmission finishes.
   - *Stop transmission* halts an ongoing transmission immediately and disables future transmissions. It is only enabled during a transmission.
 
-- **USB dial / Next USB dial:** The WSPR panel displays the current or next USB dial frequency. RF center = dial + 1500 Hz + optional random placement. The standard 20m dial is 14,095,600 Hz, and its RF center without random placement is 14,097,100 Hz. **Random placement** shows the signed WSPR offset in Hz, separately from the fixed 1,500 Hz placement. CW labels identify **Carrier** for QRSS, **Space** for FSKCW, and **Dot** for DFCW; **Positive shift** gives the mark or dash offset. These values describe requested frequencies, not measured RF.
+- **USB dial / Next USB dial** shows the current or next WSPR dial frequency. The requested RF center is the dial frequency plus 1,500 Hz and the plan’s random offset. For example, the standard 20 m dial of 14,095,600 Hz gives a center of 14,097,100 Hz with zero offset. When a GPIO low-pass filter selector is configured, its pin and polarity appear after the frequency.
 
-    If a GPIO LPF pin is configured, that pin and the active high/low status are displayed after the frequency.
+- **Randomization** shows the signed offset in Hz for a prepared WSPR plan, including while it waits for its slot. A value of **0 Hz** means the plan uses the nominal RF center. **Transmissions disabled** means the Pi has confirmed that transmissions are disabled. **Not available** means the placement is unknown. Skipped slots omit this field. The **Random offset** switch under **Setup** controls how each plan’s offset is chosen.
+
+- In CW modes, **Carrier** identifies the QRSS frequency, **Space** the FSKCW frequency, and **Dot** the DFCW frequency. **Positive shift** gives the mark or dash offset. All displayed frequencies describe requested output.
 
 - **Current Plan** or **Message Progression** shows the current transmission plan. When transmission is paused, it shows the next plan. For WSPR modes, it shows the WSPR frame type being transmitted, along with the callsign and locator. For CW modes, it shows the message and a cursor for the character being transmitted.
 
