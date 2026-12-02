@@ -4,17 +4,21 @@ Use **Device** beside the Setup tabs to choose whose settings you are editing. O
 
 On a transmitter installation, **This Pi · local settings** opens the local settings. A [controller-only host](../../Install/controller.md) opens Fleet when no managed device is selected. A saved Pico or a verified paired Pi opens its independent settings without selecting it as this controller’s output. When managing another device, confirm its name, full identity, connection, and status below the selector before editing. Local save feedback appears beside the Setup title; loading and retained-draft messages appear when needed.
 
-The five tabs are:
+The Setup tabs appear in this order.
 
 - [Signal Setup](Signal_Setup/index.md): local WSPR/CW settings, or the selected Pico's station progress and station defaults.
 - [Scheduling](Scheduling/index.md): the selected Pi’s device-owned schedule permission and solar policy, or the Pico’s supported independent recurrence controls.
 - [Transmitter](Transmitter/index.md): the selected device's supported output settings. Pico amplifier timing, drive, filters, and Si5351 have explicit actions.
 - [Device I/O](Pi_IO/index.md): local Pi pins, or Pico connections, logging, and the complete RF-engine, pin, and GPS plan.
 - **Fleet**: device discovery and saved management connection profiles.
+- [Insights](#insights) manages station forwarding.
 
-## Wsprry Insights
+(wsprry-insights)=
+## Insights
 
-Open **Setup → Wsprry Insights** to manage forwarding on paired transmitter Pis from any supported controller. A transmitter installation also lists **This Pi**. Select stations by name and full identity under **Participating stations**. These checkboxes are independent of the **Device** selector. Each Pi keeps its own observations, its assigned Picos’ receipts, its Insights credentials, and its delivery queue.
+When Setup opens, the **Insights** tab is hidden while Setup checks the local transmitter Pi and any saved paired Pis for the Insights forwarder. The tab appears after **Fleet** as soon as any Pi reports that the forwarder is installed. It also appears if any installation status is still unknown after five seconds, such as when a paired Pi is offline. It stays hidden if there are no eligible Pis or every eligible Pi confirms the forwarder is missing.
+
+Open **Setup → Insights** to manage forwarding on paired transmitter Pis from any supported controller. A transmitter installation also lists **This Pi**. Select stations by name and full identity under **Participating stations**. These checkboxes are independent of the **Device** selector. Each Pi keeps its own observations, its assigned Picos’ receipts, its Insights credentials, and its delivery queue.
 
 Install the [station package](../../Install/index.md#forward-station-history) once on each participating Pi. Follow the Insights guide to enroll the Pi with its collector and assign any Picos. Pairing grants the controller access to the Pi. Enrollment gives the Pi permission to deliver observations to Insights. [Enroll a station](https://github.com/WsprryPi/Wsprry-Insights/blob/main/docs/transmission.md#enroll-a-station)
 

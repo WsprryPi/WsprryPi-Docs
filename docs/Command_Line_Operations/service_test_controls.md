@@ -36,7 +36,7 @@
 
 ## Configure Wsprry Insights observations
 
-For a packaged station, follow [Forward station history](../Install/index.md#forward-station-history) and use [Setup → Wsprry Insights](../User_Interface/Setup/index.md#wsprry-insights) to manage forwarding. The following procedure enables local observations with an administrator-owned service override. Check that the installed transmitter lists `--history-observation` in its help and verify the account prerequisites.
+For a packaged station, follow [Forward station history](../Install/index.md#forward-station-history) and use [Setup → Insights](../User_Interface/Setup/index.md#insights) to manage forwarding. The following procedure enables local observations with an administrator-owned service override. Check that the installed transmitter lists `--history-observation` in its help and verify the account prerequisites.
 
 - The local non-login account `wsprry-history-reader` has its own primary group and belongs to `wsprry-history-observe`. The packaged reader runs without journal access.
 - The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of `wsprry-history-observe` and `systemd-journal`.
