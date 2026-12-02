@@ -120,9 +120,9 @@ CW fades switch the selected output on and off at its retained full drive. They 
 
 ## GPIO frequency correction feedback
 
-**Frequency calibration** separates **System clock estimate**, **Residual PPM**, and **Fallback PPM**. Candidate correction describes what a future request would use. Committed correction belongs to the already prepared work and stays fixed even when a newer estimate arrives or settings are saved. Displayed effective/correction PPM is the additional term; chipset intrinsic compensation is applied separately once.
+**Frequency calibration** provides **System clock estimate**, **Residual PPM**, and **Fallback PPM**. To see the resulting correction, open **Operation** and find **GPIO frequency correction**. **Correction ready** shows what a transmission prepared now would use. During transmission, **Correction in use** shows the value held for that transmission. **Latest estimate** appears alongside it only when both values are available and differ at the displayed precision of three decimal places in ppm.
 
-Read the selected correction mode as well as estimate qualification. A currently unavailable or converging report can still use a bounded prior-qualified value. **age unknown** means freshness could not be established; it is different from **age 0 s**. Source provenance describes selected/combined Chrony records, not verified GNSS lock or measured RF accuracy. See [Transmission Timing and Calibration](../../../Advanced_Operations/timing_calibration.md) for intrinsic, residual, manual, and zero-additional accounting.
+The displayed value is the additional GPIO correction. WsprryPi applies chipset compensation separately. A previously qualified host estimate can remain usable for a limited time while the current estimate is converging or unavailable. See [Transmission Timing and Calibration](../../../Advanced_Operations/timing_calibration.md) for the qualification limits and how residual and fallback settings affect the correction.
 
 On Pi 1–4, **System clock estimate** uses Chrony's OS-level estimate of the shared board oscillator. GPS/PPS is optional and is configured in Linux/GPS services and Chrony; WsprryPi does not capture PPS directly on these hosts. Network time sources can also supply Chrony. See {ref}`Pi 1–4 host-frequency calibration <pi1-4-host-frequency-calibration>`.
 

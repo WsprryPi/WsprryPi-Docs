@@ -94,9 +94,12 @@ Read estimate qualification and selected correction mode separately:
 
 Missing/malformed age remains **age unknown**, not zero. Cached reports accrue elapsed age before selection for future work. Source provenance considers only selected/combined Chrony records and their local/network modes. Names containing PPS, GPS, or GNSS, unselected sources, and a local-reference label do not establish verified GNSS lock, reference routing or independent RF measurement. Mixed means local and network source kinds were combined; unknown provenance remains unknown. Chrony's residual-frequency quality statistic is not the configured conducted **Residual PPM** and must not be added as another correction.
 
-#### Candidate and committed correction
+(candidate-and-committed-correction)=
+#### Reading the GPIO frequency correction
 
-Candidate correction describes the next preparation decision. Committed work retains its selected correction, clock plan and provenance for its lifetime. New estimates, source loss, expiration, and saved configuration changes affect future work; they do not rewrite the immutable committed request. The operation panel's effective/correction PPM fields are additional-only, with provenance.
+On the **Operation** page, **GPIO frequency correction** shows **Correction ready** while idle. This is the additional correction WsprryPi would select for a transmission prepared now. While transmitting, **Correction in use** shows the value selected when that transmission was prepared. It stays fixed for the transmission, even if the estimate expires, the reference is lost, or new calibration settings are saved.
+
+**Latest estimate** appears during transmission only when both corrections are available and differ after rounding to three decimal places in ppm. For example, if a frame uses −1.127 ppm and the ready correction changes to −1.100 ppm, both values appear. If WsprryPi cannot report the correction for the current state, the panel shows **unavailable**.
 
 Chrony may use NTP servers, GNSS, PPS, or a mixture of sources. The administrator owns that source configuration outside WsprryPi. See the official [chronyc documentation](https://chrony-project.org/doc/4.4/chronyc.html) for the `tracking` data that supplies the current frequency estimate, residual frequency, source identity, age, and uncertainty information.
 
