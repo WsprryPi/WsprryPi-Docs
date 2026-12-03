@@ -170,11 +170,11 @@ Paths below are backend paths; browser requests prepend `/wsprrypi`. Existing pe
 
 - `GET /api/control/v1/host/fleet` and `GET /api/control/v1/host/fleet/operations` read held legacy assignments and durable duties. They do not reconnect or dispatch. Assignment mutations refuse with `migration_required`.
 - `GET /api/control/v1/host/devices` and discovery resources supply management profiles and hints. **Use this device** backend selection is unavailable.
-- `/api/control/v1/targets` and each verified target’s settings, status, stop, enable, and migration resources retain the current Control/1 contract and protected management/retirement purposes. Enable remains explicit.
+- For a verified Pi, read its saved schedule with `GET /api/control/v1/targets/<device-id>/settings`. Save changes with `PUT` on the same resource using the current binding and revision. `Operation.Transmit` controls whether the Pi can transmit.
 - `GET /api/control/v1/targets/<device-id>/pico/status` reads a selected Pico’s validated native status through its bound management context.
 - `GET` and `POST /api/control/v1/targets/<device-id>/pico/schedules/stop` read and stop the Pico’s native schedules. The POST requires the current target, revision, capability, and accepted-operation bindings. It is not an abort-job API.
 
-A native stop disables both schedules and confirms inactive, unowned output. Unknown mutation outcomes require authoritative readback, never automatic replay. Local native Pi enable and output reconciliation still enforce confirmed cleanup, protected journals, and existing authority rules.
+On a Pico, a successful schedule stop disables both Pico schedules and confirms that output is inactive and unowned. After an unknown mutation outcome, read the current target state before taking further action.
 
 ## Selected Pico application, station, and hardware
 

@@ -88,9 +88,9 @@ The installer installs its pinned qualification evidence locally, including upda
 
 The [development installer](beta7.md) keeps an existing compatible USB-enabled picotool. If no compatible copy is available, it downloads the packaged tool with its required support files. Prebuilt packages cover Bookworm and Trixie, each with 32-bit ARMv6 and 64-bit AArch64 userspace. The installer selects the matching package and verifies the download and packaged files before installing them.
 
-Picotool is never compiled on the Pi, including when you request a WsprryPi application source build. A missing or invalid picotool download stops installation without a compilation fallback. No separate picotool setup is needed with the development installation command. The web firmware page uses the installed tool; it does not install picotool on demand.
+Picotool is never compiled on the Pi, including when you request a WsprryPi application source build. A missing or invalid picotool download stops installation without a compilation fallback. No separate picotool setup is needed with the development installation command.
 
-The development installer provisions the independent Pico maintenance tools. The former selected-output browser firmware panel is unavailable in retirement software. Use the standalone installer and its exclusive-access and recovery procedure; installing WsprryPi does not program the Pico. See [Pico firmware over USB](../User_Interface/Setup/Transmitter/index.md#install-or-update-pico-firmware-over-usb).
+To program a Pico, use the standalone Pico installer and follow its exclusive-access and recovery procedure. See [Pico firmware over USB](../User_Interface/Setup/Transmitter/index.md#install-or-update-pico-firmware-over-usb).
 
 ### Upgrading a customized web interface
 

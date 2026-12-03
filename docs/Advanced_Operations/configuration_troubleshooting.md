@@ -81,9 +81,9 @@ For a storage or recovery hold, preserve the progress and transaction records. A
 
 Check the uppercase site locator, ordered millidegree window bounds, decimal CW base, and every WSPR list entry, including overrides for disabled periods. A changed frequency must satisfy the selected Pi backend and current frequency policy. Repair a rejected draft through a fresh validated save; do not remove managed history or edit private state files. Preserve the reported storage or recovery error when seeking help.
 
-## Scheduling remains disabled or held
+## The Pi is missing scheduled transmissions
 
-In [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md), choose **Save schedule** and wait for confirmed readback. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
+Check **Transmit** on the Pi’s Operation page. To change the saved schedule, choose **Save schedule** under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) and wait for confirmed readback. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
 
 ## Wsprry Insights observations are missing
 
