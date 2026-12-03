@@ -69,15 +69,11 @@ Read the reported connection, storage, or identity error before retrying. Confir
 
 After an unconfirmed save or stop, read authoritative current status and review the original result. Do not repeat an unknown mutation. A changed boot, profile, or authorization requires a fresh connection and readback. Preserve configuration and recovery records when requesting support.
 
-## First scheduling setup remains held
+## The Pi is waiting to transmit
 
-An upgrade from a version earlier than 4.x to version 4.x migrates the existing local schedule once and saves scheduling disabled after verifying ownership and inactive output. Fresh installations use **Set up this transmitter**; later 4.x updates do not repeat the upgrade migration. If setup cannot finish, scheduling remains held. Read the reported output, ownership, or storage error, preserve the established settings and history, and correct the cause before retrying normal startup. Do not delete recovery files or use Reset to bypass a hold.
+After an upgrade, check the saved schedule under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md). Turn **Transmit** on from Operation when the station is ready. If the Pi reports a storage or output error, preserve its settings and history while resolving the reported fault.
 
-After **Migration completed; schedule disabled pending review.**, review the saved policy under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) and enable it when ready. No separate migration action is required.
-
-## Native scheduling is held or a solar save is rejected
-
-Read the target's current settings and status separately. A saved policy does not establish active output. Enable scheduling must be on, Transmit must permit output, and initial scheduling and transmitter setup must be complete. Scheduling off and solar waits do not release output ownership. After a lost reply, recover the original receipt and read authoritative settings before another action.
+Read the target's current settings and status separately. A saved policy does not establish active output. Complete transmitter setup and verify that Transmit is on. A solar wait keeps the saved output selection. After a lost reply, recover the original receipt and read authoritative settings before another action.
 
 For a time hold, check Linux OS synchronization and leap/clock alarms, the 2025–2099 date range, and the 250 ms uncertainty limit. Holdover requires a healthy sample during this boot and expires within one hour. Without the approved clock-health provider, solar recurrence stays held. Check the transmitter's saved locator for a location hold. A backward clock step waits beyond the consumed watermark; a forward step does not queue missed transmissions.
 
@@ -87,7 +83,7 @@ Check the uppercase site locator, ordered millidegree window bounds, decimal CW 
 
 ## Scheduling remains disabled or held
 
-In [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md), distinguish the editable draft from **Saved scheduling** and active application. Save the disabled policy and confirm readback before explicitly enabling it. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
+In [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md), choose **Save schedule** and wait for confirmed readback. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
 
 ## Wsprry Insights observations are missing
 

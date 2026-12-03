@@ -7,7 +7,7 @@ On a transmitter installation, **This Pi · local settings** opens the local set
 The Setup tabs appear in this order.
 
 - [Signal Setup](Signal_Setup/index.md): local WSPR/CW settings, or the selected Pico's station progress and station defaults.
-- [Scheduling](Scheduling/index.md): the selected Pi’s device-owned schedule permission and solar policy, or the Pico’s supported independent recurrence controls.
+- [Scheduling](Scheduling/index.md): the selected Pi’s saved schedule and solar policy, or the Pico’s supported independent recurrence controls.
 - [Transmitter](Transmitter/index.md): the selected device's supported output settings. Pico amplifier timing, drive, filters, and Si5351 have explicit actions.
 - [Device I/O](Pi_IO/index.md): local Pi pins, or Pico connections, logging, and the complete RF-engine, pin, and GPS plan.
 - **Fleet**: device discovery and saved management connection profiles.
@@ -41,13 +41,13 @@ Use [Operations → Device](../Operations/index.md#manage-another-transmitter) f
 
 ### Edit a paired Pi
 
-Select the verified Pi under **Device**, confirm its identity, and use **Read saved settings**. Its settings appear under the existing Signal Setup, Transmitter, and Device I/O tabs. Changes stay in that Pi’s browser draft until you select **Save this Pi’s settings**; switching tabs does not save them. Use the separate [Scheduling](Scheduling/index.md) tab for device-owned schedule permission and solar policy. Signal Setup saves do not enable scheduling.
+Select the verified Pi under **Device**, confirm its identity, and use **Read saved settings**. Its settings appear under the existing Signal Setup, Transmitter, and Device I/O tabs. Changes stay in that Pi’s browser draft until you select **Save this Pi’s settings**; switching tabs does not save them. Use the separate [Scheduling](Scheduling/index.md) tab for its schedule and solar policy.
 
 Switching devices retains each Pi’s draft, including an invalid entry. **Discard draft and read again** asks before replacing it with current saved values. These drafts remain in the open browser page; resolve needed entries before reloading or closing it.
 
 After a lost save reply, use **Check earlier request**. This checks the accepted operation without resending the save. If its outcome remains unknown, read current settings for review and use **I reviewed these settings** only after comparing them with your retained draft. Review allows a later deliberate change; it does not assert that the earlier save succeeded. Changed ownership, boot, or unavailable management pauses saving until a fresh verified read.
 
-**Stop this Pi’s output** is a separate action. Select **Read current output**, verify the identified output, and then select **Stop the output shown above**. Read again when the observation is stale. This action turns off the Pi’s saved Transmit permission; it does not change pairing or schedule enablement. Stop remains available when an earlier settings save is unconfirmed. Its own result is tracked separately, and the earlier request and your draft remain available for review. Acceptance does not prove that output is inactive; read the current output again.
+**Stop this Pi’s output** is a separate action. Select **Read current output**, verify the identified output, and then select **Stop the output shown above**. Read again when the observation is stale. This action turns off the Pi’s saved Transmit permission and preserves its saved schedule and pairing. Stop remains available when an earlier settings save is unconfirmed. Its own result is tracked separately, and the earlier request and your draft remain available for review. Acceptance does not prove that output is inactive; read the current output again.
 
 ### Edit local or Pico settings
 
@@ -69,4 +69,4 @@ Pico saves and native stop can become unconfirmed after a lost reply. Read the c
 
 ### Configure the target Pi
 
-Choose a paired Pi under **Device**. Its native schedule, local Enable state, status, and stop controls belong to that Pi. Pairing grants only the approved management purposes; it does not create a remote transmission endpoint.
+Choose a paired Pi under **Device**. Its saved schedule, Transmit setting, status, and stop controls belong to that Pi. Pairing grants only the approved management purposes; it does not create a remote transmission endpoint.

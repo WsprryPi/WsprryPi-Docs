@@ -56,4 +56,4 @@ If your task concerns the RF output path or Raspberry Pi pins rather than signal
 
 ## Scheduling frequency inheritance
 
-Blank solar-period overrides in [Scheduling](../Scheduling/index.md) inherit the selected Pi’s saved WSPR list and metadata or saved CW base and shift. An explicit override belongs to that period. Saving Signal Setup does not enable scheduling; review and enable its confirmed policy separately.
+Blank solar-period overrides in [Scheduling](../Scheduling/index.md) inherit the selected Pi’s saved WSPR list and metadata or saved CW base and shift. An explicit override belongs to that period.

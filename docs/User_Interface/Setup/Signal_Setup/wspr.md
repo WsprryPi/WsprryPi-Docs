@@ -71,7 +71,7 @@ This should not make pairing invalid. Instead, when paired transmission is requi
 - Standard inner callsign: **Type 1/3 pair**
 - Compound inner callsign: **Type 2/3 pair**
 
-A blank WSPR period override in [Scheduling](../Scheduling/index.md) inherits this target’s saved frequency list, skips, frequency profile and band preferences. Explicit solar-period overrides keep their own list selection. Signal Setup saves do not enable scheduling.
+A blank WSPR period override in [Scheduling](../Scheduling/index.md) inherits this target’s saved frequency list, skips, frequency profile and band preferences. Explicit solar-period overrides keep their own list selection.
 
 ## WSPR Transmission Plan
 

@@ -70,7 +70,7 @@ CW uses the selected transmitter backend's frequency-correction settings. Config
 
 ## Schedule
 
-Use [Scheduling](../Scheduling/index.md) for separate schedule permission and solar periods. A blank CW period override inherits the selected Pi’s saved base frequency and shift; an explicit override changes only that period’s base frequency. The cadence and message settings below remain authoritative. Saving them does not enable scheduling.
+Use [Scheduling](../Scheduling/index.md) for solar periods. A blank CW period override inherits the selected Pi’s saved base frequency and shift; an explicit override changes only that period’s base frequency. The cadence and message settings below remain authoritative.
 
 ### Start minute / Start second / Repeat interval
 

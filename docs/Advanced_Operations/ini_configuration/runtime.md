@@ -76,9 +76,9 @@ Preserve private ownership/revocation history, protected management and retireme
 
 ## Native recurrence and time readiness
 
-Enable scheduling, solar selection, Transmit, Enable on Boot, and output ownership are independent. Scheduling off prevents new occurrences and permits an accepted complete WSPR pair or message to finish. It does not release output ownership. A solar wait also retains the reservation established by Transmit. Immediate Stop remains separate from scheduling disable.
+**Transmit** controls whether the Pi may use its saved schedule. Turning it off preserves the solar policy and prevents another scheduled transmission. Use **Stop transmission** to stop active output.
 
-Enable on Boot applies to Transmit: Never starts with permission off, Follow uses the saved permission, and Always requests it on. These choices preserve the scheduling and solar flags. Always cannot restart a disabled schedule. Existing startup quiescence, takeover, and output-unknown safeguards still apply.
+Enable on Boot applies to Transmit: Never starts with permission off, Follow uses the saved permission, and Always requests it on. The installer starts the updated Pi with Transmit off. Existing startup quiescence, takeover, and output-unknown safeguards still apply.
 
 With solar selection off, native recurrence uses the ordinary mode settings without added solar time or site prerequisites. With solar on, the transmitter uses its saved locator center and target-local UTC. A qualifying morning/evening window takes precedence over day/night permissions. Both starts of a paired WSPR occurrence must select the same allowed policy and frequency intent; otherwise the whole pair waits. An accepted occurrence keeps its frozen frequency and random placement through a later solar boundary.
 
@@ -90,4 +90,4 @@ Management connections do not transfer schedule ownership. Each selected transmi
 
 ## Scheduling editor
 
-[Setup → Scheduling](../../User_Interface/Setup/Scheduling/index.md) manages the same target-owned scheduling and solar values through protected, revision-bound saves. It saves a disabled policy, confirms readback, then requires explicit enablement. Do not edit private authority or recovery files to bypass initialization, ownership, or unknown-operation holds. Disabled periods retain values and remain validated.
+[Setup → Scheduling](../../User_Interface/Setup/Scheduling/index.md) manages the same target-owned scheduling and solar values through protected, revision-bound saves. **Save schedule** confirms the saved policy. Do not edit private authority or recovery files to bypass initialization, ownership, or unknown-operation holds. Disabled periods retain values and remain validated.

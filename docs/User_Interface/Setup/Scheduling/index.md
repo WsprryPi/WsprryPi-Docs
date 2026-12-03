@@ -2,27 +2,15 @@
 
 Choose the device beside the Setup tabs, then open **Scheduling**. The same controls manage **This Pi** and a verified paired Pi. Confirm the full identity, connection, execution owner, and output destination before editing. The selected transmitting device owns and runs its native schedule. A controller manages that device’s settings.
 
-When upgrading from a version earlier than 4.x to version 4.x, WsprryPi automatically migrates the existing local schedule once and leaves scheduling disabled for review. The page reports **Migration completed; schedule disabled pending review.** when the upgrade migration finishes. Review the saved mode, frequencies, and scheduling policy, then select **Enable saved schedule** when ready. Transmit permission remains separate. If output or ownership cannot be verified, scheduling stays held and the page reports the recovery condition. Fresh installations use **Set up this transmitter** instead. Later 4.x updates, reinstalls, and restarts preserve the saved schedule’s enable state.
+The Pi keeps its schedule when **Transmit** is off. Turn **Transmit** on when you want the Pi to use the schedule. Closing the browser does not affect it.
 
-The selected Pi runs accepted schedules without an open browser or management controller. Closing the page does not stop a schedule. Reading, changing the selected device, and **Review draft** do not save or enable anything.
+Upgrading a version 3 transmitter preserves its timing and frequency settings and starts it with **Transmit** off.
 
-## Prepare, save, and enable
+## Save a schedule
 
-**Enable scheduling** prepares a browser choice and makes dependent fields editable. It does not change the saved permission. **Saved scheduling** shows the last confirmed permission; **Application** and target observations describe application separately.
-
-1. If saved scheduling is enabled, select **Disable saved schedule** and confirm the result. Disabling prevents new admissions; previously accepted work may finish.
-2. Turn on **Enable scheduling** to prepare a draft, then choose the policy below. Leave **Use solar day/night selection** off for ordinary scheduling without solar location or clock prerequisites.
-3. Select **Save disabled policy**. Wait for the confirmed saved-value readback. A failed or unconfirmed save retains the draft and does not enable it.
-4. Select **Enable saved schedule** only after reviewing the confirmed saved policy. Unsaved or invalid entries keep this action unavailable.
-
-(saved-disabled-schedule-example)=
-```{figure} saved-disabled-policy.png
-:alt: Saved scheduling reads Disabled, the browser switch is on, and Enable saved schedule is available.
-
-Scheduling after a confirmed save. These excerpts show the saved state, the browser choice, and the action buttons. **Enable saved schedule** is now available. Transmit permission is off in this example.
-```
-
-Schedule permission, solar selection, **Transmit**, boot behavior, ownership, and immediate **Stop** are independent. Scheduling alone cannot grant ownership or turn on Transmit. Complete **Set up this transmitter** on [Maintenance](../../Maintenance/index.md) when required, and resolve any reported ownership hold. Review the target’s supported output and frequency policy before permitting transmission.
+1. Choose **Read saved scheduling** to see the selected Pi’s settings.
+2. Choose the solar periods and frequency overrides you need. Leave **Use solar day/night selection** off to use the ordinary schedule.
+3. Choose **Review draft** to check your entries, then **Save schedule**. The Pi confirms the saved values. If the save fails, your draft stays in the editor.
 
 ## Solar periods and frequency inheritance
 
@@ -40,11 +28,11 @@ Disabled periods keep their saved values, and those values must still validate. 
 
 Switching devices retains each Pi’s valid or invalid draft in the open page. Changing identity, boot, pairing, or capability pauses editing until a fresh verified read. Unavailable Pis with scheduling drafts or earlier requests remain selectable for read-only review. Selecting such an entry does not reconnect or send settings. These browser drafts do not survive a reload. Scheduling and the other Pi settings editors retain separate drafts; after another editor saves, review a revision conflict instead of overwriting its changes.
 
-After an interrupted reply, use **Check earlier scheduling request**. This looks up the original operation and never resends the save or enable. If its outcome stays unknown, read current scheduling for review, compare it with the retained draft, and explicitly confirm the review. Review clears a recovery barrier; it does not declare the historical operation successful. **Discard draft and read again** asks before replacing entries.
+After an interrupted reply, use **Check earlier scheduling request**. This looks up the original operation and never resends the save. If its outcome stays unknown, read current scheduling for review, compare it with the retained draft, and explicitly confirm the review. Review clears a recovery barrier; it does not declare the historical operation successful. **Discard draft and read again** asks before replacing entries.
 
 Scheduling retains at most 64 target editing entries in the open page. If device changes fill that cache, a new target stays unavailable and existing entries remain intact. Return to retained devices to resolve or copy needed drafts before reloading. No save is sent by reaching the limit.
 
-When the device is busy, retain the draft and check or read again. Loss of contact does not prove output stopped. Use the separate output-stop workflow and verify its current observation when immediate shutdown is needed; disabling scheduling only stops new admissions.
+When the device is busy, retain the draft and check or read again. Loss of contact does not prove output stopped. Use the separate output-stop workflow and verify its current observation when immediate shutdown is needed.
 
 ## Pico scheduling
 

@@ -2,6 +2,10 @@
 
 Use **Maintenance → Backup and restore** to save an encrypted installation backup, download it, and restore it on this installation or move supported settings to another computer. This workflow applies to the SQLite source implementation; it is separate from [Support Bundle](support_bundle.md), which creates diagnostics for troubleshooting.
 
+## Device identity changes
+
+A Pi with a new device ID requires new pairings. Its previous SQLite installation and logging policy are bound to the previous ID. Before replacing the installation, download an encrypted backup and record the local hardware settings. On the newly initialized installation, use **Move settings to another computer** to review the portable settings, even when using the same physical Pi. Review the transmitter hardware and saved schedule before enabling transmission.
+
 ## Create and download a backup
 
 1. Stop local transmission and Test Tone, and disable armed local work. Backup refuses a busy or uncertain output state; it does not stop RF automatically. A controller-only installation has no local output to stop.

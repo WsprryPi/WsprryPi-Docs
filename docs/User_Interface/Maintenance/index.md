@@ -2,7 +2,7 @@
 
 On a transmitter installation, use the Maintenance page to repair or reset configuration, check the RF path with Test Tone, check for updates, create a support bundle, and download or restore an encrypted installation backup.
 
-On a [controller-only installation](../../Install/controller.md), Maintenance provides encrypted backup and restore, controller access, and scheduling ownership review for supported paired Pis. Local transmitter setup, repair, reset, Test Tone, privileged network settings, and Pi support bundles are unavailable on the controller.
+On a [controller-only installation](../../Install/controller.md), Maintenance provides encrypted backup and restore and controller access for paired Pis. Local transmitter setup, repair, reset, Test Tone, privileged network settings, and Pi support bundles are unavailable on the controller.
 
 ## Set up this transmitter
 
@@ -10,9 +10,9 @@ On a new installation, open **Maintenance** and use **Set up this transmitter**.
 
 Reviewing or editing the form does not save it. If validation fails, the form retains your entries. If the connection is interrupted during a save, use **Check saved result** before attempting another change.
 
-Setup saves transmission and scheduling disabled. It does not start a tone, transmit a message, or enable a schedule. After the saved configuration and startup are verified, the ordinary Maintenance controls become available.
+Setup saves the settings with **Transmit** off. After the saved configuration and startup are verified, the ordinary Maintenance controls become available.
 
-Updates and configuration resets retain the installation's scheduling history. If established history is missing or damaged, the page opens read-only recovery; it cannot use initial setup or Reset to bypass that condition. Review and enable the saved schedule under [Setup → Scheduling](../Setup/Scheduling/index.md).
+Updates and configuration resets retain the installation's scheduling history. If established history is missing or damaged, the page opens read-only recovery; it cannot use initial setup or Reset to bypass that condition. Review the saved schedule under [Setup → Scheduling](../Setup/Scheduling/index.md).
 
 ## Controller access
 
@@ -105,7 +105,7 @@ The execution status calls out information that changes what you should do, incl
 
 **Accepted** means asynchronous startup was requested. **Active** means the controller observed runtime activity; it is not an RF measurement. Startup or execution can fail after acceptance. Read the failure and cleanup status before another Start; failed startup does not automatically resume prior work.
 
-**End** feedback names cleanup and restoration separately. A disabled or held schedule remains disabled when Test Tone ends. Review the cleanup and restoration result before enabling normal transmission.
+**End** feedback names cleanup and restoration separately. When **Transmit** was off, it stays off after Test Tone ends. Review the cleanup and restoration result before enabling normal transmission.
 
 Tone end can restore scheduler configuration, return to managed idle, or restore an earlier CLI direct tone. Ending this transaction therefore does not always mean all output is off. If restoration fails, the status retains that failure even when Test Tone cleanup succeeded. An ordinary **Stop** disables work and prevents later tone restoration from restarting it.
 

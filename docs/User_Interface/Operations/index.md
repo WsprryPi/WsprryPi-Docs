@@ -2,7 +2,7 @@
 
 The **Operation** page is the main view for monitoring transmissions.
 
-Native device-owned scheduling has an independent enable state, managed under [Setup → Scheduling](../Setup/Scheduling/index.md). Turning that state off allows an accepted complete occurrence to drain and keeps output ownership. The existing Transmit and Stop controls retain their separate permission and cancellation behavior. A solar wait is normal waiting; a forecast or countdown alone does not establish execution.
+The Pi keeps its [saved schedule](../Setup/Scheduling/index.md) while **Transmit** is off. Turn **Transmit** on to use the schedule. A forecast shows when the Pi expects to transmit.
 
 ## Manage another transmitter
 
@@ -19,10 +19,8 @@ Use **Edit device settings** to open the same device under [Setup → Device](..
 Available controls depend on the selected Pi’s supported capabilities and a verified read:
 
 - **Read status** reads current settings and status from the selected Pi.
-- **Enable transmission** turns on that Pi’s saved Transmit permission. Recurring transmissions also require its saved schedule to be enabled.
-- **Enable saved schedule** enables the saved schedule without changing Transmit permission.
-- **Pause schedule** prevents new scheduled occurrences while accepted work may finish.
-- **Stop transmission** stops output and turns off that Pi’s saved Transmit permission. Schedule enablement remains separate; read the resulting status before operating again.
+- **Enable transmission** turns on that Pi’s saved Transmit permission.
+- **Stop transmission** stops output and turns off that Pi’s saved Transmit permission. Read the resulting status before operating again.
 
 Each change asks for confirmation naming the device it will affect. A Pi without supported transmitter settings remains a status-only view; select its supported attached Picos separately to operate them.
 
@@ -69,7 +67,7 @@ With **This Pi (controller)** selected, the card shows this Pi’s current state
 
 - **Transmission Controls:** This panel contains a switch to enable or disable transmissions as well as an emergency stop.
 
-  - *Transmit Enabled* permits or prevents output. The saved schedule must also be enabled under **Setup → Scheduling** before recurring transmissions can run.  If you disable it, the configuration saves immediately; any in-progress transmission finishes.
+  - *Transmit Enabled* permits or prevents output.  If you disable it, the configuration saves immediately; any in-progress transmission finishes.
   - *Stop transmission* halts an ongoing transmission immediately and disables future transmissions. It is only enabled during a transmission.
 
 - **USB dial / Next USB dial** shows the current or next WSPR dial frequency. The requested RF center is the dial frequency plus 1,500 Hz and the plan’s random offset. For example, the standard 20 m dial of 14,095,600 Hz gives a center of 14,097,100 Hz with zero offset. When a GPIO low-pass filter selector is configured, its pin and polarity appear after the frequency.
@@ -90,4 +88,4 @@ With **This Pi (controller)** selected, the card shows this Pi’s current state
 
 ## Device-owned scheduling
 
-Use [Setup → Scheduling](../Setup/Scheduling/index.md) for the selected Pi’s schedule permission and solar policy. Verify the execution owner and output destination there. Disabling scheduling prevents new admissions while accepted work may finish. Transmit and immediate Stop remain separate controls; a disconnected observation cannot establish that output stopped.
+Use [Setup → Scheduling](../Setup/Scheduling/index.md) for the selected Pi’s schedule and solar policy. Verify the execution owner and output destination there. Turning Transmit off prevents the next transmission. Transmit and immediate Stop remain separate controls; a disconnected observation cannot establish that output stopped.

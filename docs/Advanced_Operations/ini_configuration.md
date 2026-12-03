@@ -31,7 +31,7 @@ One-time INI Import Example <ini_configuration/complete_example>
 
 ## Device-owned scheduling configuration
 
-The backend stores the local Pi scheduling policy and coordinated operation receipts with its authoritative application state. Its `pi-scheduling` capability reports `next_occurrence`. Complete **Set up this transmitter** when required, then review the saved policy before explicitly enabling native recurrence. Saving solar settings does not enable scheduling, Transmit, or Enable on Boot. Use [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) or the [protected target API](rest_api.md#local-pi-device-owned-scheduling) to edit the policy.
+The backend stores the local Pi scheduling policy and coordinated operation receipts with its authoritative application state. Its `pi-scheduling` capability reports `next_occurrence`. Complete **Set up this transmitter** when required, then review the saved policy before turning Transmit on. Saving solar settings preserves the Transmit and boot settings. Use [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) or the [protected target API](rest_api.md#local-pi-device-owned-scheduling) to edit the policy.
 
 Keep application state, private identity/authority records, management journals, and recurrence progress together through the supported [backup and restore workflow](../User_Interface/Maintenance/backup_restore.md). Some companion journals retain their own persistent owners. Do not hand-edit or delete them to repair an error. Solar fields are not INI migration keys.
 

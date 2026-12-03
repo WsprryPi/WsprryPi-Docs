@@ -42,7 +42,7 @@ For a packaged station, follow [Forward station history](../Install/index.md#for
 - The local non-login account `wsprry-history-forwarder` has a different UID and primary group. Keep it out of `wsprry-history-observe` and `systemd-journal`.
 - The standard `wsprrypi.service` runs as root with group `www-data` and umask `0077`. Keep the reader separate from existing service and operator accounts. Only its exact UID may read the observation socket.
 
-1. Run `systemctl cat wsprrypi.service` and identify the effective `ExecStart`. Keep the active executable and all existing arguments. Review saved **Enable on Boot** and **Enable scheduling** before planning the backend restart. Finish any active transmission and make sure the station is safe to restart.
+1. Run `systemctl cat wsprrypi.service` and identify the effective `ExecStart`. Keep the active executable and all existing arguments. Review saved **Enable on Boot** and **Transmit** before planning the backend restart. Finish any active transmission and make sure the station is safe to restart.
 2. Check the existing drop-ins for `--history-observation`. If the effective command already includes it, keep the existing configuration and check the socket as described in step 4. For an administrator-managed setup, create a separate drop-in. The installer manages `60-history-observation.conf`.
 
    ```bash
