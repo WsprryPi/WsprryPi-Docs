@@ -168,7 +168,7 @@ This endpoint is used for:
 
 Paths below are backend paths; browser requests prepend `/wsprrypi`. Existing peer, Host, Origin, request-intent, authority, and revision checks remain required.
 
-- `GET /api/control/v1/host/fleet` and `GET /api/control/v1/host/fleet/operations` read held legacy assignments and durable duties. They do not reconnect or dispatch. Assignment mutations refuse with `migration_required`.
+- `GET /api/control/v1/host/fleet` and `GET /api/control/v1/host/fleet/operations` show assignments held for review and outstanding recovery duties. Assignment mutations refuse with `migration_required`.
 - `GET /api/control/v1/host/devices` and discovery resources supply management profiles and hints. **Use this device** backend selection is unavailable.
 - For a verified Pi, read its saved schedule with `GET /api/control/v1/targets/<device-id>/settings`. Save changes with `PUT` on the same resource using the current binding and revision. `Operation.Transmit` controls whether the Pi can transmit.
 - `GET /api/control/v1/targets/<device-id>/pico/status` reads a selected Pico’s validated native status through its bound management context.
