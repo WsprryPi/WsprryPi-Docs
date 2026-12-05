@@ -92,6 +92,7 @@ Install/macos_si5351
 :hidden:
 
 Install/beta7
+Install/rc2
 Install/rc1
 ```
 
