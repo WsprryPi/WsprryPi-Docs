@@ -83,7 +83,9 @@ Check the uppercase site locator, ordered millidegree window bounds, decimal CW 
 
 ## The Pi is missing scheduled transmissions
 
-Check **Transmit** on the Pi’s Operation page. To change the saved schedule, choose **Save schedule** under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) and wait for confirmed readback. Complete Maintenance initialization when required and resolve any reported ownership hold. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
+If initial setup is pending on the local Pi, follow **Review initial settings** to Setup, and correct any fields marked invalid. Setup saves valid edits automatically. If the save is unconfirmed, select **Check saved result** on Setup. Once the Pi confirms the save and finishes startup, transmission stays off until enabled on **Operation**.
+
+Check **Transmit** on the Pi’s Operation page and resolve any reported ownership hold before enabling transmission. To change the saved schedule, choose **Save schedule** under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) and wait for confirmed readback. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
 
 ## Wsprry Insights observations are missing
 

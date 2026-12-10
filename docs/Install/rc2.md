@@ -12,6 +12,6 @@ curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/
 
 `--release-tag v4.0.0-rc.2` pins the Pi executable. The installer selects the binary for the installed Raspberry Pi OS release (Bookworm or Trixie) and userspace architecture (ARMv6 or AArch64). The URL fetches the installer from `devel`, and `REPO_BRANCH=devel` selects that branch for supporting files. Rerunning the command installs the same executable version with the installer and supporting files available on `devel` at that time.
 
-After an upgrade, **Transmit** starts off. The Pi retains its saved **Enable on Boot** preference. If the station still needs initial setup, open **Maintenance** to review its settings.
+After an upgrade, **Transmit** starts off. The Pi retains its saved **Enable on Boot** preference. If the local transmitter needs initial setup, select **Review initial settings** to open [Setup](../User_Interface/Setup/index.md). Review the station settings. Valid edits save automatically after a short pause. Transmission stays off after the save.
 
 For the earlier Pi RC.1 and Pico RC.3 pair, see the [historical RC.1 installation guide](rc1.md).

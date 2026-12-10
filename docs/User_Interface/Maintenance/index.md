@@ -6,11 +6,11 @@ On a [controller-only installation](../../Install/controller.md), Maintenance pr
 
 ## Set up this transmitter
 
-On a new installation, open **Maintenance** and use **Set up this transmitter**. Review the **Station** and **Operation** sections, including your call sign, locator, and output selection. Other settings are available in the expandable sections. Select **Save initial settings** when the configuration is ready.
+On a new local transmitter, select **Review initial settings** in the Maintenance notice to open [Setup](../Setup/index.md). If Setup is already open, go directly to the station controls. Review your call sign, locator, and frequencies under **Signal Setup** and your output under **Transmitter**.
 
-Reviewing or editing the form does not save it. If validation fails, the form retains your entries. If the connection is interrupted during a save, use **Check saved result** before attempting another change.
+Opening Setup leaves the station settings unchanged. When you pause after an edit and the settings are valid, Setup saves them automatically. If a value is invalid, correct the highlighted field to resume autosave. If the connection is interrupted during a save, use **Check saved result** before attempting another change.
 
-Setup saves the settings with **Transmit** off. After the saved configuration and startup are verified, the ordinary Maintenance controls become available.
+Stay on Setup while the Pi confirms the save and finishes startup. Afterward, ordinary station edits save automatically and the Maintenance controls become available. **Transmit** stays off until you enable it on **Operation**.
 
 Updates and configuration resets retain the installation's scheduling history. If established history is missing or damaged, the page opens read-only recovery; it cannot use initial setup or Reset to bypass that condition. Review the saved schedule under [Setup → Scheduling](../Setup/Scheduling/index.md).
 

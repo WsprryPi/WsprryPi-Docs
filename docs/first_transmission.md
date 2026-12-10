@@ -6,7 +6,7 @@ Use this walkthrough after [installing WsprryPi](Install/index.md) to configure 
 
 Open the web address printed by the installer, normally `http://{name}.local/wsprrypi/`, using your Pi's hostname. If name resolution fails, use its IP address. Connect from the Pi's directly connected network.
 
-If initial setup is pending, open [**Maintenance → Set up this transmitter**](User_Interface/Maintenance/index.md#set-up-this-transmitter). Review **Station** and **Operation**, keep transmission disabled, and select **Save initial settings**.
+On a new local transmitter, select **Review initial settings** to open [Setup](User_Interface/Setup/index.md), or open Setup directly. Review your call sign, locator, frequencies, and transmitter output. When the station settings are valid, Setup saves your edits automatically. After the first save, wait for startup to finish before continuing. **Transmit** stays off.
 
 On **Operation**, keep transmission disabled while configuring. Review the [transmission controls](User_Interface/Operations/index.md): turning **Transmit** off lets a current transmission finish, while **Stop transmission** halts an ongoing transmission and disables future ones. Choose **Disable transmission on (re)boot** for the initial setup so a restart does not request transmission.
 
