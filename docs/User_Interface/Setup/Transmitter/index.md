@@ -29,6 +29,8 @@ If a save result is unconfirmed, keep the page open and use **Check saved result
 
 **Read-only recovery** means saved history or startup could not be verified. Save, Repair, and Restore defaults are unavailable; Restore defaults cannot erase that history. Preserve the saved files and resolve the reported startup or storage problem before attempting another change.
 
+If **Setup** shows **Transmitter output is blocked**, startup could not verify the transmitter output. Open **View startup messages in Logs** to see the reported fault. Station settings are read-only during this hold.
+
 ## GPIO
 
 GPIO-based transmissions are the typical method most people think of when they think of WsprryPi.  It uses a GPIO Pin attached to a clock generator on the Pi to transmit WSPR tones.
