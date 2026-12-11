@@ -5,12 +5,21 @@ The WsprryPi Support GPT can help you troubleshoot WsprryPi by reviewing your de
 
 Start here: [Open the WsprryPi Support GPT](https://chatgpt.com/g/g-6a43dc71d1988191b16ead50e3bb707b-wsprrypi-support-assistant).
 
+## Report a bug
+
+[Open a WsprryPi bug report](https://github.com/WsprryPi/WsprryPi/issues/new/choose) with the symptom, what you expected, and how to reproduce it. Include the version or last installation step if known. You can file the report even if you cannot collect diagnostics.
+
+- **Web interface available:** In Maintenance → Support Bundle, enter the issue number and follow the [web upload steps](../User_Interface/Maintenance/support_bundle.md#create-the-bundle). If you collected first, use **Create prefilled GitHub issue** after recording the upload.
+- **Terminal access only:** Request an [SSH submission command](../User_Interface/Maintenance/support_bundle.md#command-line-alternative) in the issue. The maintainer provides a command for that issue.
+- **Pi without internet access:** [Collect locally](../User_Interface/Maintenance/support_bundle.md#collect-on-a-disconnected-pi) if the collector is installed. File the report from a connected device.
+
+Use the case ID to identify a submitted bundle in the issue. Keep archives, receipts, hashes, transfer links, raw logs, and private contact details out of public reports.
+
 ## Quick Start
 
 1. Open the WsprryPi Support GPT.
 2. Describe the symptom, the expected result, and any error message.
-3. If you need developer help, [create and review a support bundle](../User_Interface/Maintenance/support_bundle.md).
-4. Review the readable `.tar.gz` locally. After approving its contents, upload only the encrypted `.age` file through the private Dropbox File Request.
+3. If you need developer help, [report the bug](#report-a-bug).
 
 A problem description is enough to start troubleshooting with the GPT.
 

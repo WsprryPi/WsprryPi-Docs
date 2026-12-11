@@ -11,8 +11,8 @@ A support bundle may identify you, your station, equipment, or network. It can i
 1. Open **Maintenance** in the WsprryPi web interface.
 2. In **Support Bundle**, select **Start support bundle**.
 3. Choose how to associate the bundle with your support request:
-   - Enter the number of an existing WsprryPi GitHub issue.
-   - Choose to create a GitHub issue after collection. Enter a useful problem description and contact method for the private bundle record.
+   - Select **I already have a WsprryPi GitHub issue** and enter its number.
+   - Select **I will create a GitHub issue after collection**. Enter a useful problem description and contact method for the private bundle record.
    - Choose **I am not using GitHub**. Enter a useful problem description and contact method.
 4. Leave **Actively probe I²C bus 1** cleared unless the maintainer specifically requests an active bus scan.
 5. Select **Create readable candidate**.
@@ -119,7 +119,7 @@ Look especially for callsigns or other station identifiers, host/user names, IP 
 6. Select **Download encrypted bundle**. Its filename ends in `.age`.
 7. Select **Download receipt** and keep the `.json` receipt with the encrypted file.
 
-Encryption runs locally on the Pi using the WsprryPi maintainer's public encryption key. Only the encrypted `.age` file is intended for Dropbox. The receipt records the case ID, filenames, sizes, SHA-256 digests, and encryption-key identifier needed to match and verify the received file. A SHA-256 digest is an integrity value, not a digital signature.
+Encryption runs locally on the Pi using the WsprryPi maintainer's public encryption key. In this browser workflow, select only the encrypted `.age` file on Dropbox. The receipt records the case ID, filenames, sizes, SHA-256 digests, and encryption-key identifier needed to match and verify the received file. A SHA-256 digest is an integrity value, not a digital signature.
 
 :::{danger}
 Never attach the readable `.tar.gz`, the encrypted `.age` file, the receipt, or a Dropbox transfer link to a public GitHub issue. The public issue should contain only the prepared case note and information you intentionally choose to publish.
@@ -172,10 +172,32 @@ The support-bundle API is restricted to loopback or a directly connected trusted
 
 ## Command-Line Alternative
 
-The Maintenance workflow is recommended because it handles support context, review consent, exact-byte finalization, encryption, receipt generation, signed upload availability, and truthful transfer state. The installed collector remains available for command-line troubleshooting:
+### Submit from an SSH terminal
+
+Use this route when the web interface is unavailable, including after a failed installation. The affected Pi needs an interactive terminal, sudo access, and outbound HTTPS.
+
+1. Open a [WsprryPi bug report](https://github.com/WsprryPi/WsprryPi/issues/new/choose) from a connected device, or use your existing issue. Ask the maintainer for the SSH submission command for that issue.
+2. Run the complete command supplied by the maintainer in an SSH session on the affected Pi. It checks the downloaded program’s SHA-256 digest before running it with sudo. Each Pi gets its own case ID. The terminal prints the private directory under `/var/tmp`, the readable archive path, its size, and collection warnings.
+3. Leave the approval prompt open. In a second SSH session, run these commands. Paste the full archive path from the first terminal when prompted. Replace `bundle/README.txt` with any listed text member to read its contents.
+
+   ```bash
+   read -r -p "Full archive path: " archive
+   sudo tar -tzf "$archive"
+   sudo tar -xOzf "$archive" bundle/README.txt | less
+   ```
+
+4. Return to the first terminal. Press Enter to decline and retain the readable archive locally, or enter `y` to approve encryption and transfer. The client sends the encrypted `.tar.gz.age` file and a separate JSON receipt. The receipt includes the issue, sizes, hashes, and the readable filename, which can contain the hostname. The readable `.tar.gz`, its checksum file, and the collection result stay on the Pi.
+5. After Dropbox accepts both files and their content hashes match, post the displayed case ID in the issue. If you ran the command on several Pis, list each case ID with a brief description such as “first Pi” or “second Pi.” The maintainer confirms inspection separately.
+
+If the transfer is interrupted or a hash check fails, the terminal reports an incomplete upload. Retry at the prompt to send the same encrypted file and receipt using fresh links. A partial delivery still needs a complete matching pair. If the allowance is closed, expired, or exhausted, ask the maintainer in the issue for another attempt. Keep the files private while awaiting assistance.
+
+### Collect on a disconnected Pi
+
+If the standalone collector is installed, run the following on the Pi to collect the information your user account can read. Some system logs require additional permissions. The collector reports gaps in coverage.
 
 ```bash
-/usr/local/lib/wsprrypi/collect-support-bundle.sh --help
+support_dir=$(mktemp -d /var/tmp/wsprrypi-local.XXXXXXXX) &&
+  /usr/local/lib/wsprrypi/collect-support-bundle.sh --output-dir "$support_dir"
 ```
 
-Without an explicit private output directory, the command-line collector writes its readable archive, SHA-256 sidecar, and result JSON in the current directory. It does not encrypt or upload them and does not reproduce the complete browser intake workflow. Active I²C probing remains opt-in through `--probe-i2c`.
+Keep the readable `.tar.gz`, its `.sha256` file, and its `.result.json` in the private directory. Review the archive locally using the tar commands above. From a connected device, file or update the issue and explain that the Pi is offline. If the collector is missing or the original snapshot matters, ask the maintainer for assistance. Once the Pi regains connectivity, the issue-specific SSH command collects a fresh candidate for review and private submission.
