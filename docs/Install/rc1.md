@@ -22,7 +22,7 @@ The published executables cover ARMv6 and AArch64 userspaces on Raspberry Pi OS 
 
 Use WsprryPico `1.0.0-rc.3` with this release. In Fleet firmware maintenance, choose **Specific version** and enter `1.0.0-rc.3`. Choose **Download and check image** to verify the public image, its provenance, and its settings compatibility before installation is offered. RC.3 remains a prerelease; **Stable release** does not select it. See [Add a WsprryPico](pico.md#compatible-software) and [Pico firmware over USB](../User_Interface/Setup/Transmitter/index.md#install-or-update-pico-firmware-over-usb) for settings retention and recovery.
 
-Pi 5-family GPIO installations select the published RP1-GPIO-CLK-DKMS `v1.0.1` provider. Driver installation, route selection, and enabling transmission remain separate actions. Pi GPIO and Si5351 qualification do not qualify Pico output.
+For this historical prerelease only, Pi 5-family GPIO installations selected the published RP1-GPIO-CLK-DKMS `v1.0.1` provider. Driver installation, route selection, and enabling transmission remain separate actions. Pi GPIO and Si5351 qualification do not qualify Pico output.
 
 ## Before upgrading
 
