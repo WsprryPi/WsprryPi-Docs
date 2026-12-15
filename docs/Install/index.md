@@ -36,7 +36,7 @@ This section may be the most challenging part of the whole installation.  *You m
 
 WsprryPi supports Raspberry Pi OS Trixie and Bookworm. Precompiled executables cover supported 32-bit ARMv6 and 64-bit AArch64 installations, including Pi 1 and Pi Zero systems.
 
-Use the [development installer](beta7.md) for automatic binary downloads. The stable-channel commands on this page continue to build the current stable application from source. OS support does not qualify every transmitter or band; see the [band qualification table](../About_Wsprry_Pi/index.md#band-qualification).
+Use the [development installer](beta7.md) for automatic binary downloads. The stable-channel commands on this page continue to build the current stable application from source. OS support does not qualify every transmitter or band; see the [band qualification table](../Advanced_Operations/output.md#band-qualification).
 
 You can use a full-featured desktop version with all the bells and whistles, or WsprryPi runs on the Lite version on an SD card as small as 2 GB (although a minimum of 8 GB seems more comfortable these days).  You can even run it headless without a keyboard, mouse, or monitor.  If you enable SSH, you can use your command line from Windows 10/11, macOS, or another Pi.
 

@@ -37,7 +37,7 @@ GPIO-based transmissions are the typical method most people think of when they t
 
 On Pi 5-family systems, a fresh installation supplies and validates the RP1 GPCLK provider and establishes neutral administration with no route selected. An update can restore an explicitly saved `rp1-gpclk` GPIO4 or GPIO20 route after neutral activation, with transmission disabled. A retained GPIO pin for another backend is not route consent. Installation alone does not qualify either route or authorize transmission.
 
-GPIO qualification depends on the processor clock profile, band, and mode. Use the accepted [band qualification table and numbered notes](../../../About_Wsprry_Pi/index.md#band-qualification). Unqualified combinations are blocked by default in scheduled operation and Test Tone; an experimental override cannot enable an Unavailable plan. Si5351 has its own qualification. See [GPIO Band Capabilities and Signal Quality](../../../FAQ/why_12m_looks_noisy.md) for the retained signal-quality evidence.
+GPIO qualification depends on the processor clock profile, band, and mode. Check the [band qualification table and numbered notes](../../../Advanced_Operations/output.md#band-qualification). Unqualified combinations are blocked by default in scheduled operation and Test Tone; an experimental override cannot enable an Unavailable plan. Si5351 has its own qualification. See [GPIO Band Capabilities and Signal Quality](../../../FAQ/why_12m_looks_noisy.md) for the retained signal-quality evidence.
 
 The output controls select the transmit pin and drive; frequency calibration is described [below](#gpio-frequency-correction-feedback).
 
@@ -76,7 +76,7 @@ Use the **Legacy GPIO power level** slider to select a pad drive code. The dashb
 
 The code keeps its stored value on every legacy Pi. Supported RP1 routes use a separate **RP1 GPIO drive strength** control with nominal settings of **2, 4, 8, or 12 mA**. Reported WSPR dBm is set independently. [Raspberry Pi GPIO pad drive settings](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio-pads-control)
 
-See [Measured bare-GPIO power](../../../Advanced_Operations/rf_electrical.md#measured-bare-gpio-power) for the conducted GPIO20 sweep. Measure RF power in the complete filtered and loaded RF path.
+See [Measured bare-GPIO power](../../../Advanced_Operations/output.md#measured-bare-gpio-power) for GPIO20 and GPIO4 measurements on four Raspberry Pi models. Measure RF power in the complete filtered and loaded RF path.
 
 ## Si5351
 

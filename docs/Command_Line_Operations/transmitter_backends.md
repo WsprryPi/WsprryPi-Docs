@@ -14,7 +14,7 @@
   - Si5351: 1–4
 
 - `--gpio-power-level <0-7>`  
-  Select the GPIO drive level. See the [nominal drive mapping](../User_Interface/Setup/Transmitter/index.md#gpio-power-level) and [measured bare-GPIO power](../Advanced_Operations/rf_electrical.md#measured-bare-gpio-power).
+  Select the GPIO drive level. See the [nominal drive mapping](../User_Interface/Setup/Transmitter/index.md#gpio-power-level) and [measured bare-GPIO power](../Advanced_Operations/output.md#measured-bare-gpio-power).
 
 - `--si5351-power-level <1-4>`  
   Set Si5351 output drive strength.
@@ -35,7 +35,7 @@ These options do not grant permission to transmit. The operator remains responsi
 
 Saved experimental settings use the [local settings command](saved_settings.md). Direct CLI switches affect the current invocation without rewriting saved values; repeated switches are processed left to right, so the last occurrence wins. Active `--ini-file` startup and monitored reload are retired.
 
-With an authorized frequency and a suitable attenuated, filtered RF path or dummy load, this command permits an Untested or Unqualified combination on a recognized amateur band for the current process:
+Use an authorized frequency and a filtered, suitably attenuated RF path with a suitable load. This example enables the override for one process. The 137,500 Hz Test Tone itself qualifies on all three GPIO profiles without the override. On 2200 m, the 500 MHz profile requires the override for WSPR only.
 
 ```bash
 sudo wsprrypi --allow-unqualified-frequency --test-tone 137500Hz --backend gpio
@@ -66,7 +66,7 @@ Use `sudo wsprrypi --settings read` for saved and active advanced values from th
 
 ## GPIO Backend
 
-GPIO qualification depends on the Raspberry Pi clock profile, band, and transmission mode. A band can be qualified for TONE, QRSS, FSKCW, or DFCW while WSPR remains unqualified. Requests for unqualified combinations are rejected before GPIO activation unless the experimental override is enabled; unavailable combinations remain blocked. Check the current [Band qualification](../About_Wsprry_Pi/index.md#band-qualification) table and its numbered notes before transmitting.
+GPIO qualification depends on the Raspberry Pi clock profile, band, and transmission mode. A band can be qualified for TONE, QRSS, FSKCW, or DFCW while WSPR remains unqualified. Requests for unqualified combinations are rejected before GPIO activation unless the experimental override is enabled; unavailable combinations remain blocked. Check the current [Band qualification](../Advanced_Operations/output.md#band-qualification) table and its numbered notes before transmitting.
 
 A steady test tone is not sufficient evidence that WSPR modulation will decode. See [GPIO Band Capabilities and Signal Quality](../FAQ/why_12m_looks_noisy.md) for the underlying signal-quality findings.
 

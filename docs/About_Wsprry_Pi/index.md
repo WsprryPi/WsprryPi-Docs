@@ -8,7 +8,7 @@ Connect the generated output through a [Low-Pass Filter to remove harmonics](htt
 Do not use WsprryPi without an appropriate low-pass filter. Unfiltered output can create harmonic interference on other bands.
 :::
 
-Before choosing hardware, read [What you need](../requirements.md). The tables below distinguish model compatibility from band and mode qualification.
+Before choosing hardware, read [What you need](../requirements.md). Check the [band qualification table](../Advanced_Operations/output.md#band-qualification) for the selected output, clock profile, and mode.
 
 ## Raspberry Pi model compatibility
 
@@ -45,11 +45,7 @@ Compute Modules retain the GPIO and I2C capabilities of their corresponding Rasp
 
 Raspberry Pi Pico boards are microcontrollers and cannot run the Linux WsprryPi application or its GPIO and Si5351 backends. A Pico 2 W running WsprryPico firmware schedules and executes its own transmissions. WsprryPi can manage its settings and native schedules through USB or a supported network management connection. Fleet can manage several devices. See [Add a WsprryPico](../Install/pico.md) for preparation and Pi setup. Standalone Pico use, hardware limits, and firmware details are in the companion [WsprryPico manual](https://wsprrypico.readthedocs.io/en/devel/).
 
-## Transmitter qualification
-
-Qualification is specific to the transmitter type, band, and GPIO clock profile.
-
-### GPIO clock profiles
+## GPIO clock profiles
 
 The GPIO hardware falls into three groups: the original Pi 1 family, Pi 2–4, and Pi 5. The SoC or package determines the oscillator frequency and GPIO clock source; Pi 2–4 do not all use the same PLLD frequency.
 
@@ -64,42 +60,6 @@ In the table, **SoC** means system-on-chip and **CM** means Compute Module. Cloc
 | Zero 2 W | <a href="https://www.raspberrypi.com/documentation/computers/processors.html#rp3a0">RP3A0</a> (BCM2710A1 die) | 500 MHz PLLD | 19.2 MHz |
 | Pi 4 B; Pi 400; CM4/CM4S | <a href="https://www.raspberrypi.com/documentation/computers/processors.html#bcm2711">BCM2711</a> | 750 MHz PLLD | 54 MHz |
 | Pi 5 | <a href="https://www.raspberrypi.com/documentation/computers/processors.html#bcm2712">BCM2712</a> / RP1 GPIO | 200 MHz PLL_SYS | 50 MHz |
-
-### Band qualification
-
-| Band | GPIO: Pi 1–3<br>500 MHz PLLD | GPIO: Pi 4<br>750 MHz PLLD | GPIO: Pi 5<br>200 MHz PLL_SYS | Si5351 |
-| --- | --- | --- | --- | --- |
-| 2200 m | <span class="qualification-status qualification-status--partial">Partial</span><sup>1</sup> | <span class="qualification-status qualification-status--qualified">Qualified</span><sup>2</sup> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 630 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 160 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 80 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 60 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 40 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 30 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 22 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 20 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 17 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 15 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 12 m | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 10 m | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 6 m | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 4 m | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 2 m | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unqualified">Unqualified</span> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--qualified">Qualified</span> |
-| 1.25 m | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> |
-| 70 cm | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> | <span class="qualification-status qualification-status--unavailable">Unavailable</span><sup>3</sup> |
-
-1. On 2200 m, the 500 MHz PLLD profile is qualified for TONE, QRSS, FSKCW, and DFCW; WSPR did not meet the decode requirement.
-2. On 2200 m, the Pi 4 uses the 54 MHz oscillator instead of the usual 750 MHz PLLD.
-3. WsprryPi supports direct output. Harmonic operation is unsupported and unqualified.
-
-- <span class="qualification-status qualification-status--qualified">Qualified</span>: The transmitter type produced usable output on that band during qualification testing.
-- <span class="qualification-status qualification-status--partial">Partial</span>: At least one supported mode is qualified on that band and at least one other mode is not. Check the numbered note before transmitting.
-- <span class="qualification-status qualification-status--unqualified">Unqualified</span>: The backend and mode combination did not meet the applicable carrier or decode gate. WsprryPi blocks the combination by default. An operator with appropriate authorization may enable it with the explicit experimental override and remains responsible for RF-path safety, filtering, and compliance with applicable rules.
-- <span class="qualification-status qualification-status--unavailable">Unavailable</span>: The backend cannot safely construct this output. Experimental overrides do not enable it.
-
-For local qualification testing, use a conducted, suitably attenuated and filtered path into a receiver or SDR. Begin and end with a known-qualified control, verify the requested carrier and mode behavior, and confirm that RF output is disabled afterward. Use [`--allow-unqualified-frequency`](../Command_Line_Operations/transmitter_backends.md) only for a controlled test of an Untested or Unqualified combination; it cannot enable an Unavailable combination.
-
-See [GPIO Band Capabilities and Signal Quality](../FAQ/why_12m_looks_noisy.md) for the GPIO qualification findings.
 
 ## Attribution
 

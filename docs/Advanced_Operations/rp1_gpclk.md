@@ -42,7 +42,7 @@ Transmission is blocked unless all route identities match and eligibility is con
 
 ## Understand the status
 
-Use the [band qualification table](../About_Wsprry_Pi/index.md#band-qualification) and its numbered notes as the accepted application band/mode statement. Keep these facts independent when reading API/diagnostic output:
+Use the [band qualification table](output.md#band-qualification) and its numbered notes to check which modes qualify on each band. Keep these facts independent when reading API/diagnostic output:
 
 - **Structural compatibility**: `Compatible-unqualified` means the provider's structural resource checks passed. It does not overwrite application qualification.
 - **External scoped evidence**: The installed qualification bundle supplements the exact provider software and package identities recorded with the measurements. GPIO4 and GPIO20 have independent finite conducted TONE evidence at 14,097,100 Hz, 2 mA, and nominal 200 MHz pll_sys. Seven accepted lifecycle cases per route do not prove every band, mode, board, or kernel.

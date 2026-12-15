@@ -6,7 +6,7 @@ The Pi can generate RF through a GPIO clock output or use an external Si5351 clo
 
 ## Start with one station
 
-1. Read [About WsprryPi](About_Wsprry_Pi/index.md) to check the Raspberry Pi model and band. For an introduction to reception reports and the protocol, see [About WSPR](About_WSPR/index.md).
+1. Read [About WsprryPi](About_Wsprry_Pi/index.md) to check Raspberry Pi model compatibility. Use [Output and Band Limits](Advanced_Operations/output.md) to choose an output for the intended band and mode. For an introduction to reception reports and the protocol, see [About WSPR](About_WSPR/index.md).
 2. Check [What you need](requirements.md) and prepare the RF path for the selected output.
 3. [Install WsprryPi](Install/index.md) on the Pi using the instructions for the chosen release.
 4. Follow [Your first WSPR transmission](first_transmission.md) to configure, start, monitor, and stop one local station.
@@ -25,7 +25,7 @@ The Pi can generate RF through a GPIO clock output or use an external Si5351 clo
 
 For shell-based operation, use [Command-Line Quick Start](Command_Line_Operations/quick_start.md). To add an external Pico 2 W after installing the Pi, use [Add a WsprryPico](Install/pico.md). Begin with {ref}`standalone operation <start-with-standalone-operation>` to learn the Pico's local capabilities before using Fleet. Its companion [manual](https://wsprrypico.readthedocs.io/en/devel/) covers device setup and recovery.
 
-Qualification depends on the backend, Raspberry Pi clock profile, band, and transmission mode. Check the [Band qualification](About_Wsprry_Pi/index.md#band-qualification) table before choosing hardware or a mode for a band. See [GPIO Band Capabilities and Signal Quality](FAQ/why_12m_looks_noisy.md) for the measured GPIO findings.
+Qualification depends on the backend, Raspberry Pi clock profile, band, and transmission mode. Check the [Band qualification](Advanced_Operations/output.md#band-qualification) table before choosing hardware or a mode for a band. See [GPIO Band Capabilities and Signal Quality](FAQ/why_12m_looks_noisy.md) for the measured GPIO findings.
 
 :::{note}
 The saved-settings, separate browser service, and backup/restore procedures apply to builds that support SQLite state. Check the installed executable's help for these commands, and follow the installation instructions for that version.
@@ -102,6 +102,7 @@ Install/rc1
 :hidden:
 
 About_WSPR/index
+Advanced_Operations/output
 Advanced_Operations/index
 Additional_Reading/validation_platform
 Internals/index
