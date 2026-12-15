@@ -14,6 +14,19 @@ Use the **RF Output Path** switch to choose between GPIO and Si5351. The switch 
 - **Si5351** - If detected, the Si5351 may be used on any supported Raspberry Pi.
 
 
+## Confirm a Raspberry Pi after an SD card move
+
+When an SD card or a copy of it boots on a different Raspberry Pi, WsprryPi compares the board’s hardware serial number with the last confirmed serial number. Even a replacement of the same model triggers **Different Raspberry Pi detected**. Transmission stays blocked while **Setup** remains available. The saved settings stay intact until confirmation.
+
+1. Open **Setup** on the Pi that now holds the card. Under **Review transmitter settings**, check the station identity and the wiring for the transmitter and other GPIO devices. The displayed settings are a draft.
+2. Under **Operation → Transmit Backend**, choose the output connected to this board. For a Pi 5, review the proposed **Raspberry Pi 5 GPIO (RP1)** selection. On a Pi 4, replace an RP1 choice marked **(saved, unavailable)** with **Raspberry Pi GPIO**. For either board, select **Si5351** if that is the attached transmitter.
+3. For GPIO, check that **Transmit Pin** matches the wiring. For Si5351, check the I2C adapter and address. If the output is unavailable, [resolve the hardware problem](../../../Advanced_Operations/configuration_troubleshooting.md#different-raspberry-pi-detected) before saving.
+4. Select **Confirm board and save**. A successful save records this board, keeps **Transmit** off, and sets **Enable on Boot** to **Never**.
+
+When normal Setup returns, verify the output under **Setup → Transmitter**. On a Pi 5, check the active RP1 route before enabling GPIO transmission. Enable transmission separately when the station is ready. Review **Enable on Boot** if the station should resume automatically after future restarts.
+
+An ordinary reboot on the confirmed board keeps that confirmation. Moving the card back to the original Pi after confirming another board requires confirmation again.
+
 ## Recover saved settings
 
 If saved transmitter settings prevent startup, **Setup** shows **Recover saved settings**. Transmission controls remain unavailable until startup is verified. The displayed values are an unconfirmed draft. Opening the page or editing a field does not save anything.
@@ -45,7 +58,7 @@ The output controls select the transmit pin and drive; frequency calibration is 
 
 GPIO4 and GPIO20 are the supported direct RF output choices. The selected pin is reserved by the GPIO backend even when transmission is disabled, because WsprryPi must retain ownership of the configured RF path for startup and safe-state handling.
 
-On a Pi 5 with RP1 support, the first validated startup after an upgrade keeps the saved GPIO4 or GPIO20 selection and the saved **Transmit** setting when it converts an older `gpio` backend to `rp1-gpclk`. For example, a station configured for GPIO20 with transmission off comes back with GPIO20 selected and transmission still off.
+On the same confirmed Pi 5 with RP1 support, the first validated startup after an upgrade keeps the saved GPIO4 or GPIO20 selection and the saved **Transmit** setting when it converts an older `gpio` backend to `rp1-gpclk`. For example, a station configured for GPIO20 with transmission off comes back with GPIO20 selected and transmission still off.
 
 On Pi 5, the route panel distinguishes **Requested** from **Active**. Selecting the other pin or None creates a draft; it does not autosave or redirect committed work. When the transmitter is completely idle, choose **Switch route** for GPIO4 or GPIO20. Choose **Remove route** for None. Choose **Cancel** to restore the persisted selection without changing the Pi.
 

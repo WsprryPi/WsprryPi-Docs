@@ -14,6 +14,17 @@ When the GPIO transmitter backend is selected, its configured GPIO4 or GPIO20 RF
 
 Resolve the conflict by changing either pin, disabling the ordinary GPIO role, or selecting the Si5351 backend. The reservation depends on the selected backend, not the **Transmit** switch, so turning transmission off does not release the GPIO RF output pin. Disabled ordinary roles may retain their pin values.
 
+## Different Raspberry Pi detected
+
+If **Setup** shows **Different Raspberry Pi detected** after moving or cloning an SD card, [review the transmitter settings and confirm the board](../User_Interface/Setup/Transmitter/index.md#confirm-a-raspberry-pi-after-an-sd-card-move). Restarting the service leaves the confirmation request in place. There is no need to restore defaults.
+
+- **Confirm this Raspberry Pi** means WsprryPi could not verify a previously saved board identity. Follow the same review steps, even if the card has stayed in this Pi.
+- **Raspberry Pi identity unavailable** means WsprryPi cannot verify the current board. Confirmation is unavailable. Check that the operating system reports a supported Pi model and a valid hardware serial number, then restart WsprryPi.
+- **(saved, unavailable)** identifies an output saved on the card that this Pi cannot use. Select a compatible output that matches the wiring. A Pi 4 skips RP1 route restoration.
+- If a Pi 5 lacks the RP1 provider, rerun the [WsprryPi installer](rp1_gpclk.md#installation-and-ownership) on the Pi 5 before confirming GPIO output. For an attached Si5351, check power, wiring, the I2C adapter, and the device address.
+
+If confirmation fails, correct the draft and try **Confirm board and save** again. Transmission remains blocked while the board is unconfirmed.
+
 (startup-transmission-is-inhibited)=
 ## Startup Transmission Is Inhibited
 
