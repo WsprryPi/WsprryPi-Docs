@@ -135,9 +135,9 @@ Technical information on the update check process is available in the [WsprryPi 
 
 ## Support Bundle
 
-Use **Support Bundle** when the WsprryPi maintainer asks for diagnostic information. The workflow records useful support context, creates a readable `.tar.gz` candidate locally, lets you inspect it, encrypts the exact bytes you approve, and hands only the encrypted `.age` file to a private Dropbox File Request.
+On protocol 2 builds, use **Support Bundle** on a trusted LAN to review a readable archive locally, approve encryption, and save the encrypted bundle and receipt. Sending both files from the Pi requires separate consent and either a maintainer allowance for an existing GitHub issue or a private invitation.
 
-Review the readable archive before encryption. See [Create and Share a Support Bundle](support_bundle.md) for privacy guidance, collection inventory, encrypted upload, receipt handling, truthful upload states, GitHub correlation, and cleanup.
+See [Create and Share a Support Bundle](support_bundle.md) for browser steps, standalone SSH commands, local export, and what to do if delivery is uncertain.
 
 ```{toctree}
 :maxdepth: 1
