@@ -7,13 +7,14 @@ Start here: [Open the WsprryPi Support GPT](https://chatgpt.com/g/g-6a43dc71d198
 
 ## Report a bug
 
-[Open a WsprryPi bug report](https://github.com/WsprryPi/WsprryPi/issues/new/choose) with the symptom, what you expected, and how to reproduce it. Include the version or last installation step if known. You can file the report even if you cannot collect diagnostics.
+If you use GitHub, [open a WsprryPi bug report](https://github.com/WsprryPi/WsprryPi/issues/new/choose) with the symptom, what you expected, and how to reproduce it. Include the version or last installation step if known. You can file the report even if you cannot collect diagnostics.
 
-- **Web interface available:** In Maintenance → Support Bundle, enter the issue number and follow the [web upload steps](../User_Interface/Maintenance/support_bundle.md#create-the-bundle). If you collected first, use **Create prefilled GitHub issue** after recording the upload.
-- **Terminal access only:** Request an [SSH submission command](../User_Interface/Maintenance/support_bundle.md#command-line-alternative) in the issue. The maintainer provides a command for that issue.
-- **Pi without internet access:** [Collect locally](../User_Interface/Maintenance/support_bundle.md#collect-on-a-disconnected-pi) if the collector is installed. File the report from a connected device.
+For private diagnostics on protocol 2 builds, choose one of two access paths.
 
-Use the case ID to identify a submitted bundle in the issue. Keep archives, receipts, hashes, transfer links, raw logs, and private contact details out of public reports.
+- **Existing issue** — Ask the maintainer to authorize an upload for that issue.
+- **No issue or GitHub account** — Request a private invitation from the maintainer with a problem description and follow-up contact. Keep the six-digit PIN private.
+
+Follow [Create and Share a Support Bundle](../User_Interface/Maintenance/support_bundle.md) for **Maintenance → Support Bundle** on a trusted LAN, [standalone SSH](../User_Interface/Maintenance/support_bundle.md#command-line-alternative), or [offline collection](../User_Interface/Maintenance/support_bundle.md#collect-on-a-disconnected-pi).
 
 ## Quick Start
 
@@ -58,7 +59,7 @@ For the Pico's own browser, firmware, standalone scheduler, or device reset, use
 
 A support bundle gives a developer useful diagnostic context. It can help identify configuration, runtime, audio, WSPR decoding, upload, and Raspberry Pi environment issues.
 
-Download the readable `.tar.gz` from **Maintenance** and inspect its contents locally. After approving that archive, upload only its encrypted `.age` file through the private Dropbox File Request. The [support-bundle guide](../User_Interface/Maintenance/support_bundle.md) explains support context, active I²C consent, review, encryption, receipts, Dropbox metadata, truthful upload reporting, GitHub correlation, and cleanup.
+Inspect the current readable archive locally before approving encryption. Keep the case ID, encrypted archive, and matching receipt private. With separate consent, the Pi sends both the encrypted archive and receipt for maintainer review. If delivery is uncertain, [check with the maintainer before retrying](../User_Interface/Maintenance/support_bundle.md#check-delivery). Never attach diagnostics to a public issue or GPT conversation.
 
 ## Example Questions
 
