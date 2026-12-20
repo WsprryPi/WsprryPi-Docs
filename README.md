@@ -1,6 +1,8 @@
 # Wsprry Pi Documentation
 
-The documents are written in Markdown with Sphinx and hosted on Read the Docs (RTD) and accessible via [wsprdocs.aa0nt.net](http://wsprdocs.aa0nt.net/).
+The documents are written in Markdown with Sphinx and hosted on Read the Docs (RTD) and accessible via [pidocs.wsprrypi.net](https://pidocs.wsprrypi.net/).
+
+Browse the other project manuals at the [documentation nexus](https://docs.wsprrypi.net/).
 
 ## RTD Documentation Labels
 
