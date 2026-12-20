@@ -9,10 +9,10 @@ Start here: [Open the WsprryPi Support GPT](https://chatgpt.com/g/g-6a43dc71d198
 
 If you use GitHub, [open a WsprryPi bug report](https://github.com/WsprryPi/WsprryPi/issues/new/choose) with the symptom, what you expected, and how to reproduce it. Include the version or last installation step if known. You can file the report even if you cannot collect diagnostics.
 
-For private diagnostics on protocol 2 builds, choose one of two access paths.
+Choose how to send private diagnostics before collecting a bundle on a protocol 2 build.
 
-- **Existing issue** — Ask the maintainer to authorize an upload for that issue.
-- **No issue or GitHub account** — Request a private invitation from the maintainer with a problem description and follow-up contact. Keep the six-digit PIN private.
+- **Initial submission by issue number** — Support Inbox decides whether the issue is eligible. Opening an issue does not guarantee delivery.
+- **Private or follow-up submission** — Request a six-digit PIN privately from the maintainer. Choose a PIN option even if you already have an issue. No GitHub account is required.
 
 Follow [Create and Share a Support Bundle](../User_Interface/Maintenance/support_bundle.md) for **Maintenance → Support Bundle** on a trusted LAN, [standalone SSH](../User_Interface/Maintenance/support_bundle.md#command-line-alternative), or [offline collection](../User_Interface/Maintenance/support_bundle.md#collect-on-a-disconnected-pi).
 
@@ -59,7 +59,7 @@ For the Pico's own browser, firmware, standalone scheduler, or device reset, use
 
 A support bundle gives a developer useful diagnostic context. It can help identify configuration, runtime, audio, WSPR decoding, upload, and Raspberry Pi environment issues.
 
-Inspect the current readable archive locally before approving encryption. Keep the case ID, encrypted archive, and matching receipt private. With separate consent, the Pi sends both the encrypted archive and receipt for maintainer review. If delivery is uncertain, [check with the maintainer before retrying](../User_Interface/Maintenance/support_bundle.md#check-delivery). Never attach diagnostics to a public issue or GPT conversation.
+Inspect the current readable archive locally before approving encryption. Keep both files, PINs, and contact details private. After confirmed delivery, the case ID can identify the submission in a public issue. With separate consent, the Pi sends both the encrypted archive and receipt for maintainer review. If delivery is uncertain, [check with the maintainer before retrying](../User_Interface/Maintenance/support_bundle.md#check-delivery). Never attach diagnostics to a public issue or GPT conversation.
 
 ## Example Questions
 

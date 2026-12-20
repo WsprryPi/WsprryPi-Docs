@@ -135,7 +135,7 @@ Technical information on the update check process is available in the [WsprryPi 
 
 ## Support Bundle
 
-On protocol 2 builds, use **Support Bundle** on a trusted LAN to review a readable archive locally, approve encryption, and save the encrypted bundle and receipt. Sending both files from the Pi requires separate consent and either a maintainer allowance for an existing GitHub issue or a private invitation.
+On protocol 2 builds, use **Support Bundle** on a trusted LAN to review a readable archive locally, approve encryption, and save the encrypted bundle and receipt. Sending both files from the Pi requires separate consent and either an eligible GitHub issue number for an initial submission or a private PIN from the maintainer. For a follow-up, start a new bundle and choose the PIN option even if the issue is still open.
 
 See [Create and Share a Support Bundle](support_bundle.md) for browser steps, standalone SSH commands, local export, and what to do if delivery is uncertain.
 

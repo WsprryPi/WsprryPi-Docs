@@ -1,24 +1,27 @@
 # Create and Share a Support Bundle
 
-Use a support bundle when the maintainer needs diagnostics from a particular Pi. Private delivery through Support Inbox requires a protocol 2 build. Some releases support only part of this procedure. If the controls differ, ask the maintainer for the [standalone SSH command](#command-line-alternative).
+Use a support bundle when the maintainer needs diagnostics from a particular Pi. Private delivery through Support Inbox requires a protocol 2 build. Some releases support only part of this procedure. If the controls differ, use the [standalone SSH command](#command-line-alternative).
 
 ## Arrange access before sending
 
-- **Existing GitHub issue** — Ask the maintainer for an upload allowance in the [WsprryPi issue](https://github.com/WsprryPi/WsprryPi/issues). An issue number alone cannot authorize delivery.
-- **No issue or GitHub account** — Request a private invitation from the maintainer. Describe the problem and provide a private way to follow up. This also applies if you plan to open an issue later.
+- **Initial submission by issue number** — [Open a WsprryPi issue](https://github.com/WsprryPi/WsprryPi/issues/new/choose) or use an existing one. A bug report needs no bundle. Support Inbox controls eligibility for one initial submission. An open issue alone does not guarantee access, and reopening it does not restore a used submission.
+- **Private submission** — Contact the maintainer privately for a six-digit PIN. No GitHub account is required. You can still open an issue afterward.
+- **Follow-up for an existing issue** — Request a new PIN privately. Start a new bundle and choose the follow-up PIN option even if you have an issue number. The maintainer links the new case to the issue in Support Inbox. If the last transfer was uncertain, [check delivery](#check-delivery) first.
 
 An invitation PIN expires 24 hours after creation or on first redemption, whichever comes first. The maintainer can revoke it earlier. Redemption can consume the PIN even if the transfer fails. Enter all six digits, including leading zeroes, only at the final send step. Keep the PIN out of commands, shell history, descriptions, screenshots, logs, and public issues.
 
-**Protect your privacy.** Diagnostics can identify you or your station through callsigns, locators, hostnames, network addresses, settings, and logs. Automatic redaction can miss secrets. Never send credentials. Keep the case ID and diagnostic files private, including in discussions about a public issue.
+**Protect your privacy.** Diagnostics can identify you or your station through callsigns, locators, hostnames, network addresses, settings, and logs. Automatic redaction can miss secrets. Never send credentials. Keep files, private contact details, and transfer links out of public issues. After confirmed delivery, use only the case ID as the public reference to the bundle.
 
 ## Create the Bundle
 
 Use your workstation browser to open the Pi's normal HTTP interface on a trusted, directly connected LAN. No local HTTPS setup is required. Someone on the LAN could read or alter the review page, downloaded archive, consent, or PIN over HTTP. Prefer [SSH](#command-line-alternative) on an untrusted network. The Pi handles external HTTPS and needs outbound access to the support policy, support service, and Dropbox, with working certificate verification.
 
 1. Open **Maintenance → Support Bundle** and select **Start support bundle**.
-2. Under **Describe the support request**, choose the applicable option.
-   - Select **I already have a WsprryPi GitHub issue** and enter the number in **Existing issue number**.
-   - Select **I will create a GitHub issue after collection** or **I am not using GitHub** and fill in **Problem description** and **Contact information**. Leave the PIN out of both fields.
+2. Under **How will you submit this bundle?**, choose the method before collection.
+   - **Use a GitHub issue number for an initial submission** — Enter the number in **Existing issue number**.
+   - **Use a private PIN and create a GitHub issue afterward** — Choose this for an optional public report after private delivery.
+   - **Use a private PIN for a follow-up or without GitHub** — Choose this for additional diagnostics or private support. For either PIN option, fill in **Problem description** and **Contact information**. Describe what changed for a follow-up. Leave the PIN out of both fields.
+
 3. Leave **Actively probe I²C bus 1** cleared unless the maintainer requests a scan and the attached devices tolerate active probing. Passive information is collected either way.
 4. Select **Create readable candidate**. When collection finishes, record the **Case ID** privately and select **Download readable candidate**.
 
@@ -40,36 +43,52 @@ Dropbox receives the encrypted archive and a **readable receipt** with the case 
 2. For an invitation, enter the **Six-digit invitation PIN** now. Clearing consent clears the PIN.
 3. Select **Send both files** once. The Pi sends the encrypted archive first and the receipt second. Closing the page does not cancel an active submission. Check [the transfer result](#check-delivery) before taking any further action.
 
-Each new case requires a fresh download, review, encryption approval, and submission consent, even for the same issue. Reloading the page or restoring it from browser history clears consent.
+To change methods after collection, save the files you need and start a new bundle. A PIN cannot be used with an issue-bound receipt. Each new case requires a fresh download, review, encryption approval, and submission consent, even for the same issue. Reloading the page or restoring it from browser history clears consent.
 
 ## Check delivery
 
-Confirmed delivery means both Dropbox content hashes matched. Maintainer inspection and acceptance are still pending. Keep the case ID and matching files private until the maintainer finishes the review.
+**Confirmed delivery** means both Dropbox content hashes matched. It does not confirm that the maintainer has seen or accepted the files. Save both files and the new case ID.
+
+- For an existing issue submitted by number, review and copy the prepared comment, select **Open existing GitHub issue**, sign in, and post the comment yourself.
+- To open an issue after private delivery, select **Create prefilled GitHub issue**, sign in, and review the public case note. Add a safe summary before posting. The original description and contact details stay in the encrypted archive.
+- For a private case or follow-up, give the new case ID to the maintainer privately. No new issue is needed.
+
+WsprryPi does not post to GitHub automatically.
 
 **Stop if delivery is uncertain.** If you see **Transfer unconfirmed** or delivery is interrupted, partial, or uncertain, stop. Decline any retry prompt. Do not request fresh links, switch methods, or send files manually. Keep the case ID, encrypted archive, and matching receipt. Contact the maintainer privately to reconcile both stored objects and check the issue allowance or invitation status before any retry or replacement PIN.
 
-If the browser reports **No files sent** or access is unavailable, ask the maintainer to check the allowance or invitation. A consumed PIN alone cannot confirm delivery.
+An issue allowance or PIN can be consumed before delivery is confirmed. Keep the case ID and any local files.
+
+- **Issue upload unavailable** — Contact the maintainer. Request a private PIN if another submission is needed.
+- **Invitation unavailable** — Contact the maintainer privately. This result alone does not explain why the PIN was refused.
+- **Service unavailable or disabled** — Keep the local export and ask the maintainer about availability. If sending had started, treat missing confirmation as uncertain delivery.
+- **Protocol incompatible** — Stop and use a supported build or consult the maintainer. Never bypass verification.
+- **Local export only** — If you stop before approving delivery, the files remain local. Downloading them does not submit a case.
 
 ## Command-line alternative
 
 From a workstation, open an interactive SSH session on the affected Pi. The standalone client collects on the Pi whether WsprryPi is running, stopped, broken, or absent. Leave the service as it is. Missing runtime data can limit diagnostics. The Pi needs sudo access, Bash, curl, sha256sum, Python 3, OpenSSL 3, and outbound HTTPS for the package and delivery. If `age` is missing, the client also needs a verified HTTPS download from the distribution for temporary use.
 
-Ask the maintainer in the authorized issue for the current issue command, or request the invitation command privately with the invitation. These reference forms were verified on December 17, 2026. Use the current maintainer-supplied command for your route. It downloads a temporary program and checks its SHA-256 digest before running it with sudo. Stop on any verification failure. Never bypass the check.
+Both commands download the same temporary program and verify its SHA-256 digest before running it with sudo. Stop on any verification failure. Never bypass the check. If you need help with SSH, ask the maintainer.
 
-### Existing authorized issue
+**RC.2.4 recovery guidance.** This SSH package may suggest asking for another attempt by issue number. For another submission, request a fresh PIN and collect a new bundle with `--invitation`. If delivery is uncertain, first ask the maintainer to check the previous case.
 
-Replace `ISSUE_NUMBER` with the authorized issue number before running the command on the Pi.
+(existing-authorized-issue)=
+### Initial submission by issue number
+
+Replace `ISSUE_NUMBER` with your WsprryPi issue number before running the command on the Pi.
 
 ```bash
-bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-1a105486c4b9617bc58fb821674f03867a24a030c7bcf3d90370c4f0e169a11f.pyz -o "$f"; echo "1a105486c4b9617bc58fb821674f03867a24a030c7bcf3d90370c4f0e169a11f  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net ISSUE_NUMBER'
+bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99.pyz -o "$f"; echo "09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net ISSUE_NUMBER'
 ```
 
-### Private invitation without an issue
+(private-invitation-without-an-issue)=
+### Private submission or follow-up
 
-Use `--invitation` alone. This form accepts neither an issue nor a PIN argument.
+Use `--invitation` alone, including for a follow-up on an existing issue or before opening a new issue. This form accepts neither an issue nor a PIN argument.
 
 ```bash
-bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-1a105486c4b9617bc58fb821674f03867a24a030c7bcf3d90370c4f0e169a11f.pyz -o "$f"; echo "1a105486c4b9617bc58fb821674f03867a24a030c7bcf3d90370c4f0e169a11f  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net --invitation'
+bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99.pyz -o "$f"; echo "09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net --invitation'
 ```
 
 ### Review and send over SSH
