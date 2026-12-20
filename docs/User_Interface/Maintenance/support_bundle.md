@@ -71,15 +71,13 @@ From a workstation, open an interactive SSH session on the affected Pi. The stan
 
 Both commands download the same temporary program and verify its SHA-256 digest before running it with sudo. Stop on any verification failure. Never bypass the check. If you need help with SSH, ask the maintainer.
 
-**RC.2.4 recovery guidance.** This SSH package may suggest asking for another attempt by issue number. For another submission, request a fresh PIN and collect a new bundle with `--invitation`. If delivery is uncertain, first ask the maintainer to check the previous case.
-
 (existing-authorized-issue)=
 ### Initial submission by issue number
 
 Replace `ISSUE_NUMBER` with your WsprryPi issue number before running the command on the Pi.
 
 ```bash
-bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99.pyz -o "$f"; echo "09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net ISSUE_NUMBER'
+bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-ea58d6eaf004c111b9f368dbdc32a85c5634e0a80e5644b4bd5a9948a93700a7.pyz -o "$f"; echo "ea58d6eaf004c111b9f368dbdc32a85c5634e0a80e5644b4bd5a9948a93700a7  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net ISSUE_NUMBER'
 ```
 
 (private-invitation-without-an-issue)=
@@ -88,7 +86,7 @@ bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto
 Use `--invitation` alone, including for a follow-up on an existing issue or before opening a new issue. This form accepts neither an issue nor a PIN argument.
 
 ```bash
-bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99.pyz -o "$f"; echo "09d27759f5c030a383e2a7a3fe83aa92991a8d8c2257ff188a4ef48469439a99  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net --invitation'
+bash -c 'set -eu; f=$(mktemp); trap '"'"'rm -f "$f"'"'"' EXIT; curl -fsS --proto "=https" https://support.wsprrypi.net/support-ea58d6eaf004c111b9f368dbdc32a85c5634e0a80e5644b4bd5a9948a93700a7.pyz -o "$f"; echo "ea58d6eaf004c111b9f368dbdc32a85c5634e0a80e5644b4bd5a9948a93700a7  $f" | sha256sum -c -; sudo python3 -I "$f" https://support.wsprrypi.net --invitation'
 ```
 
 ### Review and send over SSH
