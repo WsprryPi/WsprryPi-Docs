@@ -8,6 +8,8 @@ For a first local station, check [What you need](../requirements.md), review the
 
 For a development build, use [Development installation](beta7.md). For the pinned prerelease, use [RC.2 installation](rc2.md). For a host that manages remote transmitters without local output, use [Install a Controller-Only Host](controller.md).
 
+For the WsprryPi APT archive fingerprints, see [Package Signing and Verification](package_signing.md).
+
 ## Gather Hardware
 
 For installation on a Raspberry Pi, you need the following:

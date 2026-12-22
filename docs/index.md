@@ -94,6 +94,7 @@ Install/macos_si5351
 Install/beta7
 Install/rc2
 Install/rc1
+Install/package_signing
 ```
 
 ```{toctree}
