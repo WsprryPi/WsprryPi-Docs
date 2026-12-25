@@ -119,6 +119,8 @@ Request End once and inspect its result before another Start. Cleanup uncertaint
 
 ## Update Checker
 
+On a Raspberry Pi OS station managed by APT, follow [Station updates and recovery](../../Install/station_updates.md). A GitHub notification does not change the APT subscription or install a package. Check station readiness separately after updating.
+
 The WsprryPi UI automatically checks the running build against eligible releases and its trusted upstream branch on GitHub. A newer tagged release is shown as an **Update available**. A non-main development build may instead show **Newer branch build available** when its upstream branch contains the running commit and has newer commits.
 
 Tagged-release notifications provide a link to the [Releases page](https://github.com/WsprryPi/WsprryPi/releases/). Branch-build notifications identify the target branch and commit and direct prerelease users to their designated update channel; they do not present an unrelated Releases link.

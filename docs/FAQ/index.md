@@ -23,15 +23,7 @@ Low-Pass Filter Requirements <lowpass-filter-justification>
 (or-curl-22-the-requested-url-returned-error-404)=
 ## or `curl: (22) The requested URL returned error: 404`
 
-If this happens, the DNS redirect (vanity URL) I use to make the install command shorter and easier to type may have broken.
-
-**Explanation:** The installation command line uses an application called `curl` to download the target URL. The pipe operator (`|`) redirects that to whatever follows, in this case `sudo` and `bash`, so the script runs as soon as it downloads. If the redirect breaks, a normal HTML page may be returned instead of the shell script. Bash does not interpret HTML, so it stops immediately when it sees the leading `<`.
-
-You may use the following longer form instead:
-
-```bash
-curl -L https://raw.githubusercontent.com/WsprryPi/WsprryPi/main/scripts/install.sh | sudo bash
-```
+Stop if the installer returns HTML, a login page, or a missing file. Check network access and use the [current station instructions](../Install/index.md#install-wsprrypi). Do not pipe an error page into a shell or switch branches to bypass a failed download.
 
 (wspr-15-support)=
 ## WSPR-15 Support

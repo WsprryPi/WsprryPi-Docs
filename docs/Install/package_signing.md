@@ -1,6 +1,6 @@
 # Package Signing and Verification
 
-Use these fingerprints to check the WsprryPi APT archive keyring for Raspberry Pi OS. APT enrollment is not open yet. For current installation instructions, see [Installing WsprryPi](index.md).
+Use these fingerprints to check the WsprryPi APT archive keyring for Raspberry Pi OS. Check the fingerprints independently before running the RC.2.7 installer. After installation the keyring is at `/usr/share/keyrings/wsprrypi-archive-keyring.gpg`. For current installation instructions, see [Installing WsprryPi](index.md).
 
 ## Archive fingerprints
 
@@ -21,7 +21,7 @@ The primary key certifies the two signing subkeys. Either signing subkey can sig
 ## Check the public keyring
 
 1. Compare the three fingerprints above with the [WsprryPi signing record on GitHub](https://github.com/WsprryPi/WsprryPi/blob/d20eba499b7d2e7345f1cd50d40d588c4ae11c82/docs/development/apt-signing-recovery.md#trust-and-custody). Stop if the records disagree.
-2. In the directory containing the public keyring, run the following [GnuPG command](https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html). It displays the keys without importing them.
+2. Download the [pinned public keyring](https://raw.githubusercontent.com/WsprryPi/WsprryPi/263c4b8a5103ea08e2345374747a8016f45a61a2/scripts/apt/wsprrypi-archive-keyring.gpg) as `wsprrypi-archive-keyring.gpg`. In that directory, run the following [GnuPG command](https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html). It displays the keys without importing them.
 
    ```bash
    gpg --show-keys \

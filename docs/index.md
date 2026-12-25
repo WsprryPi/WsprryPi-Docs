@@ -8,7 +8,7 @@ The Pi can generate RF through a GPIO clock output or use an external Si5351 clo
 
 1. Read [About WsprryPi](About_Wsprry_Pi/index.md) to check Raspberry Pi model compatibility. Use [Output and Band Limits](Advanced_Operations/output.md) to choose an output for the intended band and mode. For an introduction to reception reports and the protocol, see [About WSPR](About_WSPR/index.md).
 2. Check [What you need](requirements.md) and prepare the RF path for the selected output.
-3. [Install WsprryPi](Install/index.md) on the Pi using the instructions for the chosen release.
+3. [Install WsprryPi](Install/index.md) on Raspberry Pi OS. For an APT station see [Updates and recovery](Install/station_updates.md).
 4. Follow [Your first WSPR transmission](first_transmission.md) to configure, start, monitor, and stop one local station.
 
 ## Find a task on an installed station
@@ -49,6 +49,9 @@ To configure these modes, see [Configure WSPR and CW](User_Interface/Setup/Signa
 About_Wsprry_Pi/index
 requirements
 Install/index
+Install/station_updates
+Install/beta7
+Install/package_signing
 first_transmission
 ```
 
@@ -88,13 +91,11 @@ Install/macos_si5351
 
 ```{toctree}
 :maxdepth: 1
-:caption: Other Installation Channels
+:caption: Historical Pi releases
 :hidden:
 
-Install/beta7
 Install/rc2
 Install/rc1
-Install/package_signing
 ```
 
 ```{toctree}

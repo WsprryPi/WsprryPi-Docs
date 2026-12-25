@@ -1,5 +1,10 @@
 # WsprryPi 4.0 RC.1 installation
 
+:::{warning}
+Historical instructions for this release only. For RC.2.7 use [Install WsprryPi](index.md#before-conversion). On an APT station use [Updates and recovery](station_updates.md).
+:::
+
+
 This prerelease provides Fleet controls on Operations and supports the published WsprryPico `1.0.0-rc.3` firmware. The latest stable release remains `v3.2.1`.
 
 This page describes the published RC.1 source pair. Its companion selection does not apply automatically to later development sources; use the [development installation guidance](beta7.md) for those builds.

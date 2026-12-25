@@ -9,9 +9,9 @@ The SQLite source implementation separates browser handling from transmitter and
 | Backend | `wsprrypi.service` | Private application state, scheduling, local output, and device management |
 | Browser service | `wsprrypi-web.service` | HTTP routes, including `/config`, and browser WebSockets through authenticated local IPC |
 | Maintenance worker | `wsprrypi-maintenance.service` | Durable encrypted backup/restore jobs and fixed backend lifecycle operations |
-| Apache/PHP | Existing web installation | UI assets at `/var/www/html/wsprrypi` and the existing `/wsprrypi/` proxy paths |
+| Apache/PHP | Existing web installation | UI assets at `/usr/share/wsprrypi/web` and the existing `/wsprrypi/` proxy paths |
 
-The WsprryPi executable is installed at `/usr/local/bin/wsprrypi` and has explicit process roles. The browser service is part of WsprryPi, not an Apache module. Apache still serves the UI and forwards HTTP and browser WebSocket traffic to it. Device-to-device network/TLS and USB management remain with the backend.
+The WsprryPi executable is installed at `/usr/bin/wsprrypi` and has explicit process roles. The browser service is part of WsprryPi, not an Apache module. Apache still serves the UI and forwards HTTP and browser WebSocket traffic to it. Device-to-device network/TLS and USB management remain with the backend.
 
 The backend owns `/var/lib/wsprrypi/application-state`, with the selected `generation-N/state.sqlite3`. SQLite is authoritative for supported local settings, Fleet definitions, and coordinated receipts. Private credentials, pairing history, and some per-target journals retain their own owners and must be captured coherently. Browser and settings CLI requests never open the database. SQLite is not a command queue, and a committed record cannot establish that a physical or remote action completed.
 

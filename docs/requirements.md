@@ -19,7 +19,7 @@ On Pi 5-family systems, GPIO output requires the installer-managed RP1 GPCLK pro
 - A Raspberry Pi, an SD card, and a regulated power supply with good ripple suppression.
 - A working Raspberry Pi OS installation with internet access and command-line access through SSH or a local console. Follow [installation prerequisites](Install/index.md#prerequisites) for OS and installer-channel details.
 - A computer or phone with a [supported browser](User_Interface/index.md#browser-requirements) and access to the Pi's directly connected network.
-- Synchronized UTC on the Pi. The installer configures Chrony; check [timing and calibration](Advanced_Operations/timing_calibration.md) if clock synchronization or RF frequency accuracy needs attention.
+- Synchronized UTC on the Pi. APT requires Chrony or a compatible time service; check [timing and calibration](Advanced_Operations/timing_calibration.md) if clock synchronization or RF frequency accuracy needs attention.
 
 The installer supplies the application, web interface, and supporting services. It changes the Pi's web-server and time-service configuration and disables the onboard audio path. Review [System Changes](Install/index.md#system-changes) before installing on a Pi that already runs other services.
 
@@ -38,6 +38,6 @@ Use the [RF and Electrical Reference](Advanced_Operations/rf_electrical.md) to p
 
 ## Install and continue
 
-Use [Installing WsprryPi](Install/index.md) for a normal Pi installation. That page distinguishes stable-channel commands from the development-channel procedure. Linux and macOS USB Si5351 installations have separate guides under **Optional Setups**.
+Use [Installing WsprryPi](Install/index.md) for a normal Pi installation. RC.2.7 uses the WsprryPi testing channel. Linux and macOS USB Si5351 installations have separate guides under **Optional Setups**.
 
 After installation, follow [Your first WSPR transmission](first_transmission.md).

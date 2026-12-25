@@ -1,5 +1,10 @@
 # WsprryPi 4.0 RC.2 installation
 
+:::{warning}
+Historical instructions for this release only. For RC.2.7 use [Install WsprryPi](index.md#before-conversion). On an APT station use [Updates and recovery](station_updates.md).
+:::
+
+
 Use this procedure to install or update WsprryPi on a Raspberry Pi. For a station with a Pico 2 W, the companion firmware is [WsprryPico RC.4 (`v1.0.0-rc.4`)](https://github.com/WsprryPi/WsprryPico/releases/tag/v1.0.0-rc.4). Installing Pico firmware is a separate step.
 
 ## Install or update

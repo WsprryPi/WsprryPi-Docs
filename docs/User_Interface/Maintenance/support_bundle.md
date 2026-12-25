@@ -110,7 +110,7 @@ If the Pi lacks outbound HTTPS, use local collection. If the standalone collecto
 
 ```bash
 support_dir=$(mktemp -d /var/tmp/wsprrypi-local.XXXXXXXX) &&
-  /usr/local/lib/wsprrypi/collect-support-bundle.sh --output-dir "$support_dir"
+  /usr/lib/wsprrypi/collect-support-bundle.sh --output-dir "$support_dir"
 ```
 
 If Maintenance is available, you can also stop after **Download readable candidate**. For a shell export, keep the readable `.tar.gz`, `.sha256`, and `.result.json` together privately. If neither collector is available or the original snapshot matters, ask the maintainer for help from a connected device. A later standalone run collects a fresh archive.

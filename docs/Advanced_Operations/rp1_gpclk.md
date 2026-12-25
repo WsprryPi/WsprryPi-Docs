@@ -4,27 +4,13 @@ On Raspberry Pi 5-family systems, the WsprryPi installer resolves, installs, and
 
 ## Installation and ownership
 
-Use the normal WsprryPi installer. **Passive package installation** installs files without loading modules, applying overlays, operating services, or enabling output. **Neutral activation** is the separate managed step establishing runtime administration. **Route selection/restoration** is another explicit transaction. These steps do not establish live-output authorization.
+RC.2.7 uses [station APT installation](../Install/index.md#before-conversion) to prepare the running kernel, install RP1 2.0.6, and coordinate runtime ownership. Older Pi models keep the dependency inactive. Finish recovery and remove any 1.x installation through its original owner before installing 2.x. Use [station removal](../Install/station_updates.md#removal-and-reset) to retire an owned runtime. Never delete ownership records to bypass a refusal.
 
-RP1-GPCLK-DKMS reports its product version from its canonical version header. WsprryPi requires compatible UAPI, runtime, and lifecycle interfaces. With automatic selection, WsprryPi uses [v2.0.0](https://github.com/WsprryPi/RP1-GPCLK-DKMS/releases/tag/v2.0.0) and stops if the tag does not resolve to the [pinned source commit](https://github.com/WsprryPi/RP1-GPCLK-DKMS/commit/8a724016587a3ecccf038ee26067c01c15c8473f). Explicit `release` selection chooses the latest eligible published release, including prereleases, and fails if none is available. Selection does not fall back to development source. Explicit development source selection remains available. Automatic installation on supported Pi 5/CM5 systems is independent of the selected transmit backend. Si5351 leaves the provider available for later use. `INSTALL_RP1_GPCLK_DKMS=false` skips provider installation.
-
-WsprryPi selects and authenticates the source, supplies its interface requirements, and calls the provider's public lifecycle interface. RP1-GPCLK-DKMS owns version classification, native installation, runtime preparation, recovery, removal, and absence checks. Its receipt is `/var/lib/rp1-gpclk-dkms/provider-installation.json`; WsprryPi is recorded as the client.
-
-Use a clean provider installation for RP1-GPCLK-DKMS 2.x or later. If an earlier provider is present, keep transmission disabled and use its original lifecycle tools to recover and remove it. Verify removal before installing the new provider. Stop if ownership or recovery inputs are uncertain. Never rename or edit receipts. Preserve application settings, both SQLite databases, History, credentials and unrelated station files.
-
-Identical incoming inputs retain the owned installation. Changed incoming payloads at equal semantic-version precedence replace it, and a compatible higher version upgrades it. Build metadata does not affect semantic-version precedence; Debian package ordering is checked separately for release transitions. These operations preserve exact native ownership and recovery checks. Manual edits to installed provider code are preserved and stop replacement; they are different from deliberate changes to incoming installation files. Downgrades require explicit owning removal and reinstall. Transmission remains disabled while the normal installer prepares neutral administration and restores an explicitly saved RP1 route.
-
-By default, `REMOVE_RP1_GPCLK_DKMS=auto` removes the attributable provider installed for WsprryPi. `true` explicitly requests owning removal; `false` preserves the provider. Uninstall requires verified provider absence before reporting that it was removed. It retires unchanged application-owned files and generated defaults. Pre-existing or modified operator data, configured fleet records, shared operating-system packages, and `picotool` are retained. Modified code or uncertain required ownership produces a cleanup failure. Provider recovery evidence is retained until its transaction is terminal and no live reference requires it.
-
-If installation or required cleanup fails, preserve the error and recovery files. Do not delete ownership records to bypass a refusal.
-
-On a Pi 5 with RP1 support, the first startup that validates an older onboard GPIO configuration changes the saved backend from `gpio` to `rp1-gpclk`. It keeps the selected transmit pin (GPIO4 or GPIO20) and the saved **Transmit** setting. An explicit Si5351 selection stays selected. To check which GPIO route the provider is using, see **Active** in the [Transmit Pin panel](../User_Interface/Setup/Transmitter/index.md#transmit-pin).
+After moving a card or cloning a station, review the board and transmitter in Setup. A changed board requires explicit confirmation before transmission can resume. A saved GPIO selection alone cannot authorize output.
 
 Application startup recovery applies only when the saved transmit backend is `rp1-gpclk`. Other backends do not require RP1 restoration support in the application executable or depend on provider recovery records. RP1 recovery does not change their saved transmit or boot settings.
 
-For RP1 operation, startup still requires an application executable with RP1 recovery support. If provider validation fails, an application with the required support can start idle for diagnostics. This does not authorize route restoration or output. An executable without the required recovery support is refused. See [development startup and recovery](../Install/beta7.md#startup-and-recovery-after-a-failed-update) for the limits of executable recovery after a failed installation.
-
-The maintained [installation and migration procedure](https://github.com/WsprryPi/WsprryPi/blob/devel/docs/rp1-gpclk-dkms-installation.md) defines the owning recovery boundaries.
+For RP1 operation, startup still requires an application executable with RP1 recovery support. If provider validation fails, an application with the required support can start idle for diagnostics. This does not authorize route restoration or output. An executable without the required recovery support is refused. See [interrupted updates](../Install/station_updates.md#interrupted-updates) for recovery steps.
 
 RP1 plans use nominal **200 MHz pll_sys**, with intrinsic `-46.245 ppm` plus separately selected additional correction. That default is not a board-specific calibration or a new qualification result. See [calibration accounting](timing_calibration.md). Runtime readiness, exclusive ownership, and the application's bounded operation confirmation remain necessary. Saving a route or starting the application does not authorize transmission.
 
@@ -85,14 +71,14 @@ The collector also includes the maintained qualification consumer's verified loc
 <span id="qualification-cache-and-installed-commands"></span>
 ### Installed evidence and status
 
-The application installs its maintained consumer, pinned reference, and complete four-file evidence bundle under `/usr/local/lib/wsprrypi`. One application-owned receipt covers all six files. This also happens when an update skips an unchanged provider. Legacy helper/reference receipts can be upgraded or removed; foreign or modified files are retained and reported. Interrupted upgrades can be retried.
+The core package supplies the qualification tool, pinned reference, and four evidence files under `/usr/lib/wsprrypi`. Complete any interrupted package operation before using the tool.
 
 The bundle preserves evidence source `bb6815446beb9b96853ad5a353b0d355d4975710` and all four pinned SHA-256 identities. The bundle metadata identifies that evidence; no separate download is required. Installation and status need no evidence network refresh. The `refresh` command verifies local bundled bytes and optionally exports them; it does not fetch a release. A provider version alone is insufficient attribution.
 
 For a local diagnostic on an installed host, the maintained consumer supports:
 
 ```bash
-python3 /usr/local/lib/wsprrypi/rp1_qualification.py status --route gpio4
+python3 /usr/lib/wsprrypi/rp1_qualification.py status --route gpio4
 ```
 
 Use `gpio20` when inspecting that selected route. This performs bounded passive provider inspection and reads the verified installed bundle/ownership evidence; it never downloads or refreshes metadata. Read permissions must permit the installed provider and evidence inspection. Failure to inspect remains unknown; it is not permission to infer safe output. Route, exact source/package, both UAPIs, overlay/artifact inventory, and both loaded module build notes must agree before attribution. Wrong-route/build evidence is refused independently for each route.

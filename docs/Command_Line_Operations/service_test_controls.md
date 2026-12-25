@@ -56,7 +56,7 @@ For a packaged station, follow [Forward station history](../Install/index.md#for
    ```ini
    [Service]
    ExecStart=
-   ExecStart=/usr/local/bin/wsprrypi -J --state-directory /var/lib/wsprrypi/application-state --history-observation
+   ExecStart=/usr/bin/wsprrypi -J --state-directory /var/lib/wsprrypi/application-state --history-observation
    ```
 
 4. Apply the change during the planned restart. Check the service status, then check that `/run/wsprrypi-observation/producer.sock` exists. The configured Wsprry Insights reader must also confirm it can connect to the expected backend.
