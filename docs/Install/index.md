@@ -1,6 +1,6 @@
 # Install or update
 
-Use a terminal on the Raspberry Pi or connect over SSH. These instructions are for Raspberry Pi OS Bookworm or Trixie, 32-bit or 64-bit. For a separate computer, see [Install a controller](controller.md).
+Before installing, check [What you need](../requirements.md). On Raspberry Pi OS Bookworm or Trixie, open a terminal on the Pi or connect over SSH. For a separate computer, see [Install a controller](controller.md).
 
 **Choose one starting point.** A fresh install already enrolls the Pi in APT. You do not need a separate enrollment step.
 
@@ -79,30 +79,6 @@ The testing channel offers `v4.0.0-rc.2.8` as `4.0.0~rc.2.8-1+bookworm.1` on Boo
 
 Conversion uses established SQLite settings first and stops if that state is invalid. If no SQLite state exists, it uses `/usr/local/etc/wsprrypi.ini`, then `/usr/local/etc/wspr.ini`, then defaults.
 
-## Gather Hardware
-
-For installation on a Raspberry Pi, you need the following:
-
-- A Raspberry Pi
-- An SD card for the OS image
-- A power supply for the Pi.  Pay attention to potentially noisy power supplies here.  Use a well-regulated supply with sufficient ripple suppression.  You may see supply ripple as mixing products centered around the transmit carrier, typically at 120Hz (60Hz mains frequency) and 100Hz (50Hz mains frequency).
-
-To use a Pico 2 W as an external output, follow [Add a WsprryPico](pico.md). It covers connection and Fleet setup on an installed Pi and links to the Pico's firmware and hardware instructions.
-
-If you choose the Si5351 backend, you also need an Si5351 clock generator. While I have provided a KiCad design for a Pi HAT with a purpose-built circuit surrounding the Si5351, you may also use one of the common breakout boards:
-
-- [Adafruit Si5351 Clock Generator Breakout](https://learn.adafruit.com/adafruit-si5351-clock-generator-breakout/overview) - This board uses a 25 MHz crystal.
-- [QRP Labs Si5351A Synthesizer](https://www.qrp-labs.com/synth.html) - This kit is supplied with a 27 MHz crystal and supports optional TCXO configurations.
-
-The Pi header I2C connection uses GPIO2 and GPIO3. For a USB-connected Si5351, follow the host-specific guide:
-
-- [Linux USB I2C setup](linux_si5351.md): kernel driver, stable adapter identity, permissions, and qualification limits.
-- [macOS USB I2C setup](macos_si5351.md): native MCP2221A transport, source build, direct CLI and saved settings, and qualification limits.
-
-## Prerequisites
-
-Use Raspberry Pi OS Bookworm or Trixie with internet access, synchronized time, and a local console or SSH. Lite and Desktop are supported. The installer detects the userspace with `dpkg`. A 32-bit installation uses armhf even on a 64-bit kernel. Leave the transmitter disconnected during first setup. Review [station requirements](../requirements.md) before connecting hardware.
-
 ## System Changes
 
 Enrollment installs the verified archive keyring and a source scoped to that keyring. The full profile includes web services. Review local service overrides before conversion. Check [RP1 requirements](../Advanced_Operations/rp1_gpclk.md) separately for Pi 5 GPIO output.
@@ -120,11 +96,6 @@ From a local checkout, `sudo ./scripts/install.sh --binary-source build` builds 
 ## Uninstall WsprryPi
 
 See [Removal and reset](station_updates.md#removal-and-reset) before removing packages. Removing the metapackage alone leaves the application installed.
-
-
-## Additional Hardware
-
-The direct GPIO backend can use GPIO4 (header pin 7) or GPIO20 (header pin 38), but its square-wave output requires the filtering, DC blocking, and protection described in the [RF and Electrical Reference](../Advanced_Operations/rf_electrical.md). Do not connect an antenna directly to an unfiltered GPIO pin.
 
 
 ## Optional network diagnostic logging

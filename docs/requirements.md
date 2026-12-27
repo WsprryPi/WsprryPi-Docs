@@ -1,6 +1,6 @@
 # What you need
 
-Start with one Raspberry Pi and one local transmitter output. Add remote Pi or Pico outputs after learning the local controls. Before installing, choose a hardware path and prepare its RF connections.
+Choose an output and gather the hardware for that path. Leave the transmitter disconnected during installation.
 
 ## Choose an output
 
@@ -12,16 +12,29 @@ Start with one Raspberry Pi and one local transmitter output. Add remote Pi or P
 
 A model marked **Tested** does not qualify every band or mode. Check the [band qualification table and its numbered notes](Advanced_Operations/output.md#band-qualification) for the selected output. Pi qualification does not qualify Pico output.
 
+### Raspberry Pi GPIO
+
+GPIO4 is on header pin 7. GPIO20 is on header pin 38. Check the supported route for your model before wiring.
+
 On Pi 5-family systems, GPIO output requires the independently installed RP1 GPCLK driver and an explicitly selected route. A fresh installation leaves output disabled and neither route selected. See [RP1 GPCLK](Advanced_Operations/rp1_gpclk.md).
+
+### Si5351 clock generator
+
+Match the reference frequency to the crystal on your board. Two common options are listed below.
+
+- [Adafruit Si5351 Clock Generator Breakout](https://learn.adafruit.com/adafruit-si5351-clock-generator-breakout/overview) - This board uses a 25 MHz crystal.
+- [QRP Labs Si5351A Synthesizer](https://www.qrp-labs.com/synth.html) - This kit is supplied with a 27 MHz crystal and supports optional TCXO configurations.
+
+For header I2C, use GPIO2 (SDA) and GPIO3 (SCL). For USB adapters, follow the [Linux](Install/linux_si5351.md) or [macOS](Install/macos_si5351.md) setup guide.
 
 ## Prepare the Pi and browser
 
-- A Raspberry Pi, an SD card, and a regulated power supply with good ripple suppression.
-- A working Raspberry Pi OS installation with internet access and command-line access through SSH or a local console. Follow [installation prerequisites](Install/index.md#prerequisites) for OS and installer-channel details.
+- A Raspberry Pi, an SD card, and a regulated power supply with good ripple suppression. Supply ripple can produce unwanted signals 100 Hz or 120 Hz from the carrier.
+- Raspberry Pi OS Bookworm or Trixie, Lite or Desktop, 32-bit or 64-bit, with internet access and command-line access through SSH or a local console.
 - A computer or phone with a [supported browser](User_Interface/index.md#browser-requirements) and access to the Pi's directly connected network.
 - Synchronized UTC on the Pi. APT requires Chrony or a compatible time service; check [timing and calibration](Advanced_Operations/timing_calibration.md) if clock synchronization or RF frequency accuracy needs attention.
 
-The installer supplies the application, web interface, and supporting services. It changes the Pi's web-server and time-service configuration and disables the onboard audio path. Review [System Changes](Install/index.md#system-changes) before installing on a Pi that already runs other services.
+The full installation includes the web interface. A core-only installation uses a separate controller. Review [System Changes](Install/index.md#system-changes) before installing on a Pi that already runs other services.
 
 ## Prepare the station and RF path
 
@@ -38,6 +51,6 @@ Use the [RF and Electrical Reference](Advanced_Operations/rf_electrical.md) to p
 
 ## Install and continue
 
-Use [Installing WsprryPi](Install/index.md) for a normal Pi installation. Fresh enrollment defaults to the WsprryPi testing channel. Linux and macOS USB Si5351 installations have separate guides under **Optional Setups**.
+[Install or update](Install/index.md) includes commands for a fresh installation, APT enrollment, and existing nodes.
 
 After installation, follow [Your first WSPR transmission](first_transmission.md).
