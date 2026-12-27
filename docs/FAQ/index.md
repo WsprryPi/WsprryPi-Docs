@@ -23,7 +23,7 @@ Low-Pass Filter Requirements <lowpass-filter-justification>
 (or-curl-22-the-requested-url-returned-error-404)=
 ## or `curl: (22) The requested URL returned error: 404`
 
-Stop if the installer returns HTML, a login page, or a missing file. Check network access and use the [current station instructions](../Install/index.md#install-wsprrypi). Do not pipe an error page into a shell or switch branches to bypass a failed download.
+Stop if the installer returns HTML, a login page, or a missing file. Check network access and use the [current station instructions](../Install/index.md#fresh-install). Do not pipe an error page into a shell or switch branches to bypass a failed download.
 
 (wspr-15-support)=
 ## WSPR-15 Support

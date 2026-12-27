@@ -1,12 +1,12 @@
 # Node updates and recovery
 
-**Stop before any command if RP1 is managed or ownership is uncertain.** Keep the old client and recovery tools installed. For script installations and RC.2.7 with admission hooks follow [Install or update](index.md#before-conversion) first.
+**Stop before any command if RP1 is managed or ownership is uncertain.** Keep the old client and recovery tools installed.
 
 ## Ordinary updates
 
-Existing subscriptions without node components keep their installed node and driver versions. Run the installer once on eligible nodes, including those without old hooks, to enable updates on the same channel. Do not add components by hand.
+If you installed by script or still use the RC.2.7 repository, follow [Move an existing installation](index.md#move-an-existing-installation-to-the-new-apt-packages) once before ordinary upgrades.
 
-For enrolled hook-free nodes, turn off **Transmit enabled** before maintenance if silence is required. Services may restart and saved schedules can resume. Review proposed package changes before accepting.
+For an enrolled node that has completed the transition, turn off **Transmit enabled** before maintenance if silence is required. Services may restart and saved schedules can resume. Review proposed package changes before accepting.
 
 ```bash
 sudo apt update && sudo apt upgrade

@@ -219,6 +219,12 @@ footer a:focus-visible {
     padding: 1rem 1.1rem;
 }
 
+/* Keep each installation command visible and copyable as one line. */
+.rst-content #install-or-update .highlight pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .rst-content table.docutils {
     border: 1px solid var(--wsprrypi-docs-border-color);
     border-radius: 0.75rem;
