@@ -1,6 +1,42 @@
-# Installing WsprryPi
+# Install or update
 
-For Raspberry Pi OS stations, start with [Before conversion](#before-conversion), then [install RC.2.7](#install-wsprrypi). For existing APT installations use [Updates and recovery](station_updates.md). For a computer that manages remote transmitters use [Controller-only installation](controller.md).
+(install-wspr)=
+## Install WsprryPi
+
+For a separate controller, see [Controller-only installation](controller.md). Review [hardware](#gather-hardware), [prerequisites](#prerequisites), and [archive fingerprints](package_signing.md) before enrollment.
+
+## Before conversion
+
+APT selects the candidate for the subscribed channel. The testing release is `v4.0.0-rc.2.8` with these package versions.
+
+- Bookworm — `4.0.0~rc.2.8-1+bookworm.1`
+- Trixie — `4.0.0~rc.2.8-1+trixie.1`
+
+**Stop if RP1 is managed by an earlier installation or ownership is uncertain.** This includes RC.2.7 nodes with both the managed driver and APT admission hooks. Do not upgrade either package, remove hooks, or run the installer. Keep the existing client, driver, receipts, and recovery tools together. Ask the maintainer to establish a supported retirement procedure first.
+
+Use Raspberry Pi OS Bookworm or Trixie on armhf or arm64. If silence is required, turn off **Transmit enabled** on the intended node before maintenance. Allow active work to finish and save changes. Services may restart and saved schedules may resume during ordinary APT upgrades.
+
+On a new node, the command enrolls APT in testing and installs the full node with the web interface. It converts eligible v1–v4 script installations in place without another prompt. RC.2.2 can convert directly. Conversion stops services and retains valid settings and scheduling intent. It uses established SQLite settings first. Invalid established state stops conversion. Without that state it uses `/usr/local/etc/wsprrypi.ini`, then `/usr/local/etc/wspr.ini`, then defaults. After a successful import, conversion removes the imported INI and obsolete files without an automatic backup. Conversion sets `Transmit = False` and `Enable on Boot = Never`.
+
+On an eligible RC.2.7 node with admission hooks, finish recovery and review holds first. Run the command below directly in a shell before using APT to update the node. It retires old hooks during the upgrade. It does not retire managed RP1. Existing subscriptions and profiles are preserved. Conflicting selections are refused.
+
+**New nodes and testing subscribers** can use this command. For an existing subscription on another channel, omit `--channel testing`. Stable does not offer this release candidate.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo env REPO_BRANCH=devel bash -s -- --channel testing
+```
+
+The default for fresh enrollment is testing. `REPO_BRANCH` selects the matching installer companion. APT selects the package version. For a fresh node, append `--core-only` to omit the web interface or `--repository-only` to configure the source and keyring without changing node packages, hooks, or script ownership. RP1 is optional and installed separately.
+
+Existing subscriptions without node components keep their installed node and driver versions. Run the installer once on eligible nodes, including those without old hooks, to enable updates on the same channel. Do not add components by hand.
+
+Once the node is enrolled and the old hooks are gone, use `sudo apt update && sudo apt upgrade`. Check proposed changes and respect holds. Saved policy persists. A normal node update does not initiate a reboot. A standalone RP1 upgrade leaves the running modules in place. Schedule a maintenance reboot to load the new modules. Verify both modules and route readiness afterward.
+
+On the controller, select the intended node under **Device** when available. Keep transmission off while checking identity, settings, schedule, backend, readiness, and the active route under **Setup → Transmitter** and **Operation**. Once ready to transmit, deliberately switch on **Transmit enabled** in **Operation**. Choose **Reboot behavior** separately. Leave **Disable transmission on (re)boot** selected to prevent automatic startup.
+
+If interrupted, keep output off, retain recovery files, and inspect APT and service errors. Resolve ownership, signature, or hold conflicts before retrying. Never bypass a failed check.
+
+See [Updates and recovery](station_updates.md) for existing APT nodes. On a full installation open `http://<pi-hostname>.local/wsprrypi/` and complete [Setup](../User_Interface/Setup/index.md).
 
 ## Gather Hardware
 
@@ -26,70 +62,19 @@ The Pi header I2C connection uses GPIO2 and GPIO3. For a USB-connected Si5351, f
 
 Use Raspberry Pi OS Bookworm or Trixie with internet access, synchronized time, and a local console or SSH. Lite and Desktop are supported. The installer detects the userspace with `dpkg`. A 32-bit installation uses armhf even on a 64-bit kernel. Leave the transmitter disconnected during first setup. Review [station requirements](../requirements.md) before connecting hardware.
 
-## Before conversion
-
-**Running the RC.2.7 installer is consent to APT enrollment and mandatory in-place conversion.** A new station or an eligible script station joins WsprryPi’s `testing` channel. There is no confirmation prompt or option to stay script-managed. Services may restart. A verified migration can restore an enabled schedule. Disable transmission first if the station must stay silent.
-
-1. Save an encrypted backup off the Pi. Finish any pending application or driver recovery. Record custom web files and service overrides. Stop if ownership is unclear.
-2. Check the RP1 version with `dpkg-query -W rp1-gpclk-dkms`. An absent package needs no removal. For **1.x**, follow the [provider-only removal instructions](https://github.com/WsprryPi/RP1-GPCLK-DKMS/releases/tag/v2.0.0) for the original owner. Use the matching WsprryPi helper for script ownership or the standalone procedure for an independently installed package. Verify removal before installing 2.x. Do not uninstall the station, delete recovery records, or force a driver upgrade or downgrade.
-3. Check the script release. RC.2.3 through RC.2.6 can convert when their executable, supporting files, and service ownership pass review. Older Betas and RCs need a supported predecessor first. Stop if the installer cannot identify the installation. Preserve the existing station and request help with the reported mismatch.
-
-### RC.2.2 only
-
-RC.2.2 lacks the persistent protection needed during conversion. On a script-managed RC.2.2 station only, run the pinned bridge first. It keeps script ownership. Verify the station starts with the expected settings before continuing to RC.2.7. Never run this command on an APT station.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh |
-  sudo env REPO_BRANCH=devel bash -s -- \
-    --binary-source release --release-tag v4.0.0-rc.2.3
-```
-
 ## System Changes
 
-The installer verifies the pinned keyring digest and primary fingerprint, installs the verified keyring, configures `https://apt.wsprrypi.net` for the detected suite, and refreshes package indexes. The source uses `Signed-By` with `/usr/share/keyrings/wsprrypi-archive-keyring.gpg`. This confines trust to the project source. The operating system supplies dependencies including a time service. Full installations also use Apache, PHP, and the browser service.
-
-APT supplies project picotool 2.3.1 and RP1 2.0.6. On eligible Pi 5 systems the installer prepares DKMS, running-kernel headers, and any required cross-compiler before installing the station. The provider stays inactive on older boards. No separate driver download or board selection is needed.
-
-(install-wspr)=
-## Install WsprryPi
-
-**Release candidate v4.0.0-rc.2.7** uses APT for Raspberry Pi OS stations. Read [Before conversion](#before-conversion) and compare the [signing fingerprints](package_signing.md) first. Running this command accepts testing enrollment and conversion of eligible installations. Saved settings stay in place. Services may restart.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh |
-  sudo env REPO_BRANCH=devel bash -s -- \
-    --binary-source release --release-tag v4.0.0-rc.2.7
-```
-
-The installer and supporting files follow `devel`. For a new headless station append `--no-web` to the command. To leave RP1 inactive on a new station append `--no-rp1`. These options select initial preferences. For unattended use, arrange authorized noninteractive sudo access first. The installer never reboots the Pi or changes the OS release automatically.
-
-A rerun preserves the APT channel, web profile, holds, and administrator choices. Use [Updates and recovery](station_updates.md) for an installed station. A successful package transaction alone does not establish transmit readiness.
-
-### First startup
-
-Open `http://<pi-hostname>.local/wsprrypi/` on the local network, replacing the hostname with the Pi’s name. Complete [Setup](../User_Interface/Setup/index.md). On Pi 5, select GPIO4 or GPIO20 only when using [RP1](../Advanced_Operations/rp1_gpclk.md). A saved pin can coexist with a neutral controller. Confirm the active route before enabling transmission.
+Enrollment installs the verified archive keyring and a source scoped to that keyring. The full profile includes web services. Review local service overrides before conversion. Check [RP1 requirements](../Advanced_Operations/rp1_gpclk.md) separately for Pi 5 GPIO output.
 
 ### Pico USB firmware tools
 
-The station package supplies picotool. Installing the station does not flash a Pico.
+APT installs picotool as a separate dependency. Installing the station does not flash a Pico.
 
 To program a Pico, use the standalone Pico installer and follow its exclusive-access and recovery procedure. See [Pico firmware over USB](../User_Interface/Setup/Transmitter/index.md#install-or-update-pico-firmware-over-usb).
 
 ### Repository-only enrollment
 
-For administrative staging on a fresh Pi, append `--repository-only` to the RC command, plus `--no-web` for a core-only profile. This refreshes the indexes without installing a station or converting a script installation. To complete a fresh installation, rerun the RC command without `--repository-only`. On Pi 5 this ensures the driver prerequisites are ready before APT admits the station.
-
-After enrollment and prerequisite preparation, the full package command is
-
-```bash
-sudo apt install wsprrypi
-```
-
-For a core-only profile use
-
-```bash
-sudo apt install wsprrypi-core
-```
+After staging the source on a fresh node, rerun the bootstrap with the intended profile when ready to install.
 
 ### Developer builds
 

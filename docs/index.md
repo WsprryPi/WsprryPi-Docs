@@ -90,15 +90,6 @@ Install/macos_si5351
 ```
 
 ```{toctree}
-:maxdepth: 1
-:caption: Historical Pi releases
-:hidden:
-
-Install/rc2
-Install/rc1
-```
-
-```{toctree}
 :maxdepth: 2
 :caption: Advanced and Reference
 :hidden:

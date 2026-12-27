@@ -10,7 +10,7 @@ Use the **RF Output Path** switch to choose between GPIO and Si5351. The switch 
 
 ![This Pi selected on the Transmitter tab, with GPIO selected for RF Output Path and the local GPIO controls visible](transmitter.jpg)
 
-- **GPIO** - Available on earlier Raspberry Pi models and on Pi 5 when the installer-managed RP1 GPCLK provider and selected route are eligible.
+- **GPIO** - Available on earlier Raspberry Pi models and on Pi 5 when the independently installed RP1 GPCLK driver and selected route are eligible.
 - **Si5351** - If detected, the Si5351 may be used on any supported Raspberry Pi.
 
 

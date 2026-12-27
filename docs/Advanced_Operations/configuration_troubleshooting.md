@@ -21,7 +21,7 @@ If **Setup** shows **Different Raspberry Pi detected** after moving or cloning a
 - **Confirm this Raspberry Pi** means WsprryPi could not verify a previously saved board identity. Follow the same review steps, even if the card has stayed in this Pi.
 - **Raspberry Pi identity unavailable** means WsprryPi cannot verify the current board. Confirmation is unavailable. Check that the operating system reports a supported Pi model and a valid hardware serial number, then restart WsprryPi.
 - **(saved, unavailable)** identifies an output saved on the card that this Pi cannot use. Select a compatible output that matches the wiring. A Pi 4 skips RP1 route restoration.
-- If a Pi 5 lacks the RP1 provider, rerun the [WsprryPi installer](rp1_gpclk.md#installation-and-ownership) on the Pi 5 before confirming GPIO output. For an attached Si5351, check power, wiring, the I2C adapter, and the device address.
+- For Pi 5 GPIO, check [independent RP1 installation and ownership](rp1_gpclk.md#installation-and-ownership). Keep transmission disabled until the route is ready.
 
 If confirmation fails, correct the draft and try **Confirm board and save** again. Transmission remains blocked while the board is unconfirmed.
 
@@ -51,11 +51,7 @@ Do not repeatedly restart the service without correcting the reported cause. If 
 
 Leave transmission disabled when the route panel reports **Unavailable**, **Mismatch**, **Restoration failed**, or **Recovery required**. Do not edit provider files, unload modules, or try to select a route manually.
 
-The normal installer supplies and validates the RP1 provider and route manager on Pi 5-family systems. Re-run the [WsprryPi installer](../Install/index.md#install-wsprrypi) first. It can recover and update an exact installer-owned runtime, but it refuses foreign, modified, mixed, or unproven provider state rather than overwriting it.
-
-After installation, `/dev/rp1-gpclk` is normally absent until a route is selected. Route switching and removal happen in the current boot. For a selected route, requested, persisted, configured, and active routes must all be GPIO4 or all be GPIO20. For a removed route, configured and active must both be None, and the transmission consumer endpoint must be absent. Eligibility and cleanup must also be accepted; WsprryPi does not fall back to another route or backend.
-
-For **Restoration failed**, correct the reported service error and follow the command shown in the route panel. For **Mismatch** or **Recovery required**, preserve the displayed state and collect a support bundle before making manual changes. The exceptional **Recover to no route** action intentionally leaves WsprryPi stopped and inhibited; use **Remove route** for normal removal. The RP1 diagnostics include endpoint, route-manager socket, persisted-route, and journal-inventory observations when readable. If the installer reports an ownership, identity, or recovery refusal, preserve that state and the retained installer failure details; do not unload modules, delete journals, or edit provider files manually.
+Review [independent RP1 installation](rp1_gpclk.md#installation-and-ownership). Preserve driver and node records and collect a support bundle. A node installer rerun cannot fix a driver ownership conflict.
 
 ## Pico hostname or restart is unconfirmed
 

@@ -12,7 +12,7 @@ Start with one Raspberry Pi and one local transmitter output. Add remote Pi or P
 
 A model marked **Tested** does not qualify every band or mode. Check the [band qualification table and its numbered notes](Advanced_Operations/output.md#band-qualification) for the selected output. Pi qualification does not qualify Pico output.
 
-On Pi 5-family systems, GPIO output requires the installer-managed RP1 GPCLK provider and an explicitly selected route. A fresh installation leaves output disabled and neither route selected. See [RP1 GPCLK](Advanced_Operations/rp1_gpclk.md).
+On Pi 5-family systems, GPIO output requires the independently installed RP1 GPCLK driver and an explicitly selected route. A fresh installation leaves output disabled and neither route selected. See [RP1 GPCLK](Advanced_Operations/rp1_gpclk.md).
 
 ## Prepare the Pi and browser
 
@@ -38,6 +38,6 @@ Use the [RF and Electrical Reference](Advanced_Operations/rf_electrical.md) to p
 
 ## Install and continue
 
-Use [Installing WsprryPi](Install/index.md) for a normal Pi installation. RC.2.7 uses the WsprryPi testing channel. Linux and macOS USB Si5351 installations have separate guides under **Optional Setups**.
+Use [Installing WsprryPi](Install/index.md) for a normal Pi installation. Fresh enrollment defaults to the WsprryPi testing channel. Linux and macOS USB Si5351 installations have separate guides under **Optional Setups**.
 
 After installation, follow [Your first WSPR transmission](first_transmission.md).

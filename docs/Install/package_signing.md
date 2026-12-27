@@ -1,6 +1,6 @@
 # Package Signing and Verification
 
-Use these fingerprints to check the WsprryPi APT archive keyring for Raspberry Pi OS. Check the fingerprints independently before running the RC.2.7 installer. After installation the keyring is at `/usr/share/keyrings/wsprrypi-archive-keyring.gpg`. For current installation instructions, see [Installing WsprryPi](index.md).
+Use these fingerprints to check the WsprryPi APT archive keyring for Raspberry Pi OS. Check the fingerprints independently before running the installer. After installation the keyring is at `/usr/share/keyrings/wsprrypi-archive-keyring.gpg`. For current installation instructions, see [Installing WsprryPi](index.md).
 
 ## Archive fingerprints
 

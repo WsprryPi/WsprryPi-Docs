@@ -1,6 +1,6 @@
 # About WsprryPi
 
-WsprryPi creates a low-power WSPR beacon using a Raspberry Pi. It can generate a square-wave RF clock through a General-Purpose Input/Output (GPIO) pin or control an external Si5351 clock generator. Raspberry Pi 5 GPIO output uses the installer-managed RP1 GPCLK provider.
+WsprryPi creates a low-power WSPR beacon using a Raspberry Pi. It can generate a square-wave RF clock through a General-Purpose Input/Output (GPIO) pin or control an external Si5351 clock generator. Raspberry Pi 5 GPIO output uses the independently installed RP1 GPCLK driver.
 
 Connect the generated output through a [Low-Pass Filter to remove harmonics](https://www.nutsvolts.com/magazine/article/making\_waves\_), then to an appropriate antenna.
 
