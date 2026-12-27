@@ -16,7 +16,7 @@ Before installing, check [What you need](../requirements.md). On Raspberry Pi OS
 Use this on a Pi without WsprryPi. If an earlier installation manages the RP1 driver or ownership is uncertain, stop and check [RP1 ownership](../Advanced_Operations/rp1_gpclk.md) first. Leave the transmitter disconnected. This command enrolls the Pi in the **testing** channel and installs WsprryPi with the web interface.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo env REPO_BRANCH=devel bash -s -- --channel testing
+curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash -s -- --channel testing
 ```
 
 Open `http://<pi-hostname>.local/wsprrypi/` using your Pi’s hostname, then [check the node](#after-installation).
@@ -26,7 +26,7 @@ Open `http://<pi-hostname>.local/wsprrypi/` using your Pi’s hostname, then [ch
 Choose this **instead of the full install** for a node you manage from another controller. It enrolls the Pi in testing and installs WsprryPi without a local web interface.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo env REPO_BRANCH=devel bash -s -- --channel testing --core-only
+curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash -s -- --channel testing --core-only
 ```
 
 ## Repository-only enrollment
@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/
 Use this to prepare a Pi for **later** installation. It adds the testing source and its signing key. It does not install WsprryPi, convert a script installation, or remove old APT hooks.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo env REPO_BRANCH=devel bash -s -- --repository-only --channel testing
+curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash -s -- --repository-only --channel testing
 ```
 
 When ready, run the [full](#fresh-install) or [core-only](#core-only) command. If WsprryPi is already installed, use the next section instead.
@@ -50,7 +50,7 @@ Turn off **Transmit enabled** if the node must stay silent. Let active work fini
 - **Already using the previous WsprryPi APT repository:** Run the same command once, outside APT. It keeps the channel and installed profile, enables the node packages, and retires old admission hooks during an eligible upgrade. It does not retire a managed RP1 driver. Services may restart and saved schedules can resume.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo env REPO_BRANCH=devel bash -s --
+curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash -s --
 ```
 
 A new subscription defaults to testing. An existing subscription stays on its current channel. If the installer reports that APT already manages the node, continue with [routine updates](#routine-updates). Do not edit the source by hand.
@@ -75,7 +75,7 @@ Conversion sets `Transmit = False` and `Enable on Boot = Never`. When ready, swi
 
 ## Package versions and settings
 
-The testing channel offers `v4.0.0-rc.2.8` as `4.0.0~rc.2.8-1+bookworm.1` on Bookworm and `4.0.0~rc.2.8-1+trixie.1` on Trixie. Stable does not include this release candidate. `REPO_BRANCH=devel` selects the installer companion. APT selects packages from the subscribed channel. Check the [archive fingerprints](package_signing.md).
+The testing channel offers `v4.0.0-rc.2.8` as `4.0.0~rc.2.8-1+bookworm.1` on Bookworm and `4.0.0~rc.2.8-1+trixie.1` on Trixie. Stable does not include this release candidate. APT selects packages from the subscribed channel. Check the [archive fingerprints](package_signing.md).
 
 Conversion uses established SQLite settings first and stops if that state is invalid. If no SQLite state exists, it uses `/usr/local/etc/wsprrypi.ini`, then `/usr/local/etc/wspr.ini`, then defaults.
 
