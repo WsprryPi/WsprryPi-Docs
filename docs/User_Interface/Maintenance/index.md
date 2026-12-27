@@ -40,9 +40,11 @@ On a Pi 5 with RP1 support, Repair keeps a valid onboard GPIO4 or GPIO20 selecti
 
 **Reset to defaults** asks for confirmation before replacing the saved local configuration with the installed defaults. On a Pi 5 with RP1 support, this selects onboard RP1 output on GPIO4 and sets **Transmit** to off, even if GPIO20 or Si5351 was previously selected. Review the station and hardware settings before transmitting. Reset retains established scheduling and ownership history; it cannot repair a missing or corrupt established database or clear output uncertainty.
 
-## Backup and restore
+## Backup and Restore
 
-Use **Backup and restore** to create and download a passphrase-encrypted backup, or upload and validate one for recovery or a computer move. Restore requires explicit preview confirmation and destination review before releasing persistent output/authority holds. See [Back Up or Restore an Installation](backup_restore.md) for the full workflow and [local maintenance commands](../../Command_Line_Operations/saved_settings.md#backup-and-restore-from-a-local-terminal) if browser access is unavailable.
+Backups can include credentials for paired devices. The passphrase protects those credentials and is required to restore the backup. Back up each remote device separately.
+
+Use **Backup and Restore** to create and download a passphrase-encrypted backup, or upload and validate one for recovery or a computer move. Restore requires explicit preview confirmation and destination review before releasing persistent output/authority holds. See [Back Up or Restore an Installation](backup_restore.md) for the full workflow and [local maintenance commands](../../Command_Line_Operations/saved_settings.md#backup-and-restore-from-a-local-terminal) if browser access is unavailable.
 
 ## Privileged Network Safety
 

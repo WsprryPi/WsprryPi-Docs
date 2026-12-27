@@ -1,6 +1,12 @@
 # Back Up or Restore an Installation
 
-Use **Maintenance → Backup and restore** to save an encrypted installation backup, download it, and restore it on this installation or move supported settings to another computer. This workflow applies to the SQLite source implementation; it is separate from [Support Bundle](support_bundle.md), which creates diagnostics for troubleshooting.
+Use **Maintenance → Backup and Restore** to back up this installation, restore it, or move supported settings to another computer. Use a [Support Bundle](support_bundle.md) for troubleshooting.
+
+Backups can include credentials used to connect to paired devices. Your passphrase encrypts the backup to protect those credentials.
+
+Keep your passphrase safe. Without it, you cannot restore the backup.
+
+Remote devices need their own backups. This backup does not include their independent schedules or output state.
 
 ## Device identity changes
 
@@ -9,19 +15,19 @@ A Pi with a new device ID requires new pairings. Its previous SQLite installatio
 ## Create and download a backup
 
 1. Stop local transmission and Test Tone, and disable armed local work. Backup refuses a busy or uncertain output state; it does not stop RF automatically. A controller-only installation has no local output to stop.
-2. Enter **Backup passphrase** and **Confirm passphrase**, then select **Create backup**.
+2. Enter **Backup Passphrase** and **Confirm Passphrase**, then select **Create backup**.
 3. Read the job status until creation finishes, then select **Download backup**.
 4. Keep the downloaded `.age` file somewhere other than this computer's SD card, and retain the strong, unique passphrase separately.
 
-A lost passphrase cannot be recovered. A failed download can retry the same completed artifact without creating another snapshot. Local job history is bounded: one active job and up to three prior terminal jobs. Download backups you intend to keep; the local job list is not a permanent archive.
+A lost passphrase cannot be recovered. If a download fails, retry it without creating another snapshot. Download backups you intend to keep. The local job list retains one active job and up to three completed, cancelled, or failed jobs.
 
-The backup includes supported local settings, Fleet definitions, the coordinated SQLite snapshot, and necessary private identity, credential, authority, and recovery records. It excludes the operating system, application executable, logs, and transient browser sessions. It is not an SD-card image. Each remote Pi or Pico retains its own state and needs its own backup procedure; this backup does not capture their independent schedules or output state.
+The backup includes supported local settings, Fleet definitions, the coordinated SQLite snapshot, and necessary private identity, credential, authority, and recovery records. It excludes the operating system, application executable, logs, and transient browser sessions. It is not an SD-card image.
 
 Backups use the supported age passphrase-encrypted recovery format, with a maximum encrypted archive size of 2 GiB. Arbitrary age files are not installation backups. Keep enough free space on the source and destination for staging, validation, and retained recovery copies. An authenticated file still needs full installation validation before restore.
 
 ## Upload and validate
 
-1. Under **Encrypted backup file**, choose the downloaded backup and select **Upload backup**.
+1. Under **Encrypted Backup File**, choose the downloaded backup and select **Upload backup**.
 2. Enter its passphrase and choose **Recover this installation** or **Move settings to another computer**.
 3. Select **Validate backup** and wait for the preview. Validation does not replace the destination settings.
 4. Review the source installation, date, role, concrete setting changes, retained destination values, connection warnings, and listener-port changes.
@@ -34,7 +40,7 @@ Source credentials and old operation results do not become fresh destination per
 
 Select **I reviewed this destination and the proposed changes.**, then **Confirm restore** only after reviewing the preview. The independent maintenance worker prepares holds, drains and stops the backend, publishes a complete replacement generation with a protected prior copy, restarts the backend, and verifies the result.
 
-If the browser disconnects, reconnect, select the existing job under **Recent backup or restore**, and use **Refresh results** to read its status. Do not upload or confirm again merely because a reply was lost. Recovery requests and downloads retain the previously admitted endpoint across a listener change; ordinary controls use the active destination endpoints. Results distinguish saved ports from startup overrides. Only installer-managed Apache upstreams are reconciled; custom proxy configuration needs administrator review.
+If the browser disconnects, reconnect, select the existing job under **Recent Backup or Restore**, and use **Refresh results** to read its status. Do not upload or confirm again merely because a reply was lost. Recovery requests and downloads retain the previously admitted endpoint across a listener change; ordinary controls use the active destination endpoints. Results distinguish saved ports from startup overrides. Only installer-managed Apache upstreams are reconciled; custom proxy configuration needs administrator review.
 
 An unconfirmed upload can be cancelled. Once confirmed, a failed restore remains held with its job and recovery evidence; it cannot be discarded as an upload. Correct the reported condition, then use **Recover this restore** or resume that job through the [local maintenance command](../../Command_Line_Operations/saved_settings.md#backup-and-restore-from-a-local-terminal) if browser access is unavailable. The worker can retain completed downloads while the backend is down. Missing or corrupt established destination state still requires explicit recovery; deleting the database or initializing a new identity is not a restore procedure.
 
