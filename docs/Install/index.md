@@ -6,7 +6,7 @@ Before installing, check [What you need](../requirements.md). On Raspberry Pi OS
 
 **Choose one starting point.** A fresh install already enrolls the Pi in APT. You do not need a separate enrollment step.
 
-- [Fresh install with the web interface](#fresh-install) or [core only](#core-only)
+- [Fresh install with the web interface](#fresh-install) or [core only for CLI operation or remote management](#core-only)
 - [Enroll in APT without installing WsprryPi](#repository-only-enrollment)
 - [Move an existing installation to the new APT packages](#move-an-existing-installation-to-the-new-apt-packages)
 - [Update a node already using the new APT packages](#routine-updates)
@@ -27,13 +27,15 @@ Open `http://<pi-hostname>.local/wsprrypi/` using your Pi’s hostname, then [ch
 
 ### Core only
 
-Choose this **instead of the full install** for a node you manage from another controller. It enrolls the Pi in testing and installs WsprryPi without a local web interface.
+Leave the transmitter disconnected. Choose this **instead of the full install** to run commands directly on the Pi or to manage the node from a separate controller. Direct CLI operation requires no controller. The installer enrolls the Pi in testing and installs WsprryPi without a local web interface.
 
 **Pi 5 and Compute Module 5** — On a supported new station, the installer also installs the [RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). Restart the Pi before using GPIO output. An external Si5351 works with the driver installed and idle. To skip driver installation, add `--no-rp1` after `--core-only` below.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash -s -- --core-only
 ```
+
+For CLI-only operation, continue with [Check the installation](../Command_Line_Operations/quick_start.md#check-the-installation). For remote management, continue with [After installation](#after-installation).
 
 ## Repository-only enrollment
 
@@ -81,7 +83,9 @@ A WsprryPi update does not initiate a reboot. If you update the separate RP1 dri
 
 Time synchronization can pause during the switch to Chrony. {ref}`Verify synchronization and the selected time source <configure-and-verify-chrony>` before transmitting.
 
-On the controller, select the intended node under **Device** when available. Keep transmission off while checking identity, settings, schedule, backend, readiness, and the active route under **Setup → Transmitter** and **Operation**. Complete [Setup](../User_Interface/Setup/index.md) before enabling output.
+**CLI only** — [Check the installation and run one WSPR transmission](../Command_Line_Operations/quick_start.md#check-the-installation). Skip the browser steps below.
+
+**Web interface or separate controller** — On the controller, select the intended node under **Device** when available. Keep transmission off while checking identity, settings, schedule, backend, readiness, and the active route under **Setup → Transmitter** and **Operation**. Complete [Setup](../User_Interface/Setup/index.md) before enabling output.
 
 Conversion sets `Transmit = False` and `Enable on Boot = Never`. When ready, switch on **Transmit enabled** in **Operation**. Choose **Reboot behavior** separately. Leave **Disable transmission on (re)boot** selected to prevent automatic startup.
 

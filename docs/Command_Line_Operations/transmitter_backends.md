@@ -6,15 +6,18 @@
   Select RF output method.  
   - `gpio`: Direct RF from Raspberry Pi GPIO (limited models).  
   - `si5351`: External clock generator via I2C.
-  - `rp1-gpclk`: Explicit Pi 5 RP1 backend with a reconciled installed route and the existing operation-scoped development confirmation. It is never an automatic fallback from `gpio`; see the [RP1 guide](../Advanced_Operations/rp1_gpclk.md).
+  - `rp1-gpclk`: Explicit Pi 5 or Compute Module 5 GPIO output. Ordinary WSPR checks the driver route for each frame without a development confirmation. Use the [direct WSPR example](quick_start.md#pi-5-or-compute-module-5) for this mode. For driver checks, see the [RP1 guide](../Advanced_Operations/rp1_gpclk.md).
 
 - `--power-level <level>`  
   Select a drive level for the active backend.
-  - GPIO: 0–7  
+  - Pi 1–4 GPIO: 0–7
+  - RP1 GPIO: 2, 4, 8, or 12 mA
   - Si5351: 1–4
 
 - `--gpio-power-level <0-7>`  
   Select the GPIO drive level. See the [nominal drive mapping](../User_Interface/Setup/Transmitter/index.md#gpio-power-level) and [measured bare-GPIO power](../Advanced_Operations/output.md#measured-bare-gpio-power).
+
+- `--rp1-gpio-drive-ma <2|4|8|12>` sets the RP1 pad drive in mA.
 
 - `--si5351-power-level <1-4>`  
   Set Si5351 output drive strength.
@@ -35,10 +38,10 @@ These options do not grant permission to transmit. The operator remains responsi
 
 Saved experimental settings use the [local settings command](saved_settings.md). Direct CLI switches affect the current invocation without rewriting saved values; repeated switches are processed left to right, so the last occurrence wins. Active `--ini-file` startup and monitored reload are retired.
 
-Use an authorized frequency and a filtered, suitably attenuated RF path with a suitable load. This example enables the override for one process. The 137,500 Hz Test Tone itself qualifies on all three GPIO profiles without the override. On 2200 m, the 500 MHz profile requires the override for WSPR only.
+Stop the managed transmitter as described in [Command-Line Quick Start](quick_start.md#stop-the-managed-transmitter). The GPIO examples use GPIO4 on a compatible Pi 1–4. Use an authorized frequency and a filtered, suitably attenuated RF path with a suitable load. This example enables the override for one process. The 137,500 Hz Test Tone itself qualifies on all three GPIO profiles without the override. On 2200 m, the 500 MHz profile requires the override for WSPR only.
 
 ```bash
-sudo wsprrypi --allow-unqualified-frequency --test-tone 137500Hz --backend gpio
+sudo wsprrypi --allow-unqualified-frequency --no-web --test-tone 137500Hz --backend gpio --transmit-gpio 4
 ```
 
 A frequency outside WsprryPi's recognized amateur-band ranges requires both positive switches:
@@ -55,7 +58,7 @@ The last occurrence controls the effective value. This example leaves the unqual
 ```bash
 sudo wsprrypi --allow-unqualified-frequency \
   --allow-non-amateur-frequency --no-allow-non-amateur-frequency \
-  --test-tone 137500Hz --backend gpio
+  --no-web --test-tone 137500Hz --backend gpio --transmit-gpio 4
 ```
 
 ### Confirm the active settings

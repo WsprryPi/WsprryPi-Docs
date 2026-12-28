@@ -8,8 +8,11 @@ The Pi can generate RF through a GPIO clock output or use an external Si5351 clo
 
 1. Read [About WsprryPi](About_Wsprry_Pi/index.md) to check Raspberry Pi model compatibility. Use [Output and Band Limits](Advanced_Operations/output.md) to choose an output for the intended band and mode. For an introduction to reception reports and the protocol, see [About WSPR](About_WSPR/index.md).
 2. Check [What you need](requirements.md) and prepare the RF path for the selected output.
-3. [Install WsprryPi](Install/index.md) on Raspberry Pi OS. For an APT station see [Updates and recovery](Install/station_updates.md).
-4. Follow [Your first WSPR transmission](first_transmission.md) to configure, start, monitor, and stop one local station.
+3. Choose how to operate the Pi.
+   - **Web interface** — [Install WsprryPi](Install/index.md#fresh-install), then follow [Your first WSPR transmission](first_transmission.md) to configure and operate the station.
+   - **CLI only** — Follow [Command-Line Quick Start](Command_Line_Operations/quick_start.md) to install the core packages and run WSPR over SSH or at the Pi console. No browser or separate controller is required.
+
+For an existing APT station, see [Updates and recovery](Install/station_updates.md).
 
 ## Find a task on an installed station
 
@@ -23,7 +26,7 @@ The Pi can generate RF through a GPIO clock output or use an external Si5351 clo
 
 ## Other operating paths
 
-For shell-based operation, use [Command-Line Quick Start](Command_Line_Operations/quick_start.md). To add an external Pico 2 W after installing the Pi, use [Add a WsprryPico](Install/pico.md). Begin with {ref}`standalone operation <start-with-standalone-operation>` to learn the Pico's local capabilities before using Fleet. Its companion [manual](https://wsprrypico.readthedocs.io/en/devel/) covers device setup and recovery.
+To add an external Pico 2 W after installing the Pi, use [Add a WsprryPico](Install/pico.md). Begin with {ref}`standalone operation <start-with-standalone-operation>` to learn the Pico's local capabilities before using Fleet. Its companion [manual](https://wsprrypico.readthedocs.io/en/devel/) covers device setup and recovery.
 
 Qualification depends on the backend, Raspberry Pi clock profile, band, and transmission mode. Check the [Band qualification](Advanced_Operations/output.md#band-qualification) table before choosing hardware or a mode for a band. See [GPIO Band Capabilities and Signal Quality](FAQ/why_12m_looks_noisy.md) for the measured GPIO findings.
 

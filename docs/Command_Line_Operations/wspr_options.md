@@ -18,7 +18,7 @@
   Repeat transmissions indefinitely in direct CLI mode.
 
 - `-x`, `--terminate <count>`  
-  Stop after a specified number of transmissions.
+  For direct WSPR, stop after the specified number of iterations. A paired message can finish both frames. Omit `--repeat` when using a count because repetition bypasses the counter.
 
 - `-J`, `--journald`  
   Send logs to the systemd journal instead of stdout.

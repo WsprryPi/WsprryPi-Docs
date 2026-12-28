@@ -27,14 +27,14 @@ Match the reference frequency to the crystal on your board. Two common options a
 
 For header I2C, use GPIO2 (SDA) and GPIO3 (SCL). For USB adapters, follow the [Linux](Install/linux_si5351.md) or [macOS](Install/macos_si5351.md) setup guide.
 
-## Prepare the Pi and browser
+## Prepare the Pi
 
 - A Raspberry Pi, an SD card, and a regulated power supply with good ripple suppression. Supply ripple can produce unwanted signals 100 Hz or 120 Hz from the carrier.
 - Raspberry Pi OS Bookworm or Trixie, Lite or Desktop, 32-bit or 64-bit, with internet access and command-line access through SSH or a local console.
-- A computer or phone with a [supported browser](User_Interface/index.md#browser-requirements) and access to the Pi's directly connected network.
+- For web operation only, a computer or phone with a [supported browser](User_Interface/index.md#browser-requirements) and access to the Pi's directly connected network.
 - Synchronized UTC on the Pi. Both the core-only and web installations require Chrony. APT installs it automatically. {ref}`Verify clock synchronization <configure-and-verify-chrony>` before transmitting.
 
-The full installation includes the web interface. A core-only installation uses a separate controller. Review [System Changes](Install/index.md#system-changes) before installing on a Pi that already runs other services.
+The full installation includes the web interface. A [core-only installation](Install/index.md#core-only) supports [direct CLI operation](Command_Line_Operations/quick_start.md) on the Pi or management from a separate controller. Review [System Changes](Install/index.md#system-changes) before installing on a Pi that already runs other services.
 
 ## Prepare the station and RF path
 

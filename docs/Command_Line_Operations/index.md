@@ -2,7 +2,7 @@
 
 WsprryPi normally runs as a `systemd` service. Use these pages when you need shell-based testing, calibration, direct WSPR or CW transmissions, hardware backend selection, or service controls.
 
-Start with [Command-Line Quick Start](quick_start.md) before running a manual command. It explains how to stop the managed service safely and shows the supported command forms. For ordinary day-to-day configuration, use the [User Interface](../User_Interface/index.md).
+Start with [Command-Line Quick Start](quick_start.md) before running a manual command. It covers a fresh CLI-only installation, stopping the managed service, and running one WSPR transmission on the selected output. For ordinary day-to-day configuration, use the [User Interface](../User_Interface/index.md).
 
 ```{toctree}
 :maxdepth: 1
