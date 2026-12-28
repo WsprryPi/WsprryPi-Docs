@@ -6,7 +6,7 @@ A paired Pi uses the same tabs with its own explicit **Read saved settings** and
 
 Open **Setup → Transmitter**. For a local output, choose **This Pi** under **Device**.
 
-Use the **RF Output Path** switch to choose between GPIO and Si5351. The switch shows GPIO on the left and Si5351 on the right; switch it off for GPIO or on for Si5351. The same RF Output panel then shows only the settings for that hardware. On wide screens, those controls share one row. On smaller screens, they wrap or stack without changing their order.
+Under **RF Output Path**, choose **GPIO** or **Si5351**. The panel shows the settings for the selected hardware. On a new Pi 5 station using GPIO, [choose a transmit pin](#transmit-pin) to complete setup.
 
 ![This Pi selected on the Transmitter tab, with GPIO selected for RF Output Path and the local GPIO controls visible](transmitter.jpg)
 
@@ -56,26 +56,18 @@ The output controls select the transmit pin and drive; frequency calibration is 
 
 ### Transmit Pin
 
-On a new Pi 5 station, select **GPIO** under **RF Output Path**. Keep **Transmit** off and match **Transmit Pin** to your wiring.
+During initial setup on a Raspberry Pi 5 or Compute Module 5, **Transmit Pin** starts at **Select a pin…**. If you use **GPIO**, choose the pin that matches your wiring. WsprryPi waits for this choice before saving the station settings. If you use **Si5351**, select it under **RF Output Path** and skip the pin selection.
 
 | GPIO number | Physical pin on the 40-pin header |
 | --- | --- |
 | GPIO4 | 7 |
 | GPIO20 | 38 |
 
-On Pi 5, **Requested** shows your choice and **Active** shows the pin currently in use. A fresh installation starts with no active pin. If **Active** already matches your wiring, no change is needed.
+Once all settings are valid, WsprryPi saves them automatically. For GPIO output, the Pi activates the selected pin with **Transmit** off. Before enabling transmission, check that **RF Output Path** identifies the correct active pin.
 
-Selecting a pin or **None** creates a draft. When the transmitter is idle, choose **Switch route** to apply a pin selection or **Remove route** to apply **None**. Choose **Cancel** to discard the draft. Keep **Transmit** off until **Active** shows the pin you wired.
-
-The selected pin is reserved by the GPIO backend even when transmission is disabled, because WsprryPi must retain ownership of the configured RF path for startup and safe-state handling.
+On an existing station, **Transmit Pin** shows the saved pin. Stop transmission and Test Tone before changing it. The selected pin stays reserved for GPIO output even when transmission is off.
 
 On the same confirmed Pi 5 with RP1 support, the first validated startup after an upgrade keeps the saved GPIO4 or GPIO20 selection and the saved **Transmit** setting when it converts an older `gpio` backend to `rp1-gpclk`. For example, a station configured for GPIO20 with transmission off comes back with GPIO20 selected and transmission still off.
-
-Switching and removal happen in the current boot and do not require a reboot. The status dialog remains visible through the brief controller disconnect and checks the result without repeating the operation. If WsprryPi was running, successful removal brings it back online and idle. A service that was already stopped or administrator-masked remains stopped or masked.
-
-The panel distinguishes checking, plan ready, switching, restoring, route selected, removing, route removed, service stopped, restoration failed, and recovery-required states. Transmission remains disabled during an unresolved transaction. **Recover to no route** is an exceptional fail-closed action: it leaves WsprryPi stopped and the controller inhibited for investigation. Use **Remove route** for normal removal. For driver problems, see [Raspberry Pi 5 GPIO Output (RP1 GPCLK)](../../../Advanced_Operations/rp1_gpclk.md#troubleshooting).
-
-WsprryPi permits RP1 transmission only when the route and eligibility evidence agree exactly.
 
 The other pin remains available on the **Device I/O** tab. Selecting the Si5351 backend releases both GPIO4 and GPIO20 for ordinary GPIO roles; the retained GPIO transmit-pin value is ignored while Si5351 is selected.
 

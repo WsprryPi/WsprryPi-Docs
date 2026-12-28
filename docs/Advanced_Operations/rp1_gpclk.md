@@ -5,7 +5,7 @@
 
 - **GPIO output on a Raspberry Pi 5 or Compute Module 5** — Yes. The WsprryPi installer normally installs the driver on a new station.
 - **An external Si5351 clock generator** — You can skip this page. The optional RP1 driver can stay installed and idle without interfering with the Si5351.
-- **Not sure yet?** Finish setting up WsprryPi with **Transmit** off. You can leave the driver installed and decide later.
+- **Not sure yet?** You can leave the driver installed. Check your wiring before choosing an output to finish initial setup.
 
 ## After installation
 
@@ -25,7 +25,7 @@ After restarting the Pi, open WsprryPi and go to **Setup → Transmitter**.
 Under **RF Output Path**, look for **RP1 driver installed and operational.** You can check this before choosing a GPIO pin. If the check is deferred, WsprryPi will check again when the transmitter is idle. If you see a warning or have no web interface, see [Troubleshooting](#troubleshooting).
 
 <span id="choose-the-output-pin"></span>
-On a new station, you may also see **No GPIO output pin is active.** Once the Pi activates a pin, the message identifies GPIO4 or GPIO20. See [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) to choose the GPIO pin that matches your wiring.
+On a new station, you may also see **No GPIO output pin is active.** For GPIO output, open **Select a pin…** under **Transmit Pin** and choose **GPIO4** or **GPIO20** to match your [wiring](../User_Interface/Setup/Transmitter/index.md#transmit-pin). Once the station settings are complete, WsprryPi saves them automatically and activates the selected pin with **Transmit** off.
 
 (manual-rp1)=
 (installation-and-ownership)=
