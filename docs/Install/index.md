@@ -15,9 +15,9 @@ Before installing, check [What you need](../requirements.md). On Raspberry Pi OS
 (install-wsprrypi)=
 ## Fresh install
 
-Use this on a Pi without WsprryPi. If an earlier installation manages the RP1 driver or ownership is uncertain, stop and check [RP1 ownership](../Advanced_Operations/rp1_gpclk.md) first. Leave the transmitter disconnected. This command enrolls the Pi in the **testing** channel and installs WsprryPi with the web interface.
+Use this on a Pi without WsprryPi. Leave the transmitter disconnected. This command enrolls the Pi in the **testing** channel and installs WsprryPi with the web interface.
 
-**Pi 5 and Compute Module 5** — Onboard GPIO output requires the separate [RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). WsprryPi does not install it. Si5351 output does not require RP1 GPCLK. The driver is optional and will not conflict with Si5351 operation when installed and idle.
+**Pi 5 and Compute Module 5** — On a supported new station, the installer also installs the [RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). Restart the Pi before using GPIO output. An external Si5351 works with the driver installed and idle. To skip driver installation, replace `sudo bash` with `sudo bash -s -- --no-rp1` below.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash
@@ -27,11 +27,9 @@ Open `http://<pi-hostname>.local/wsprrypi/` using your Pi’s hostname, then [ch
 
 ### Core only
 
-If an earlier installation manages RP1 or ownership is uncertain, stop and check [RP1 ownership](../Advanced_Operations/rp1_gpclk.md) first.
-
 Choose this **instead of the full install** for a node you manage from another controller. It enrolls the Pi in testing and installs WsprryPi without a local web interface.
 
-**Pi 5 and Compute Module 5** — Onboard GPIO output requires the separate [RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). WsprryPi does not install it. Si5351 output does not require RP1 GPCLK. The driver is optional and will not conflict with Si5351 operation when installed and idle.
+**Pi 5 and Compute Module 5** — On a supported new station, the installer also installs the [RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). Restart the Pi before using GPIO output. An external Si5351 works with the driver installed and idle. To skip driver installation, add `--no-rp1` after `--core-only` below.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash -s -- --core-only
@@ -50,14 +48,14 @@ When ready, run the [full](#fresh-install) or [core-only](#core-only) command. I
 (before-conversion)=
 ## Move an existing installation to the new APT packages
 
-**Stop if WsprryPi manages your RP1 driver or you are unsure.** On RC.2.7 with managed RP1 2.0.6-1, keep both packages, hooks, and ownership records intact. Do not run the installer or upgrade either package. See [RP1 ownership](../Advanced_Operations/rp1_gpclk.md) and contact the maintainer.
+**Stop if WsprryPi manages your RP1 driver or you are unsure.** On RC.2.7 with managed RP1 2.0.6-1, keep both packages, hooks, and ownership records intact. Do not run the installer or upgrade either package. Contact the maintainer for help with this beta installation.
 
 Turn off **Transmit enabled** if the node must stay silent. Let active work finish, save changes, and resolve [interrupted updates](station_updates.md#interrupted-updates) and package holds before continuing.
 
 - **Installed by script, versions 1–4, including RC.2.2:** The command below converts the node directly, without another prompt. It stops services, retains valid settings and scheduling intent, and disables transmission and automatic startup. It removes imported INI and obsolete files after successful import. There is no automatic backup.
 - **Already using the previous WsprryPi APT repository:** Run the same command once, outside APT. It keeps the channel and installed profile, enables the node packages, and retires old admission hooks during an eligible upgrade. It does not retire a managed RP1 driver. Services may restart and saved schedules can resume.
 
-**Pi 5 and Compute Module 5** — Onboard GPIO output requires the separate [RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). WsprryPi does not install it. Si5351 output does not require RP1 GPCLK. The driver is optional and will not conflict with Si5351 operation when installed and idle.
+**Pi 5 and Compute Module 5** — Conversion leaves your driver setup unchanged. For GPIO output, [check or install the RP1 GPCLK driver](../Advanced_Operations/rp1_gpclk.md). An external Si5351 does not need it.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WsprryPi/WsprryPi/refs/heads/devel/scripts/install.sh | sudo bash

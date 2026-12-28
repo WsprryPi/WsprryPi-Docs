@@ -89,7 +89,7 @@ GET  /wsprrypi/api/rp1-gpclk-route
 POST /wsprrypi/api/rp1-gpclk-route
 ```
 
-`GET` is read-only and reports requested, persisted, configured, active, eligible, generation, journal, service-restoration status, and operator state. Detailed responses distinguish `qualificationEvidence`, `liveQualification`, and `structuralCompatibility` from readiness, application eligibility, and output inhibition. Evidence not collected is **Not inspected**; status does not download metadata. See [RP1 diagnostics](rp1_gpclk.md#diagnostic-evidence) for cache refresh and interpretation. The detailed diagnostic panel is hidden in the normal UI.
+`GET` is read-only and reports requested, persisted, configured, active, eligible, generation, journal, service-restoration status, and operator state. Detailed responses distinguish `qualificationEvidence`, `liveQualification`, and `structuralCompatibility` from readiness, application eligibility, and output inhibition. Evidence not collected is **Not inspected**; status does not download metadata. For installation problems, see {ref}`Check the driver <check-driver>`. The detailed diagnostic panel is hidden in the normal UI.
 
 For the installed runtime route profile, `POST` accepts these fixed operations:
 

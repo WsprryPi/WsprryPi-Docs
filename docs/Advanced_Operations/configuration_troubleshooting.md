@@ -21,7 +21,7 @@ If **Setup** shows **Different Raspberry Pi detected** after moving or cloning a
 - **Confirm this Raspberry Pi** means WsprryPi could not verify a previously saved board identity. Follow the same review steps, even if the card has stayed in this Pi.
 - **Raspberry Pi identity unavailable** means WsprryPi cannot verify the current board. Confirmation is unavailable. Check that the operating system reports a supported Pi model and a valid hardware serial number, then restart WsprryPi.
 - **(saved, unavailable)** identifies an output saved on the card that this Pi cannot use. Select a compatible output that matches the wiring. A Pi 4 skips RP1 route restoration.
-- For Pi 5 GPIO, check [independent RP1 installation and ownership](rp1_gpclk.md#installation-and-ownership). Keep transmission disabled until the route is ready.
+- For Pi 5 GPIO, {ref}`check the driver and output pin <check-driver>`. Keep **Transmit** off until **Active** matches your wiring.
 
 If confirmation fails, correct the draft and try **Confirm board and save** again. Transmission remains blocked while the board is unconfirmed.
 
@@ -51,7 +51,7 @@ Do not repeatedly restart the service without correcting the reported cause. If 
 
 Leave transmission disabled when the route panel reports **Unavailable**, **Mismatch**, **Restoration failed**, or **Recovery required**. Do not edit provider files, unload modules, or try to select a route manually.
 
-Review [independent RP1 installation](rp1_gpclk.md#installation-and-ownership). Preserve driver and node records and collect a support bundle. A node installer rerun cannot fix a driver ownership conflict.
+Follow the {ref}`driver checks <check-driver>`. If the problem persists, {ref}`collect a support bundle <driver-help>` before asking for help.
 
 ## Pico hostname or restart is unconfirmed
 
