@@ -16,7 +16,7 @@ A model marked **Tested** does not qualify every band or mode. Check the [band q
 
 GPIO4 is on header pin 7. GPIO20 is on header pin 38. Check the supported route for your model before wiring.
 
-On Pi 5-family systems, GPIO output requires the independently installed RP1 GPCLK driver and an explicitly selected route. A fresh installation leaves output disabled and neither route selected. See [RP1 GPCLK](Advanced_Operations/rp1_gpclk.md).
+On Pi 5-family systems, GPIO output requires the independently installed RP1 GPCLK driver and an explicitly selected route. Si5351 output does not require RP1 GPCLK. The driver is optional and will not conflict with Si5351 operation when installed and idle. A fresh installation leaves output disabled and neither route selected. See [RP1 GPCLK](Advanced_Operations/rp1_gpclk.md).
 
 ### Si5351 clock generator
 
