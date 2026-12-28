@@ -22,10 +22,10 @@ If you skipped driver setup or have an existing station without the driver, [ins
 
 After restarting the Pi, open WsprryPi and go to **Setup → Transmitter**.
 
-Under **RF Output Path**, review the **GPIO** option and any warning shown there. If WsprryPi reports a driver problem or you have no web interface, see [Troubleshooting](#troubleshooting).
+Under **RF Output Path**, look for **RP1 driver installed and operational.** You can check this before choosing a GPIO pin. If the check is deferred, WsprryPi will check again when the transmitter is idle. If you see a warning or have no web interface, see [Troubleshooting](#troubleshooting).
 
 <span id="choose-the-output-pin"></span>
-On a new station, a message that no output pin is active can simply mean you still need to select one. See [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) to choose the GPIO pin that matches your wiring.
+On a new station, you may also see **No GPIO output pin is active.** Once the Pi activates a pin, the message identifies GPIO4 or GPIO20. See [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) to choose the GPIO pin that matches your wiring.
 
 (manual-rp1)=
 (installation-and-ownership)=

@@ -10,7 +10,7 @@ Use the **RF Output Path** switch to choose between GPIO and Si5351. The switch 
 
 ![This Pi selected on the Transmitter tab, with GPIO selected for RF Output Path and the local GPIO controls visible](transmitter.jpg)
 
-- **GPIO** - Available on earlier Raspberry Pi models and on Pi 5 when the independently installed RP1 GPCLK driver and selected route are eligible.
+- **GPIO** - Available on earlier Raspberry Pi models and on Pi 5 when the RP1 driver and selected GPIO pin are ready.
 - **Si5351** - If detected, the Si5351 may be used on any supported Raspberry Pi.
 
 
@@ -23,7 +23,7 @@ When an SD card or a copy of it boots on a different Raspberry Pi, WsprryPi comp
 3. For GPIO, check that **Transmit Pin** matches the wiring. For Si5351, check the I2C adapter and address. If the output is unavailable, [resolve the hardware problem](../../../Advanced_Operations/configuration_troubleshooting.md#different-raspberry-pi-detected) before saving.
 4. Select **Confirm board and save**. A successful save records this board, keeps **Transmit** off, and sets **Enable on Boot** to **Never**.
 
-When normal Setup returns, verify the output under **Setup → Transmitter**. On a Pi 5, check the active RP1 route before enabling GPIO transmission. Enable transmission separately when the station is ready. Review **Enable on Boot** if the station should resume automatically after future restarts.
+When normal Setup returns, verify the output under **Setup → Transmitter**. On a Pi 5, check that the active GPIO pin matches your wiring before enabling GPIO transmission. Enable transmission separately when the station is ready. Review **Enable on Boot** if the station should resume automatically after future restarts.
 
 An ordinary reboot on the confirmed board keeps that confirmation. Moving the card back to the original Pi after confirming another board requires confirmation again.
 
@@ -48,7 +48,7 @@ If **Setup** shows **Transmitter output is blocked**, startup could not verify t
 
 GPIO-based transmissions are the typical method most people think of when they think of WsprryPi.  It uses a GPIO Pin attached to a clock generator on the Pi to transmit WSPR tones.
 
-On Pi 5-family systems, a fresh installation supplies and validates the RP1 GPCLK provider and establishes neutral administration with no route selected. An update can restore an explicitly saved `rp1-gpclk` GPIO4 or GPIO20 route after neutral activation, with transmission disabled. A retained GPIO pin for another backend is not route consent. Installation alone does not qualify either route or authorize transmission.
+On a Raspberry Pi 5 or Compute Module 5, check **RF Output Path** for **RP1 driver installed and operational.** The driver can be working even when no GPIO output pin is active. Before enabling transmission, check that the active pin matches your wiring. If the driver check fails, see [RP1 troubleshooting](../../../Advanced_Operations/rp1_gpclk.md#troubleshooting).
 
 GPIO qualification depends on the processor clock profile, band, and mode. Check the [band qualification table and numbered notes](../../../Advanced_Operations/output.md#band-qualification). Unqualified combinations are blocked by default in scheduled operation and Test Tone; an experimental override cannot enable an Unavailable plan. Si5351 has its own qualification. See [GPIO Band Capabilities and Signal Quality](../../../FAQ/why_12m_looks_noisy.md) for the retained signal-quality evidence.
 
