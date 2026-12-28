@@ -221,7 +221,7 @@ footer a:focus-visible {
 
 /* Keep each installation command visible and copyable as one line. */
 .rst-content #install-or-update .highlight pre,
-.rst-content #install-the-rp1-gpclk-driver-for-raspberry-pi-5 .highlight pre {
+.rst-content #raspberry-pi-5-gpio-output-rp1-gpclk .highlight pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }

@@ -56,15 +56,24 @@ The output controls select the transmit pin and drive; frequency calibration is 
 
 ### Transmit Pin
 
-GPIO4 and GPIO20 are the supported direct RF output choices. The selected pin is reserved by the GPIO backend even when transmission is disabled, because WsprryPi must retain ownership of the configured RF path for startup and safe-state handling.
+On a new Pi 5 station, select **GPIO** under **RF Output Path**. Keep **Transmit** off and match **Transmit Pin** to your wiring.
+
+| GPIO number | Physical pin on the 40-pin header |
+| --- | --- |
+| GPIO4 | 7 |
+| GPIO20 | 38 |
+
+On Pi 5, **Requested** shows your choice and **Active** shows the pin currently in use. A fresh installation starts with no active pin. If **Active** already matches your wiring, no change is needed.
+
+Selecting a pin or **None** creates a draft. When the transmitter is idle, choose **Switch route** to apply a pin selection or **Remove route** to apply **None**. Choose **Cancel** to discard the draft. Keep **Transmit** off until **Active** shows the pin you wired.
+
+The selected pin is reserved by the GPIO backend even when transmission is disabled, because WsprryPi must retain ownership of the configured RF path for startup and safe-state handling.
 
 On the same confirmed Pi 5 with RP1 support, the first validated startup after an upgrade keeps the saved GPIO4 or GPIO20 selection and the saved **Transmit** setting when it converts an older `gpio` backend to `rp1-gpclk`. For example, a station configured for GPIO20 with transmission off comes back with GPIO20 selected and transmission still off.
 
-On Pi 5, the route panel distinguishes **Requested** from **Active**. Selecting the other pin or None creates a draft; it does not autosave or redirect committed work. When the transmitter is completely idle, choose **Switch route** for GPIO4 or GPIO20. Choose **Remove route** for None. Choose **Cancel** to restore the persisted selection without changing the Pi.
-
 Switching and removal happen in the current boot and do not require a reboot. The status dialog remains visible through the brief controller disconnect and checks the result without repeating the operation. If WsprryPi was running, successful removal brings it back online and idle. A service that was already stopped or administrator-masked remains stopped or masked.
 
-The panel distinguishes checking, plan ready, switching, restoring, route selected, removing, route removed, service stopped, restoration failed, and recovery-required states. Transmission remains disabled during an unresolved transaction. **Recover to no route** is an exceptional fail-closed action: it leaves WsprryPi stopped and the controller inhibited for investigation. Use **Remove route** for normal removal. See [Raspberry Pi 5 RP1 GPCLK](../../../Advanced_Operations/rp1_gpclk.md) for recovery guidance.
+The panel distinguishes checking, plan ready, switching, restoring, route selected, removing, route removed, service stopped, restoration failed, and recovery-required states. Transmission remains disabled during an unresolved transaction. **Recover to no route** is an exceptional fail-closed action: it leaves WsprryPi stopped and the controller inhibited for investigation. Use **Remove route** for normal removal. For driver problems, see [Raspberry Pi 5 GPIO Output (RP1 GPCLK)](../../../Advanced_Operations/rp1_gpclk.md#troubleshooting).
 
 WsprryPi permits RP1 transmission only when the route and eligibility evidence agree exactly.
 

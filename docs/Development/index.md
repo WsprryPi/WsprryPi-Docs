@@ -9,7 +9,7 @@ WsprryPi is developed as a modular Raspberry Pi application with a native C++ ba
 Automatic Update Polling Internals <../User_Interface/Maintenance/update_check>
 ```
 
-The project officially supports Raspberry Pi 5. GPIO RF transmission on Raspberry Pi 5 uses the independently installed RP1 GPCLK driver rather than the older GPIO clock path used on earlier Raspberry Pi models. See [Raspberry Pi 5 RP1 GPCLK](../Advanced_Operations/rp1_gpclk.md) for the current integration.
+The project officially supports Raspberry Pi 5. GPIO RF transmission on Raspberry Pi 5 uses the independently installed RP1 GPCLK driver rather than the older GPIO clock path used on earlier Raspberry Pi models. See [Raspberry Pi 5 GPIO Output (RP1 GPCLK)](../Advanced_Operations/rp1_gpclk.md) for the current integration.
 
 ## Build Environment
 
@@ -95,7 +95,7 @@ This modular layout keeps lower-level components independently diagnosable and a
 
 Raspberry Pi 5 support is now official.
 
-Pi 5 GPIO output uses the standalone RP1 GPCLK driver. Si5351 is a separate external-hardware option. Use the [RP1 operator guide](../Advanced_Operations/rp1_gpclk.md) for route setup and recovery; the older GPIO clock path applies to earlier Pi generations.
+Pi 5 GPIO output uses the standalone RP1 GPCLK driver. Si5351 is a separate external-hardware option. Use the [RP1 operator guide](../Advanced_Operations/rp1_gpclk.md) for driver checks and [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) for pin selection. The older GPIO clock path applies to earlier Pi generations.
 
 ## Web UI Development
 

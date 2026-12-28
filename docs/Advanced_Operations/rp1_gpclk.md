@@ -1,15 +1,24 @@
-# Install the RP1 GPCLK driver for Raspberry Pi 5
+(install-the-rp1-gpclk-driver-for-raspberry-pi-5)=
+# Raspberry Pi 5 GPIO Output (RP1 GPCLK)
 
-**Where does your radio signal come from?**
+## Do I need RP1 GPCLK?
 
-- **A GPIO pin on the Pi 5 or Compute Module 5** — The WsprryPi installer normally installs the driver on a new station. If it reported **RP1 installed**, restart the Pi when you can interrupt the station, then [check the driver](#check-driver).
+- **GPIO output on a Raspberry Pi 5 or Compute Module 5** — Yes. The WsprryPi installer normally installs the driver on a new station.
 - **An external Si5351 clock generator** — You can skip this page. The optional RP1 driver can stay installed and idle without interfering with the Si5351.
 - **Not sure yet?** Finish setting up WsprryPi with **Transmit** off. You can leave the driver installed and decide later.
+
+## After installation
+
+If the installer reported **RP1 installed**, restart the Pi before using GPIO output. Wait until you can interrupt the station. Restarting closes your SSH connection.
+
+```bash
+sudo reboot
+```
 
 If you skipped driver setup or have an existing station without the driver, [install it separately](#manual-rp1). Normal APT updates keep the driver and its supporting files up to date. Restart the Pi after a driver update.
 
 (check-driver)=
-## 1. Check the driver
+## Check the driver
 
 Keep **Transmit** off and the transmitter disconnected. After restarting, open a terminal on the Pi or reconnect over SSH and run:
 
@@ -19,16 +28,8 @@ sudo rp1-route status
 
 Look for `"error": 0` and `"rebootRequired": false`. If you see `"rebootRequired": true`, restart the Pi and check again. If the command fails or the problem persists, leave **Transmit** off and [ask for help](#driver-help).
 
-## 2. Choose the output pin
-
-On a first installation, no pin is selected yet. Open **Setup → Transmitter** in WsprryPi. Select **GPIO** and match **Transmit Pin** to your wiring.
-
-| GPIO number | Physical pin on the 40-pin header |
-| --- | --- |
-| GPIO4 | 7 |
-| GPIO20 | 38 |
-
-If **Active** already shows the correct pin, no change is needed. Otherwise, with the transmitter idle, select the pin and choose **Switch route**. Wait for **Active** to show the pin you chose. If it does not, leave **Transmit** off. See [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin).
+<span id="choose-the-output-pin"></span>
+Once the driver is working, see [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) to select the GPIO pin that matches your wiring.
 
 (manual-rp1)=
 (installation-and-ownership)=
@@ -60,13 +61,7 @@ sudo apt update && (
 
 The first install command prepares your Pi. The second installs the driver. Review each package list when prompted. If you see unexpected changes, answer **N** to cancel. Otherwise, confirm the installation.
 
-Wait for the installation to finish. If it reports an error, [ask for help](#driver-help) before restarting. When you can interrupt the station, restart the Pi to load the driver. This closes your SSH connection.
-
-```bash
-sudo reboot
-```
-
-After restarting, [check the driver](#check-driver) before selecting your pin.
+Wait for the installation to finish. If it reports an error, [ask for help](#driver-help) before restarting. After a successful installation, [restart the Pi](#after-installation) and [check the driver](#check-driver).
 
 (diagnostic-evidence)=
 (qualification-cache-and-installed-commands)=

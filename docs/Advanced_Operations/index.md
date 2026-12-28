@@ -13,7 +13,7 @@ Canonical Bands and WSPR Frequency Presets <canonical_bands>
 Saved Settings and INI Migration <ini_configuration>
 REST API <rest_api>
 WebSocket Interface <websocket>
-Raspberry Pi 5 RP1 GPCLK <rp1_gpclk>
+Raspberry Pi 5 GPIO Output (RP1 GPCLK) <rp1_gpclk>
 RF and Electrical Reference <rf_electrical>
 ```
 
@@ -51,7 +51,7 @@ RF and Electrical Reference <rf_electrical>
 (test-tone-state)=
 - [WebSocket Interface](websocket.md) documents commands, runtime broadcasts, transmission lifecycle events, and browser synchronization.
 
-- [Raspberry Pi 5 RP1 GPCLK](rp1_gpclk.md) explains independent installation, reboot activation, and route checks.
+- [Raspberry Pi 5 GPIO Output (RP1 GPCLK)](rp1_gpclk.md) explains who needs the driver, when to restart the Pi, and how to verify or troubleshoot the installation.
 
 (pwm-peripheral)=
 (rf-and-electrical-considerations)=
