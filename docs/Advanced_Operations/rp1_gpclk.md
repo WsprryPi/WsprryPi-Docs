@@ -9,7 +9,7 @@
 
 ## After installation
 
-If the installer reported **RP1 installed**, restart the Pi before using GPIO output. Wait until you can interrupt the station. Restarting closes your SSH connection.
+If the installer reported **RP1 installed**, restart the Pi before using GPIO output.
 
 ```bash
 sudo reboot
@@ -20,16 +20,12 @@ If you skipped driver setup or have an existing station without the driver, [ins
 (check-driver)=
 ## Check the driver
 
-Keep **Transmit** off and the transmitter disconnected. After restarting, open a terminal on the Pi or reconnect over SSH and run:
+After restarting the Pi, open WsprryPi and go to **Setup → Transmitter**.
 
-```bash
-sudo rp1-route status
-```
-
-Look for `"error": 0` and `"rebootRequired": false`. If you see `"rebootRequired": true`, restart the Pi and check again. If the command fails or the problem persists, leave **Transmit** off and [ask for help](#driver-help).
+Under **RF Output Path**, review the **GPIO** option and any warning shown there. If WsprryPi reports a driver problem or you have no web interface, see [Troubleshooting](#troubleshooting).
 
 <span id="choose-the-output-pin"></span>
-Once the driver is working, see [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) to select the GPIO pin that matches your wiring.
+On a new station, a message that no output pin is active can simply mean you still need to select one. See [Transmitter settings](../User_Interface/Setup/Transmitter/index.md#transmit-pin) to choose the GPIO pin that matches your wiring.
 
 (manual-rp1)=
 (installation-and-ownership)=
@@ -68,6 +64,18 @@ Wait for the installation to finish. If it reports an error, [ask for help](#dri
 (driver-help)=
 ## Troubleshooting
 
+### Check the driver from a terminal
+
+If WsprryPi reports a driver problem or you use a core-only installation, open a terminal on the Pi or connect over SSH and run:
+
+```bash
+sudo rp1-route status
+```
+
+Look for `"error": 0` and `"rebootRequired": false`. If you see `"rebootRequired": true`, restart the Pi and check again. If the command fails or the problem persists, leave **Transmit** off and [ask for help](#if-you-need-help).
+
+### Check the installation
+
 If the installer stopped during RP1 setup, check the first error before trying again. To finish installing WsprryPi for Si5351 use, [run the installer with `--no-rp1`](../Install/index.md#fresh-install). This leaves any packages already installed in place.
 
 If APT cannot find the driver or you are unsure whether it is installed, run:
@@ -76,7 +84,7 @@ If APT cannot find the driver or you are unsure whether it is installed, run:
 apt-cache policy rp1-gpclk-dkms
 ```
 
-- **Installed** shows the version on your Pi. If it shows a version number, [check that the driver loaded](#check-driver). `(none)` means it is not installed.
+- **Installed** shows the version on your Pi. If it shows a version number, [check the driver from a terminal](#check-the-driver-from-a-terminal). `(none)` means it is not installed.
 - **Candidate** shows the version APT would install. If it says `(none)` or no package appears, check that you [installed WsprryPi on this Pi](../Install/index.md#fresh-install) and that `sudo apt update` completed without errors.
 
 If the driver is still unavailable, include the command output when asking for help.
