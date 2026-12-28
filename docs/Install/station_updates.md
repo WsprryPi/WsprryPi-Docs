@@ -12,6 +12,18 @@ For an enrolled node that has completed the transition, turn off **Transmit enab
 sudo apt update && sudo apt upgrade
 ```
 
+### Switch to Chrony
+
+Both station profiles require Chrony. If `apt upgrade` keeps WsprryPi back because switching to Chrony requires removing `systemd-timesyncd`, check which station packages are installed with `apt policy wsprrypi wsprrypi-web wsprrypi-core`. Choose the first matching command below.
+
+- If `wsprrypi` is installed, run `sudo apt install wsprrypi`.
+- If only `wsprrypi-web` and `wsprrypi-core` are installed, run `sudo apt install wsprrypi-web`.
+- For a core-only node, run `sudo apt install wsprrypi-core`.
+
+These commands run directly through APT without the installer’s removal checks. Review the proposed changes before confirming. Accept removal of `systemd-timesyncd` only if APT installs Chrony in the same transaction. If APT proposes removing anything else, decline and ask the administrator to review the conflict.
+
+{ref}`Verify Chrony synchronization <configure-and-verify-chrony>` before resuming transmission.
+
 ## Select an exact version
 
 Check the installed suite, profile, `apt-mark showhold`, and `apt policy wsprrypi-core wsprrypi-web wsprrypi`. Use only an available matching version across the installed node packages. Stop on unexpected removals, a downgrade, or conflicting holds.

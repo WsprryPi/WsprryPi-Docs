@@ -2,6 +2,8 @@
 
 Before installing, check [What you need](../requirements.md). On Raspberry Pi OS Bookworm or Trixie, open a terminal on the Pi or connect over SSH. For a separate computer, see [Install a controller](controller.md).
 
+**Time synchronization.** Both core-only and web installations require Chrony. When installing the station packages, the installer automatically replaces `systemd-timesyncd` if present. If another time service conflicts with Chrony, the installer stops for administrator review. Repository-only enrollment leaves the time service unchanged.
+
 **Choose one starting point.** A fresh install already enrolls the Pi in APT. You do not need a separate enrollment step.
 
 - [Fresh install with the web interface](#fresh-install) or [core only](#core-only)
@@ -65,9 +67,13 @@ Turn off **Transmit enabled** first if silence is required. Updates retain saved
 sudo apt update && sudo apt upgrade
 ```
 
+If APT keeps WsprryPi back because Chrony needs to replace `systemd-timesyncd`, follow the [Chrony upgrade steps](station_updates.md#switch-to-chrony).
+
 A WsprryPi update does not initiate a reboot. If you update the separate RP1 driver, schedule a maintenance reboot to load both new modules. Check route readiness afterward. See [Updates and recovery](station_updates.md).
 
 ## After installation
+
+Time synchronization can pause during the switch to Chrony. {ref}`Verify synchronization and the selected time source <configure-and-verify-chrony>` before transmitting.
 
 On the controller, select the intended node under **Device** when available. Keep transmission off while checking identity, settings, schedule, backend, readiness, and the active route under **Setup → Transmitter** and **Operation**. Complete [Setup](../User_Interface/Setup/index.md) before enabling output.
 
@@ -80,6 +86,8 @@ The testing channel offers `v4.0.0-rc.2.8` as `4.0.0~rc.2.8-1+bookworm.1` on Boo
 Conversion uses established SQLite settings first and stops if that state is invalid. If no SQLite state exists, it uses `/usr/local/etc/wsprrypi.ini`, then `/usr/local/etc/wspr.ini`, then defaults.
 
 ## System Changes
+
+Chrony takes over clock synchronization from `systemd-timesyncd`. If the Pi uses custom time servers, check the Chrony configuration and selected source after installation. On a node already managed by APT, follow the [Chrony upgrade steps](station_updates.md#switch-to-chrony) if the update is held back.
 
 Enrollment installs the verified archive keyring and a source scoped to that keyring. The full profile includes web services. Review local service overrides before conversion. Check [RP1 requirements](../Advanced_Operations/rp1_gpclk.md) separately for Pi 5 GPIO output.
 

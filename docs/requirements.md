@@ -32,7 +32,7 @@ For header I2C, use GPIO2 (SDA) and GPIO3 (SCL). For USB adapters, follow the [L
 - A Raspberry Pi, an SD card, and a regulated power supply with good ripple suppression. Supply ripple can produce unwanted signals 100 Hz or 120 Hz from the carrier.
 - Raspberry Pi OS Bookworm or Trixie, Lite or Desktop, 32-bit or 64-bit, with internet access and command-line access through SSH or a local console.
 - A computer or phone with a [supported browser](User_Interface/index.md#browser-requirements) and access to the Pi's directly connected network.
-- Synchronized UTC on the Pi. APT requires Chrony or a compatible time service; check [timing and calibration](Advanced_Operations/timing_calibration.md) if clock synchronization or RF frequency accuracy needs attention.
+- Synchronized UTC on the Pi. Both the core-only and web installations require Chrony. APT installs it automatically. {ref}`Verify clock synchronization <configure-and-verify-chrony>` before transmitting.
 
 The full installation includes the web interface. A core-only installation uses a separate controller. Review [System Changes](Install/index.md#system-changes) before installing on a Pi that already runs other services.
 
