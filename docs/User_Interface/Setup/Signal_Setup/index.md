@@ -56,4 +56,6 @@ If your task concerns the RF output path or Raspberry Pi pins rather than signal
 
 ## Scheduling frequency inheritance
 
-Blank solar-period overrides in [Scheduling](../Scheduling/index.md) inherit the selected Pi’s saved WSPR list and metadata or saved CW base and shift. An explicit override belongs to that period.
+[Advanced Scheduling](../Scheduling/index.md) shows the mode saved in Signal Setup. In WSPR mode, entering a period list reveals its frequency profile. QRSS, FSKCW, and DFCW share one CW base frequency per period. Switching between WSPR and CW preserves the hidden overrides.
+
+Blank solar-period overrides in [Scheduling](../Scheduling/index.md) inherit the selected Pi’s saved WSPR list, profile, and band preferences or its saved CW base. An explicit override belongs to that period.

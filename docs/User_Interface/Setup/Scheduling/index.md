@@ -1,6 +1,6 @@
 # Device-owned scheduling
 
-Choose the device beside the Setup tabs, then open **Scheduling**. The same controls manage **This Pi** and a verified paired Pi. Confirm the full identity, connection, execution owner, and output destination before editing. The selected transmitting device owns and runs its native schedule. A controller manages that device’s settings.
+Choose the device beside the Setup tabs, then open **Scheduling**. The same controls manage **This Pi** and a verified paired Pi. Confirm the selected Pi’s identity before editing. That Pi runs the schedule, even when a controller is used to edit it.
 
 The Pi keeps its schedule when **Transmit** is off. Turn **Transmit** on when you want the Pi to use the schedule. Closing the browser does not affect it.
 
@@ -8,27 +8,66 @@ Upgrading a version 3 transmitter preserves its timing and frequency settings an
 
 ## Save a schedule
 
-1. Choose **Read saved scheduling** to see the selected Pi’s settings.
-2. Choose the solar periods and frequency overrides you need. Leave **Use solar day/night selection** off to use the ordinary schedule.
-3. Choose **Review draft** to check your entries, then **Save schedule**. The Pi confirms the saved values. If the save fails, your draft stays in the editor.
+Before editing, check the selected Pi’s mode and grid in **Setup → Signal Setup**.
+
+- **This Pi** — Check **Station Identity → Grid Locator** and the signal mode. Wait for any changes to save.
+- **Paired Pi** — Choose **Read saved settings**. Check **Operation → Mode** and **WSPR → Grid Square**. If you edit them, choose **Save this Pi’s settings**.
+
+1. Open **Setup → Scheduling**. Leave **Advanced Scheduling** off for Basic Scheduling. WSPR repeats the frequency list in order. QRSS, FSKCW, and DFCW use the timing and frequency settings in Signal Setup.
+2. Turn on **Advanced Scheduling** to choose periods. Check **Signal Setup mode** at the top. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Return to Scheduling and choose **Refresh** if needed.
+3. Expand each period you want to use, turn it on, and enter any frequency overrides. **Review changes** shows the grid and selected periods without saving. Check the frequency entries in each period before saving.
+4. Choose **Save schedule** and wait for confirmation. Check **Station Status** for a waiting reason or a next start estimate. Saving a schedule leaves **Transmit** and the boot setting unchanged.
+
+To return to Basic Scheduling, turn off **Advanced Scheduling** and choose **Save schedule**. The Pi keeps the period settings for later use.
 
 ## Solar periods and frequency inheritance
 
-Solar selection uses the selected target’s saved locator center. Enter a 4, 6, or 8 character Maidenhead **Target-site locator**. A blank locator holds solar occurrences; it does not inherit the browser’s or controller’s location. Native Pi GPS is unavailable through these controls. Browser timezone and location do not determine execution.
+The Pi calculates sunrise and sunset from the center of its saved Maidenhead grid. The **Station Setup** hint refers to the [station identity](../Signal_Setup/wspr.md#station-identity) in Signal Setup. Use a four- or six-character locator such as `EM18` or `EM18IG`. A saved grid change applies to subsequent solar calculations without another schedule save. If the grid is missing, invalid, or still set to `ZZ99`, solar scheduling waits. The Pi never substitutes a previous schedule location, the controller’s grid, or the browser’s location.
 
-Expand **Day** or **Night** to allow or skip occurrences. Expand **Morning** or **Evening** to enable its gray-line period. Elevation limits are degrees, with up to three decimal places, between −90 and +90. The lower limit must be below the upper limit; lower is inclusive and upper exclusive. The target evaluates periods at the actual candidate start, with its own clock and saved policy.
+- **Day** and **Night** each have an **Allow transmissions** switch.
+- **Sunrise** and **Sunset** each have a **Use this period** switch. Set **Sun’s Lower Angle (°)** and **Sun’s Upper Angle (°)** between −90 and +90, with up to three decimal places. The lower angle must be smaller. The period includes the lower limit and ends at the upper limit.
 
-A blank **WSPR frequency list override** inherits the selected Pi’s saved Signal Setup WSPR list, skips, profile, and band preferences. An explicit override retains the full list syntax and its selected list profile. A blank **CW base override (Hz)** inherits that target’s saved CW base. Explicit CW values accept up to eight decimal places and preserve the saved shift. Review the [WSPR](../Signal_Setup/wspr.md) and [CW](../Signal_Setup/cw.md) frequency meanings; these fields do not change mode semantics or bypass backend limits.
+The Pi checks the sun’s elevation at each scheduled start. An enabled Sunrise or Sunset window allows transmissions during that window even if Day and Night are both off. Outside those windows, the Pi uses Day or Night. If all four periods are off, the Pi waits.
 
-Disabled periods keep their saved values, and those values must still validate. Turning solar selection off preserves its policy. **Review draft** summarizes entries without saving, predicting a guaranteed transmission, or granting authority.
+### WSPR
+
+While Advanced Scheduling is on, edit frequencies here. The default list in Signal Setup is locked. Leave **WSPR Frequencies** blank to use the saved Signal Setup list, including skips, frequency profile, and band preferences. Enter a list to override it for that period and reveal **WSPR Frequency Profile**. Both editors use the same [WSPR frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
+
+A new period list copies the station’s band preferences. An existing list keeps its own preferences when the station defaults change. To follow the current station defaults again, clear the period list and choose **Save schedule**.
+
+For example, use `20m` for Day, `40m` for Night, and `30m` for both Sunrise and Sunset. Include the `m` in every band name. The entries `20`, `40`, and `30` mean hertz and fall below the transmitter range. To select a filter for one entry, use a value such as `20m@5H` if BCM GPIO5 is available and wired for active-high selection.
+
+### QRSS, FSKCW, and DFCW
+
+Leave **CW Base Frequency (Hz)** blank to use the saved CW base. An override sets the QRSS carrier, FSKCW space frequency, or DFCW dot frequency for that period. Enter positive hertz with up to nine decimal places and omit trailing fractional zeros. All three CW modes share one base override per period. The saved [CW message and timing](../Signal_Setup/cw.md) still apply. FSKCW and DFCW also use the saved shift.
+
+Switching between WSPR and CW hides the other mode’s frequency fields and preserves their values.
 
 ## Observe and recover
 
-**Target observations and forecasts** separates saved and active revisions, clock state, selected period, frequency, waiting reason, and observation age. A forecast may be unknown and is not evidence that output occurred. Target clock uncertainty, missing location, unsupported output, or ownership can hold an occurrence. Native Pi solar-clock qualification is supported on Linux; Mac solar health remains unknown, while ordinary scheduling with solar selection off does not require solar prerequisites.
+With Advanced Scheduling on, **Station Status** shows the selected schedule, **Transmit**, and **Next start estimate**. Expand **Station details** for the last confirmed schedule, output, and frequencies. A saved schedule may be waiting for the next start, a valid location, or a synchronized station clock. A forecast does not confirm that a transmission occurred.
 
-Switching devices retains each Pi’s valid or invalid draft in the open page. Changing identity, boot, pairing, or capability pauses editing until a fresh verified read. Unavailable Pis with scheduling drafts or earlier requests remain selectable for read-only review. Selecting such an entry does not reconnect or send settings. These browser drafts do not survive a reload. Scheduling and the other Pi settings editors retain separate drafts; after another editor saves, review a revision conflict instead of overwriting its changes.
+### Correct a rejected schedule
 
-After an interrupted reply, use **Check earlier scheduling request**. This looks up the original operation and never resends the save. If its outcome stays unknown, read current scheduling for review, compare it with the retained draft, and explicitly confirm the review. Review clears a recovery barrier; it does not declare the historical operation successful. **Discard draft and read again** asks before replacing entries.
+Keep the page open. Correct the highlighted entries, including any in periods that are off. The editor keeps invalid entries available for repair without requiring the period to transmit. If Advanced Scheduling is off, turn it back on to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Sunrise** and `evening` for **Sunset**. A WSPR slot number counts entries from 1, including skips. Use **Refresh** if the editor needs to reconnect, then review the retained values before choosing **Save schedule** again.
+
+### Check an interrupted save
+
+If **Schedule saved** appears with a request to refresh, the Pi confirmed the write. Choose **Refresh** to load the saved settings. Do not repeat the save.
+
+If the result is unconfirmed, keep the page open.
+
+1. Choose **Check save status**. This looks up the original request without sending another save. A result for an earlier request cannot confirm the current draft.
+2. If prompted, choose **Compare settings** and compare the Pi’s saved values with your entries. Choose **I reviewed these settings** after checking them. Acknowledging the comparison does not save the draft.
+3. If editing resumes, check which entries still need to be saved. If **Saved values changed** appears, follow the conflict steps below.
+
+### Resolve a settings conflict
+
+A save in another editor can change the station settings while a schedule draft is open. **Draft mode** identifies the mode used to create the retained draft. It may differ from the Pi’s current mode. Copy the entries you need before choosing **Discard changes**. Confirm the discard to load the current settings, then reapply the intended edits for the current mode and save.
+
+### Keep drafts when switching devices
+
+Switching devices retains each Pi’s valid or invalid draft in the open page. Changing identity, boot, pairing, or capability pauses editing until a fresh verified read. Unavailable Pis with scheduling drafts or earlier requests remain selectable for read-only review. Selecting such an entry does not reconnect or send settings. These browser drafts do not survive a reload. Scheduling and the other Pi settings editors retain separate drafts.
 
 Scheduling retains at most 64 target editing entries in the open page. If device changes fill that cache, a new target stays unavailable and existing entries remain intact. Return to retained devices to resolve or copy needed drafts before reloading. No save is sent by reaching the limit.
 

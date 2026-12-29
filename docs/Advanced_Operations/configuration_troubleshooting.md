@@ -86,7 +86,15 @@ For a time hold, check Linux OS synchronization and leap/clock alarms, the 2025�
 
 For a storage or recovery hold, preserve the progress and transaction records. An interrupted reservation is not proof of RF output. Confirm output is safely reconciled before resuming; missing or corrupt established history cannot be repaired by deleting files or repeating initial setup. See [native recurrence and time readiness](ini_configuration/runtime.md#native-recurrence-and-time-readiness).
 
-Check the uppercase site locator, ordered millidegree window bounds, decimal CW base, and every WSPR list entry, including overrides for disabled periods. A changed frequency must satisfy the selected Pi backend and current frequency policy. Repair a rejected draft through a fresh validated save; do not remove managed history or edit private state files. Preserve the reported storage or recovery error when seeking help.
+## Save schedule is disabled or the Pi rejected a schedule
+
+Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Scheduling**, including periods that are off. If necessary, turn **Advanced Scheduling** back on to reveal the errors.
+
+- **WSPR Frequencies** uses the same [frequency syntax](../User_Interface/Setup/Signal_Setup/wspr.md#frequencies) as Signal Setup. For the 20-, 40-, and 30-meter bands, enter `20m`, `40m`, and `30m`. Bare numbers are dial frequencies in hertz. Check any filter pin suffix against the selected Pi’s GPIO assignments.
+- For **CW Base Frequency (Hz)**, use a positive number with up to nine decimal places. Remove trailing fractional zeros.
+- For **Sunrise** or **Sunset**, check that the lower angle is below the upper angle. Both entries are in degrees.
+
+If the Pi rejected the save, check the station log for details. The log identifies **Sunrise** as `morning` and **Sunset** as `evening`. For a WSPR list error, count slots from 1, including `0` skips. Correct the draft and choose **Save schedule** again. If **Schedule saved** appears but the settings did not reload, choose **Refresh**. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save). Reloading the page loses unsaved edits. Keep managed history and private state files intact. Preserve any storage or recovery error when requesting support.
 
 ## The Pi is missing scheduled transmissions
 

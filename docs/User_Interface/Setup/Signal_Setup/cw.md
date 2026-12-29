@@ -70,7 +70,7 @@ CW uses the selected transmitter backend's frequency-correction settings. Config
 
 ## Schedule
 
-Use [Scheduling](../Scheduling/index.md) for solar periods. A blank CW period override inherits the selected Pi’s saved base frequency and shift; an explicit override changes only that period’s base frequency. The cadence and message settings below remain authoritative.
+In [Advanced Scheduling](../Scheduling/index.md), check the saved mode and enter **CW Base Frequency (Hz)** for each period that needs a different frequency. Use up to nine decimal places and omit trailing fractional zeros. Leave the field blank to use the saved CW base. QRSS, FSKCW, and DFCW share the same period override. Changing it affects all three modes when selected. FSKCW and DFCW retain the saved shift. The message and timing still come from Signal Setup.
 
 ### Start minute / Start second / Repeat interval
 

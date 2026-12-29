@@ -2,13 +2,13 @@
 
 Use this page for WSPR station identity, transmission planning, frequency, power reporting, and calibration. Return to the [Signal Setup overview](index.md) to choose another mode. For calibration procedures, see [Transmission Timing and Calibration](../../../Advanced_Operations/timing_calibration.md); for output hardware, see [Configure Transmitter](../Transmitter/index.md).
 
-WSPR (Weak Signal Propagation Reporter) is the original mode for WsprryPi. The controls described below appear in the **WSPR** half of the signal-mode selector. With **This Pi** selected, configuration saves automatically after each valid change. For a paired Pi, read its saved settings first and use **Save this Pi’s settings** explicitly; the values belong to that selected Pi.
+WSPR (Weak Signal Propagation Reporter) is the original mode for WsprryPi. Select **WSPR** to see the WSPR transmission plan. With **This Pi** selected, configuration saves automatically after each valid change. For a paired Pi, read its saved settings first and use **Save this Pi’s settings** explicitly; the values belong to that selected Pi.
 
 The planning preferences on this page belong to the **Pi host**. Pico member station defaults use [Pico automatic planning](../Transmitter/index.md#pico-automatic-wspr-planning), which selects Type 1 for an ordinary six-character locator, a Type 2/3 pair for a supported compound with six characters, and a single Type 3 for explicit brackets with six characters. No Pi preference selector changes that automatic member plan.
 
 ## Station Identity
 
-Set your callsign and locator in the Station identity section. For normal Type 1 WSPR messages, use a valid callsign of six characters or fewer. Enter a four- or six-character Maidenhead locator in **Grid Locator**. The Pi retains the station locator and encodes its first four characters in a Type 1 frame.
+Set your callsign and locator in **Station Identity**. [Advanced Scheduling](../Scheduling/index.md) uses this saved grid for sunrise and sunset in every Pi signal mode. For normal Type 1 WSPR messages, use a valid callsign of six characters or fewer. Enter a four- or six-character Maidenhead locator in **Grid Locator**. The Pi retains the station locator and encodes its first four characters in a Type 1 frame.
 
 For a callsign with an extension, a callsign longer than six characters, or a transmission that must report all six locator characters, use the examples below to identify the applicable message type or pair.
 
@@ -71,30 +71,32 @@ This should not make pairing invalid. Instead, when paired transmission is requi
 - Standard inner callsign: **Type 1/3 pair**
 - Compound inner callsign: **Type 2/3 pair**
 
-A blank WSPR period override in [Scheduling](../Scheduling/index.md) inherits this target’s saved frequency list, skips, frequency profile and band preferences. Explicit solar-period overrides keep their own list selection.
-
 ## WSPR Transmission Plan
 
-These settings govern how WSPR is transmitted or received.
+With Basic Scheduling, the Pi repeats the saved list in order. With [Advanced Scheduling](../Scheduling/index.md), a period with a blank **WSPR Frequencies** field inherits this list, its skips, frequency profile, and band preferences. An explicit period list keeps its own settings.
+
+When **Advanced Scheduling** is on, the WSPR frequency list in Signal Setup is disabled. Edit period lists in **Setup → Scheduling**. To change the shared default without transmitting the basic list, turn **Transmit** off first. Turn off **Advanced Scheduling** and choose **Save schedule**. Edit the list in Signal Setup and wait for confirmation. Return to Scheduling, turn **Advanced Scheduling** back on, and save it before restoring **Transmit**.
 
 ### Frequencies
 
-The Frequencies setting accepts one value or a list separated by spaces or commas. Use a bare WSPR preset such as `20m`, a qualified preset such as `60m:legacy` or `60m:wrc15`, an integral numeric USB dial frequency, or `0` to skip a position. Optional `@GPIO`, `@GPIOH`, and `@GPIOL` suffixes select Band GPIO behavior for an entry.
+The local **Frequencies** field, the paired Pi’s **WSPR → Frequency** field, and **WSPR Frequencies** in Advanced Scheduling accept the same entries. Separate entries with spaces or commas. Keep each number, unit, and optional filter pin together.
 
-They may also be listed in engineering notation where these are all the same:
+| Entry | Meaning |
+| --- | --- |
+| `20m` | Use the selected 20-meter band preset. Bare `20` means 20 Hz and is below the transmitter range. |
+| `60m` | Use the configured 60-meter convention. |
+| `0` | Skip this position in the list. |
+| `20m@5H` or `40m@6L` | Select BCM GPIO5 active high or BCM GPIO6 active low for that entry. |
 
-- 50MHz
-- 0.05GHz
-- 50000kHz
-- 50000000Hz
+To specify the 60-meter convention directly, enter `60m:legacy` or `60m:wrc15`.
 
-Notice that there are no spaces between the number and `m` for meters, and none between the number and the engineering notation.
+Enter a USB dial frequency in whole hertz or include a unit. The entries `14095600`, `14095.6kHz`, and `14.0956MHz` are equivalent. Values with Hz, kHz, MHz, or GHz must resolve to whole hertz.
 
-The frequency may also be listed in whole Hz, such as `21094600`.
+For example, `20m@5H, 40m@6L, 0` selects a filter for each band and skips the third position. Append `@` and one BCM GPIO number from 0 through 27. Without a polarity letter, `20m@5` means active low, the same as `20m@5L`. Use `20m@5H` for active high. Use a free pin that matches the filter wiring. On RP1 GPCLK, direct PPS calibration reserves GPIO17. The Pi can reject a changed list if GPIO selection is unavailable or a tone falls outside the transmitter range. A successful save cannot verify the connected filter or its polarity.
 
 WSPR entries are USB dial frequencies. The nominal RF center is 1,500 Hz above the dial, plus optional random placement. Tone 0 is 2.197265625 Hz below that center. For the formulas and a complete 20m example, see [Dial, RF center, and tones](../../../Advanced_Operations/canonical_bands.md#dial-rf-center-and-tones).
 
-Using a bare band preset selects the current frequency profile's WSPR dial convention. **Frequency profile** defaults to **Existing/Common** for compatibility. The initial alternate profile is **WRC-15**; it changes only the meaning of a bare `60m`. Open **Band preferences** to choose **Default**, **Preset**, or **Custom** independently for every canonical band. Each row shows the effective USB dial and RF center / Test Tone target without random placement. **Clear** removes only that band's override. Valid edits save automatically; invalid custom values remain visible and block autosave until corrected or cleared. Explicit qualified presets and numeric values entered in **Frequencies** never change when the profile changes.
+Using a bare band preset selects the current frequency profile's WSPR dial convention. **Frequency Profile** defaults to **Existing/Common** for compatibility. The initial alternate profile is **WRC-15**; it changes only the meaning of a bare `60m`. Open **Band preferences** to choose **Default**, **Preset**, or **Custom** independently for every canonical band. Each row shows the effective USB dial and RF center / Test Tone target without random placement. **Clear** removes only that band's override. On **This Pi**, valid edits save automatically. Invalid custom values remain visible and block autosave until corrected or cleared. Explicit qualified presets and numeric values entered in **Frequencies** never change when the profile changes.
 
 The `8m` and `5m` rows have no built-in WSPR preset. Select **Custom** and enter a positive integral USB dial frequency inside the corresponding correlation envelope before using either bare name. Configured values then participate in scheduling and the effective WSPR/Test Tone catalog.
 
