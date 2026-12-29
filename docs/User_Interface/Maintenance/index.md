@@ -139,7 +139,7 @@ Technical information on the update check process is available in the [WsprryPi 
 
 ## Support Bundle
 
-On protocol 2 builds, use **Support Bundle** on a trusted LAN to collect diagnostics and approve local encryption. The Pi checks upload availability automatically after approval. Downloads of the readable archive, encrypted bundle, and receipt are optional. Sending both files from the Pi requires separate consent and either an eligible GitHub issue number for an initial submission or a private PIN from the maintainer. For a follow-up, start a new bundle and choose the PIN option even if the issue is still open.
+On protocol 2 builds, use **Support Bundle** on a trusted LAN to collect diagnostics and approve local encryption. Review the candidate before sending, or select [**Encrypt and send without review**](support_bundle.md#send-without-review) and then **Create and send**. Both paths check upload availability automatically. Downloads of the readable archive, encrypted bundle, and receipt are optional. Sending both files from the Pi requires explicit consent and either an eligible GitHub issue number for an initial submission or a private PIN from the maintainer. For a follow-up, start a new bundle and choose the PIN option even if the issue is still open.
 
 See [Create and Share a Support Bundle](support_bundle.md) for browser steps, standalone SSH commands, local export, and what to do if delivery is uncertain.
 

@@ -59,7 +59,7 @@ For the Pico's own browser, firmware, standalone scheduler, or device reset, use
 
 A support bundle gives a developer useful diagnostic context. It can help identify configuration, runtime, audio, WSPR decoding, upload, and Raspberry Pi environment issues.
 
-Inspect the current readable archive locally before approving encryption. Keep both files, PINs, and contact details private. After confirmed delivery, the case ID can identify the submission in a public issue. With separate consent, the Pi sends both the encrypted archive and receipt for maintainer review. If delivery is uncertain, [check with the maintainer before retrying](../User_Interface/Maintenance/support_bundle.md#check-delivery). Never attach diagnostics to a public issue or GPT conversation.
+Leave **Encrypt and send without review** cleared to inspect the readable archive locally before approving encryption. For automatic submission, see [Send without review](../User_Interface/Maintenance/support_bundle.md#send-without-review). Keep both files, PINs, and contact details private. After confirmed delivery, the case ID can identify the submission in a public issue. With your consent, the Pi sends both the encrypted archive and receipt for maintainer review. If delivery is uncertain, [check with the maintainer before retrying](../User_Interface/Maintenance/support_bundle.md#check-delivery). Never attach diagnostics to a public issue or GPT conversation.
 
 ## Example Questions
 

@@ -8,7 +8,7 @@ Use a support bundle when the maintainer needs diagnostics from a particular Pi.
 - **Private submission** — Contact the maintainer privately for a six-digit PIN. No GitHub account is required. You can still open an issue afterward.
 - **Follow-up for an existing issue** — Request a new PIN privately. Start a new bundle and choose the follow-up PIN option even if you have an issue number. The maintainer links the new case to the issue in Support Inbox. If the last transfer was uncertain, [check delivery](#check-delivery) first.
 
-An invitation PIN expires 24 hours after creation or on first redemption, whichever comes first. The maintainer can revoke it earlier. Redemption can consume the PIN even if the transfer fails. Enter all six digits, including leading zeroes, only at the final send step. Keep the PIN out of commands, shell history, descriptions, screenshots, logs, and public issues.
+An invitation PIN expires 24 hours after creation or on first redemption, whichever comes first. The maintainer can revoke it earlier. Redemption can consume the PIN even if the transfer fails. Enter all six digits, including leading zeroes, only in **Six-Digit Invitation PIN**. Keep the PIN out of commands, shell history, descriptions, screenshots, logs, and public issues.
 
 **Protect your privacy.** Diagnostics can identify you or your station through callsigns, locators, hostnames, network addresses, settings, and logs. Automatic redaction can miss secrets. Never send credentials. Keep files, private contact details, and transfer links out of public issues. After confirmed delivery, use only the case ID as the public reference to the bundle.
 
@@ -23,11 +23,23 @@ Use your workstation browser to open the Pi's normal HTTP interface on a trusted
    - **Use a private PIN for a follow-up or without GitHub** — Choose this for additional diagnostics or private support. For either PIN option, fill in **Problem Description** and **Contact Information**. Describe what changed for a follow-up. Leave the PIN out of both fields.
 
 3. Leave **Actively Probe I²C Bus 1** cleared unless the maintainer requests a scan and the attached devices tolerate active probing. Passive information is collected either way.
-4. Select **Create readable candidate**. When collection finishes, record the **Case ID** privately. All three browser downloads are optional.
+4. Choose whether to review the diagnostics before sending. All three downloads are optional.
 
-![Existing GitHub issue selected with the issue number blank and active I²C probing off](support-bundle.jpg)
+![Support request with active I²C probing and Encrypt and send without review both off by default](support-bundle.jpg)
+
+## Send without review
+
+Use this option only if you are comfortable sharing the diagnostics without inspecting them first. Dropbox receives the encrypted archive and a readable receipt that may reveal your hostname and issue number.
+
+1. Verify the issue number or private support details. Check **Encrypt and send without review**. For either PIN method, enter the **Six-Digit Invitation PIN** that appears.
+2. Select **Create and send** once. Keep the page open while the Pi collects the diagnostics, checks upload availability, and encrypts the bundle. The browser sends the PIN to the Pi only at submission. No files download automatically.
+3. Watch for **Sending…** and record the **Case ID** privately. Once submission starts, closing the page does not cancel it. Use **Optional Downloads** to save the encrypted bundle or receipt if needed, then [check delivery](#check-delivery).
+
+The choice applies to this bundle only. If automatic submission stops before sending, follow the displayed instructions to continue manually. Checking availability again does not send the bundle. If the transfer is unconfirmed, check with the maintainer before retrying.
 
 ## Review and encrypt
+
+To inspect the diagnostics or keep the bundle local, leave **Encrypt and send without review** cleared. Select **Create readable candidate** and record the **Case ID** privately when collection finishes.
 
 1. To [inspect the manifest and diagnostic files](#review-the-bundle-before-sharing), select **Download readable candidate** and open the `.tar.gz` archive on your workstation. Editing a download leaves the Pi’s copy unchanged. If anything is unsuitable, delete the candidate and collect a new one.
 2. Check **I approve this candidate for encryption.** Select **Approve candidate**. The Pi checks **Private Upload Availability** automatically. This check sends no files and does not reserve an issue submission or redeem a PIN.
@@ -45,7 +57,7 @@ Dropbox receives the encrypted archive and a **readable receipt** with the case 
 2. For an invitation, enter the **Six-Digit Invitation PIN** now. Clearing consent clears the PIN.
 3. Select **Send both files** once. The button shows a spinner and **Sending…** while the Pi checks permission and transfers the files. The Pi sends the encrypted archive first and the receipt second. Closing the page does not cancel an active submission. Check [the transfer result](#check-delivery) before taking any further action.
 
-To change methods before sending, save any files you need, select **Delete from Pi**, and start a new bundle. A PIN cannot be used with an issue-bound receipt. Approve each new candidate and give fresh encryption and send consent, even for the same issue. Reloading the page or restoring it from browser history clears consent.
+To change methods before sending, save any files you need, select **Delete from Pi**, and start a new bundle. A PIN cannot be used with an issue-bound receipt. Each new bundle requires fresh consent, even for the same issue. Choose one-click submission again or approve the steps individually. Reloading the page or restoring it from browser history clears consent.
 
 ## Check delivery
 
