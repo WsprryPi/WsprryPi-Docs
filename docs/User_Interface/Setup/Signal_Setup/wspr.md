@@ -98,9 +98,19 @@ For example, `20m@5H, 40m@6L, 0` selects a filter for each band and skips the th
 
 WSPR entries are USB dial frequencies. The nominal RF center is 1,500 Hz above the dial, plus optional random placement. Tone 0 is 2.197265625 Hz below that center. For the formulas and a complete 20m example, see [Dial, RF center, and tones](../../../Advanced_Operations/canonical_bands.md#dial-rf-center-and-tones).
 
-With the default band preference, **Frequency Profile** determines which dial a bare `60m` selects. The default is **Existing/Common**. Choosing **WRC-15** changes only bare `60m` entries, including those in scheduled periods. Explicit qualified presets and numeric frequencies keep their dial values.
+### Advanced band preferences
 
-Open **Band preferences** to choose **Default**, **Preset**, or **Custom** independently for every canonical band. Each row shows the effective USB dial and RF center / Test Tone target without random placement. **Clear** removes only that band's override. On **This Pi**, valid edits save automatically. Invalid custom values remain visible and block autosave until corrected or cleared.
+In **Setup → Signal Setup**, select the triangle beside **Advanced** under **WSPR Transmission Plan**. These preferences apply to bare band names such as `60m`. Entries such as `60m:legacy` and `5364700` keep their own dial frequencies.
+
+Choose how to set each band’s USB dial frequency under **Use**.
+
+- **Default** follows **Frequency Profile** for `60m`. The initial profile, **Existing/Common**, uses 5,287,200 Hz and **WRC-15** uses 5,364,700 Hz. Other bands use their built-in frequency when available.
+- **Preset** appears only when the band has more than one named preset. Currently, only `60m` offers this choice. Select `60m:legacy` or `60m:wrc15` to keep that frequency even if the profile changes.
+- **Custom** lets you enter a positive whole number in Hz within the band. Enter the USB dial frequency without the 1,500 Hz offset.
+
+Check **Effective dial** and **RF center / Test Tone** before leaving the row. The preview excludes random placement. On **This Pi**, valid changes save automatically. An empty or invalid **Custom** entry blocks autosave. Correct the entry or choose **Default** to remove the override and dismiss the error.
+
+A previously saved preset can still appear with **(saved)** beside its name when the menu offers only **Default** and **Custom**. Choose **Clear** to remove just that band’s override.
 
 The `8m` and `5m` rows have no built-in WSPR preset. Select **Custom** and enter a positive integral USB dial frequency inside the corresponding correlation envelope before using either bare name. Configured values then participate in scheduling and the effective WSPR/Test Tone catalog.
 

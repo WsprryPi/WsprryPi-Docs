@@ -78,27 +78,18 @@ Changing the profile therefore does not rewrite numeric entries, qualified prese
 
 ## 60 m presets and profiles
 
-60 m currently has two qualified WSPR presets. Both correlate to the one canonical `60m` band.
+With **Default** selected for `60m`, **Frequency Profile** determines which of the two 60 m conventions a bare `60m` entry uses.
 
-| Preset | USB dial frequency | Purpose |
-| --- | ---: | --- |
-| `60m:legacy` | 5,287,200 Hz | Retains WsprryPi's established bare-`60m` behavior |
-| `60m:wrc15` | 5,364,700 Hz | Selects the WRC-15-oriented WSPR convention |
+- **Existing/Common** uses `60m:legacy` at 5,287,200 Hz.
+- **WRC-15** uses `60m:wrc15` at 5,364,700 Hz.
 
-The **Frequency profile** control determines the meaning of a bare `60m`:
-
-| Frequency profile | Bare `60m` resolves to |
-| --- | --- |
-| **Existing/Common** | `60m:legacy` |
-| **WRC-15** | `60m:wrc15` |
-
-Open **Band preferences** when a bare band name should differ from the selected profile or built-in default. In the `60m` row, choose **Preset**, then `60m:legacy` or `60m:wrc15`. Choose **Default** to follow the frequency profile. The preference affects only a bare `60m`; an explicit `60m:legacy`, `60m:wrc15`, or numeric frequency remains unchanged.
+In **Setup → Signal Setup**, expand [**Advanced**](../User_Interface/Setup/Signal_Setup/wspr.md#advanced-band-preferences) under **WSPR Transmission Plan**. In the `60m` row, choose **Preset** and select `60m:legacy` or `60m:wrc15` to keep that convention when the profile changes. Choose **Default** to follow the profile again. Explicit qualified names and numeric entries keep their dial frequencies.
 
 ## Band preferences in detail
 
-`Band Preferences` pins the meaning of a bare WSPR band preset without changing the selected profile. A value can select a built-in preset for the same band or assign a positive integral USB dial frequency. Only 60 m currently has multiple built-in presets; numeric preferences support local conventions on any correlated band.
+The **Preset** option appears only for bands with multiple named presets. Currently, only `60m` qualifies. All bands offer **Default** and **Custom**. A custom value must be a positive whole number of hertz within the corresponding band’s correlation envelope.
 
-The canonical `Band Preferences` value is a JSON object. This one-line form shows its one-time INI import representation; use the existing Band preferences editor after migration:
+The `Band Preferences` configuration key stores a JSON object. For a one-time INI import, put the object on a single line. After migration, edit the band rows under **Advanced**.
 
 ```ini
 Band Preferences = {"60m":"60m:legacy"}
@@ -108,7 +99,7 @@ Each entry has these rules:
 
 - The key is a canonical band name such as `60m`.
 - The value is either a quoted, built-in preset identifier that resolves inside the same canonical band or a positive integral USB dial frequency written as a JSON number.
-- A 60 m value must be qualified: use `60m:legacy` or `60m:wrc15`, not bare `60m`.
+- For a named 60 m preference, use `60m:legacy` or `60m:wrc15`. A custom 60 m dial frequency is a JSON number.
 - `{}` removes all per-band overrides, so bare presets follow the selected frequency profile.
 - A preference changes only a bare occurrence of its key in `Frequency`. Qualified presets and numeric frequencies remain explicit.
 
@@ -141,7 +132,7 @@ For example, this makes every bare `60m` entry use a locality-specific dial freq
 Band Preferences = {"60m":5379500}
 ```
 
-The Setup page provides the same workflow: open **Band preferences**, select **Custom** for `60m`, enter `5379500`, and review the effective dial and RF previews. **Clear** removes that one override. Valid changes save automatically; an invalid or empty custom value remains visible and blocks autosave until it is fixed or cleared.
+To enter this example under **Advanced**, choose **Custom** for `60m`, enter `5379500`, and check **Effective dial** and **RF center / Test Tone**. Choose **Clear** to remove only the `60m` override.
 
 ### 8 m and 5 m
 
@@ -191,11 +182,11 @@ This guidance is a selection aid, not a list of countries authorized on 60 m. Na
 
 ### Examples
 
-Keep the compatibility profile but pin 60 m to WRC-15 in the web interface:
+To keep **Existing/Common** as the profile and use the WRC-15 dial for bare `60m` entries, follow these steps.
 
-1. Set **Frequency profile** to **Existing/Common**.
-2. Open **Band preferences**, set `60m` to **Preset**, and select `60m:wrc15 — 5,364,700 Hz`.
-3. Enter `60m` in **Frequencies**.
+1. Set **Frequency Profile** to **Existing/Common**.
+2. Expand **Advanced**, set `60m` to **Preset**, and select `60m:wrc15 — 5,364,700 Hz`.
+3. Check that **Effective dial** shows 5,364,700 Hz. Use `60m` in **Frequencies** wherever this preference should apply.
 
 Pin different conventions in one plan without changing preferences:
 
@@ -230,5 +221,5 @@ Band Preferences = {"60m":"60m:wrc15"}
 - Missing or empty `Band Preferences` uses the default bare-band selection.
 - Existing preset-string preferences remain valid and keep their JSON type.
 - Numeric preferences are additive; they retain their type during one-time SQLite migration.
-- Configure 60 m using the `60m` row in **Band preferences**. Clearing it removes only the `60m` entry.
+- A saved preset remains in effect even if the band now has only one choice. Use **Clear** in that band’s row under **Advanced** to remove the saved override.
 - `22m` remains rejected. `8m`, `5m`, `1.25m`, and `70cm` are canonical band names, but only `8m` and `5m` require custom dial preferences before they can be used as bare WSPR presets.
