@@ -91,7 +91,7 @@ Conversion sets `Transmit = False` and `Enable on Boot = Never`. When ready, swi
 
 ## Package versions and settings
 
-The testing channel offers `v4.0.0-rc.2.8` as `4.0.0~rc.2.8-1+bookworm.1` on Bookworm and `4.0.0~rc.2.8-1+trixie.1` on Trixie. Stable does not include this release candidate. APT selects packages from the subscribed channel. Check the [archive fingerprints](package_signing.md).
+The testing channel offers `v4.0.0-rc.3` as `4.0.0~rc.3-1+bookworm.1` on Bookworm and `4.0.0~rc.3-1+trixie.1` on Trixie. Stable does not include this release candidate. APT selects packages from the subscribed channel. Check the [archive fingerprints](package_signing.md).
 
 Conversion uses established SQLite settings first and stops if that state is invalid. If no SQLite state exists, it uses `/usr/local/etc/wsprrypi.ini`, then `/usr/local/etc/wspr.ini`, then defaults.
 
