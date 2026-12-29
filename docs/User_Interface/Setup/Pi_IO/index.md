@@ -1,6 +1,6 @@
 # Device I/O Configuration Tab
 
-Choose **This Pi** in the shared **Device** selector for Raspberry Pi pin usage, status indicators, and control lines. The local GPIO controls use autosave. Band selection has its own explicit Save button.
+Choose **This Pi** in the shared **Device** selector for Raspberry Pi pin usage, status indicators, and control lines. Local GPIO settings normally save automatically. With **I²C Expander** selected, apply amplifier and filter settings together in **Band Selection**.
 
 With a saved Pico, **Device I/O** shows its supported USB/Wi-Fi connection, management login, UDP logging, network radio control, and complete **RF output, GPS, and pins** plan. Pico GP numbers are distinct from Pi BCM/header numbers. Read saved values, validate the complete hardware plan, then explicitly save it. The plan stays together so engine, pins, GPS, and I²C conflicts are checked in one transaction. A saved pin change can require a Pico restart; it does not restart automatically. The separate Transmitter tab holds independent drive, Si5351, amplifier-timing, and filter controls. See [Pico hardware resources](../Transmitter/index.md#shared-pico-member-resources).
 
@@ -26,9 +26,7 @@ This is an active-low input, meaning the pin is held high with an internal pull-
 
 ## Activate Amp
 
-If you use an amplifier with an activation circuit, you may dedicate a pin to activate that amp on transmission.
-
-You may select active high or low, depending on your need.
+Configure the amplifier pin and polarity under **Pi Controls** for all filter selection methods. With **I²C Expander** selected, use **Enable Amp Control**, **Amp GPIO**, and **Amp Active High**. Choose **Confirm and Apply Settings** in **Band Selection** to save these changes with the expander settings.
 
 :::{danger}
 Most amplifiers allocate a pin to be grounded to its own chassis as an activation switch. Do not connect this directly to your Pi; it overloads your GPIO and may cause physical damage. A relay, SSR, or MOSFET is needed in most cases to switch the amp from the GPIO.
@@ -38,13 +36,32 @@ A small PC817 Optocoupler Isolation Board, such as [this one available on Amazon
 
 ## Band selection
 
-Choose **This Pi → Device I/O → Band selection**. **Native Band GPIO** uses the existing band table and per-frequency GPIO suffixes. **Manual selection** leaves filter selection to the operator. **I²C expander** sends one eight-bit command for the selected band. Remove explicit GPIO suffixes from active frequency lists before choosing Manual or I²C. Native pin assignments remain available when switching back.
+In **Setup → Device I/O**, select **This Pi** and disable transmissions before editing **Band Selection**. Choose a **Filter Selection Method**.
 
-1. Open **Expander and circuit settings**. Select the chip and board form. Enter the adapter number for an onboard bus, or the durable identity for an MCP2221A USB adapter. Enter the seven-bit address in decimal. PCF8574 accepts 32–39, and PCF8574A accepts 56–63. Declare the configured bus speed in hertz, up to 100000. WsprryPi does not change or measure it.
-2. Open **Band assignments**. With **Simple**, choose one channel per band, or leave the band unassigned. With **Advanced / Binary**, edit P7 through P0 or enter a decimal byte from 0 through 255. An empty value means unassigned. Zero is a valid command. The two assignment maps are saved independently. All RF-on frequencies in one job must resolve to the same assigned pattern.
-3. Choose the inversion mask and the logical idle byte for the circuit. P0 is bit 0. Relay channels 1–8 correspond to P0–P7 only on identity-wired boards. Each set mask bit inverts the corresponding logical output. Choose **Return to idle** or **Hold last selection** between jobs. An intermediate pattern adds one switching step before the target.
-4. Confirm the release and settling times against the filter circuit. Set amplifier lead before the first RF and tail after the last RF. Both default to 200 ms. Release, optional intermediate dwell, settling, and lead together may total up to 1,500 ms. Software reserves another 500 ms for transfers and dispatch. Tail has a separate allowance. The same selector and Amp Control settings apply to managed test tones.
-5. Confirm the idle outputs and timing, then choose **Save band selection** while local output is idle. The saved route and the active route are shown separately. A successful save applies the new settings immediately. Transmit stays off until you turn it on. A settings conflict preserves the draft for review. Reloading replaces the draft with the saved values.
+- **Native Band GPIO** uses the [Band GPIO](#band-gpio) table and per-frequency GPIO suffixes.
+- **Manual Selection** leaves filter selection to the operator.
+- **I²C Expander** sends an eight-bit command for the selected band.
+
+Remove explicit GPIO suffixes from active frequency lists before choosing **Manual Selection** or **I²C Expander**. Native pin assignments remain available when switching back. **Native Band GPIO** and **Manual Selection** save automatically.
+
+### Configure the I²C expander
+
+1. Open **Expander and Circuit Settings**. Choose the **Board Form** and **Chip**. Under **I2C Adapter**, select the onboard bus or the USB adapter’s stable identity. Under **I2C Address**, select the seven-bit hexadecimal address set by the board’s address straps. The choices are `0x20`–`0x27` for PCF8574 and `0x38`–`0x3F` for PCF8574A.
+2. Enter **Declared Bus Speed (Hz)** after choosing the adapter. Changing adapters clears this field. Enter the configured speed, up to 100,000 Hz. WsprryPi does not measure or change it.
+3. Set **Inversion Mask** and **Idle Pattern** to decimal values from 0 to 255. Each set mask bit inverts the corresponding logical output. If no idle pattern is saved, it follows the mask until edited. A saved idle pattern stays unchanged when the mask changes. Verify the resulting pin levels against the circuit.
+4. Under **Between Jobs**, choose **Return to idle** or **Hold last selection**. Leave **Intermediate Pattern** blank to switch directly to the target, or enter a pattern for an extra switching step.
+5. Set the timing for the connected circuit. PTT release, intermediate dwell, filter settling, and amplifier lead together may total up to 1,500 ms. Software reserves another 500 ms for transfers and dispatch. Amplifier lead before RF and tail after RF each default to 200 ms. Tail has a separate allowance. Managed test tones use the same filter and amplifier settings.
+
+### Assign bands and apply settings
+
+Open **Band Assignments**, choose an **Assignment Mode**, and select a **Band**. Each mode retains its own assignments.
+
+- **Simple** assigns one **Output** per band. Choose **Unassigned** to clear the assignment.
+- **Advanced / Binary** uses the **Logical Outputs** checkboxes from P7 through P0. P0 is bit 0. Check **Unassigned** to clear the assignment. For a valid zero command, clear **Unassigned** and leave all eight outputs unchecked.
+
+Relay channels 1–8 correspond to P0–P7 only on identity-wired boards. All RF-on frequencies in one job must resolve to the same assigned pattern.
+
+Check the idle pattern, inversion, and timing against the connected circuit. Keep the amplifier independently inhibited at power-up and during faults. With local output idle, choose **Confirm and Apply Settings**. Check that the saved and active routes agree and that no fault is reported before enabling transmissions. If settings conflict, the draft remains available for review. **Reload Saved Settings** replaces it with the saved values.
 
 The intended pattern and last written byte describe software commands. A fault can leave the expander latched while the external filter position is unknown. Independently inhibit the amplifier, inspect the circuit, and correct the fault before restarting. A standalone command-line test tone without a state directory has no saved filter profile.
 
@@ -63,6 +80,8 @@ Check the purchased board’s 8574-family chip, address straps, logic thresholds
 ## Band GPIO
 
 This section allows you to set pins to drive relays per band, to use a device such as the [QRP Labs Ultimate Relay-Switched LPF Kit](https://qrp-labs.com/ultimatelpf.html).
+
+The **Enabled** and **Active High** header checkboxes toggle their entire columns. Enable a band to edit its GPIO pin and polarity.
 
 Whether you use a WSPR preset such as `20m` or a specific frequency, the system correlates the resulting frequency to one canonical band. To energize a relay for that band, check the **Enabled** box, select the GPIO pin, and choose whether it is **Active High** (checked) or **Active Low** (unchecked). The worldwide correlation envelopes are broader than any one country's allocation; see [Canonical Bands and WSPR Frequency Presets](../../../Advanced_Operations/canonical_bands.md).
 
