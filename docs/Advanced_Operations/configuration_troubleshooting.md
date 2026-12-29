@@ -94,7 +94,11 @@ Keep the page open to preserve the draft. **Save schedule** requires a change, a
 - For **CW Base Frequency (Hz)**, use a positive number with up to nine decimal places. Remove trailing fractional zeros.
 - For **Morning Gray Line** or **Evening Gray Line**, check that the lower angle is below the upper angle. Both entries are in degrees.
 
-If the Pi rejected the save, check the station log for details. The log identifies **Morning Gray Line** as `morning` and **Evening Gray Line** as `evening`. For a WSPR list error, count slots from 1, including `0` skips. Correct the draft and choose **Save schedule** again. If **Schedule saved** appears but the settings did not reload, choose **Refresh**. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save). Reloading the page loses unsaved edits. Keep managed history and private state files intact. Preserve any storage or recovery error when requesting support.
+If the Pi rejected the save, check the station log for details. The log identifies **Morning Gray Line** as `morning` and **Evening Gray Line** as `evening`. For a WSPR list error, count slots from 1, including `0` skips. Correct the draft and choose **Save schedule** again.
+
+After a confirmed save, the editor reloads the saved schedule automatically. If **Schedule saved** appears but the settings did not reload, reconnect and reopen **Scheduling** without repeating the save. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save).
+
+Use **Cancel** only to abandon scheduling edits. It replaces the draft with saved settings as soon as the read succeeds, without asking for confirmation. Reloading the browser page loses unsaved edits. Keep managed history and private state files intact. Preserve any storage or recovery error when requesting support.
 
 ## The Pi is missing scheduled transmissions
 

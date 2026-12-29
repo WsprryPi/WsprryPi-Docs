@@ -77,6 +77,8 @@ With Basic Scheduling, the Pi repeats the saved list in order. With [Advanced Sc
 
 When **Advanced Scheduling** is on, the WSPR frequency list in Signal Setup is disabled. Edit period lists in **Setup → Scheduling**. To change the shared default without transmitting the basic list, turn **Transmit** off first. Turn off **Advanced Scheduling** and choose **Save schedule**. Edit the list in Signal Setup and wait for confirmation. Return to Scheduling, turn **Advanced Scheduling** back on, and save it before restoring **Transmit**.
 
+**Random Offset** and **Planning Mode** apply to every [Advanced Scheduling period](../Scheduling/index.md#wspr), including periods with their own frequency lists.
+
 ### Frequencies
 
 The local **Frequencies** field, the paired Pi’s **WSPR → Frequency** field, and **WSPR Frequencies** in Advanced Scheduling accept the same entries. Separate entries with spaces or commas. Keep each number, unit, and optional filter pin together.
@@ -102,9 +104,9 @@ The `8m` and `5m` rows have no built-in WSPR preset. Select **Custom** and enter
 
 WsprryPi does not infer a country. See [Canonical Bands and WSPR Frequency Presets](../../../Advanced_Operations/canonical_bands.md) for the complete band and preset tables, country/locality guidance, configuration precedence, and examples.
 
-### Random offset
+### Random Offset
 
-Enable **Random offset** to select a uniform placement within ±80 Hz once per prepared WSPR message plan. A two-frame plan keeps the same placement and nominal RF center for both frames. Each subsequent independent plan receives a fresh draw, which may equal the previous value. Turning the switch off selects zero placement. Test Tone does not use random placement.
+Enable **Random Offset** to select a uniform placement within ±80 Hz once per prepared WSPR message plan. A two-frame plan keeps the same placement and nominal RF center for both frames. Each subsequent independent plan receives a fresh draw, which may equal the previous value. Turning the switch off selects zero placement. Test Tone does not use random placement.
 
 For a `14,095,600 Hz` USB dial and a `+37 Hz` placement, both frames use a nominal RF center of `14,097,137 Hz`. Placement is separate from calibration and measured RF output.
 

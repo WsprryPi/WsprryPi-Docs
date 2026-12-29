@@ -14,9 +14,11 @@ Before editing, check the selected Pi’s mode and grid in **Setup → Signal Se
 - **Paired Pi** — Choose **Read saved settings**. Check **Operation → Mode** and **WSPR → Grid Square**. If you edit them, choose **Save this Pi’s settings**.
 
 1. Open **Setup → Scheduling**. Leave **Advanced Scheduling** off for Basic Scheduling. WSPR repeats the frequency list in order. QRSS, FSKCW, and DFCW use the timing and frequency settings in Signal Setup.
-2. Turn on **Advanced Scheduling** to choose periods. Check the mode at the top, for example **Signal Setup mode: WSPR**. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Return to Scheduling and choose **Refresh** if needed.
-3. Expand each period you want to use, turn it on, and enter any frequency overrides. **Review changes** shows the grid and selected periods without saving. Check the frequency entries in each period before saving.
-4. Choose **Save schedule** and wait for confirmation. Check **Station Status** for a waiting reason or a next start estimate. Saving a schedule leaves **Transmit** and the boot setting unchanged.
+2. Turn on **Advanced Scheduling** to choose periods. Check the mode at the top, for example **Signal Setup mode: WSPR**. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Reopen **Scheduling** after saving the new mode.
+3. Expand each period you want to use, enable it, and enter any frequency overrides. Check all four headings and review the entries, including those in disabled periods.
+4. Choose **Save schedule** and wait for **Schedule saved**. The editor automatically reloads the settings from the selected Pi. Saving leaves **Transmit** and the boot setting unchanged.
+
+To abandon a draft, choose **Cancel**. This immediately requests the Pi’s saved settings without sending a save or asking for confirmation. A successful read replaces the scheduling draft, including invalid entries. If the read fails, the entries stay on the page. If the connection changed, reconnect and reopen **Scheduling** to verify the Pi before editing again.
 
 To return to Basic Scheduling, turn off **Advanced Scheduling** and choose **Save schedule**. The Pi keeps the period settings for later use.
 
@@ -33,6 +35,8 @@ The Pi checks the sun’s elevation at each scheduled start. An enabled gray-lin
 
 ### WSPR
 
+All four periods use [Random Offset](../Signal_Setup/wspr.md#random-offset) and [Planning Mode](../Signal_Setup/wspr.md#planning-mode) from **Signal Setup**, even when a period has its own frequency list. On **This Pi**, wait for Signal Setup to save any changes. On a paired Pi, open **WSPR**, edit **Use Random Offset** or **Planner Preference**, and choose **Save this Pi’s settings** before returning to Scheduling.
+
 While Advanced Scheduling is on, edit frequencies here. The default list in Signal Setup is locked. Leave **WSPR Frequencies** blank to use the saved Signal Setup list, including skips, frequency profile, and band preferences. Enter a list to override it for that period and reveal **WSPR Frequency Profile**. Both editors use the same [WSPR frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
 
 A new period list copies the station’s band preferences. An existing list keeps its own preferences when the station defaults change. To follow the current station defaults again, clear the period list and choose **Save schedule**.
@@ -47,17 +51,17 @@ Switching between WSPR and CW hides the other mode’s frequency fields and pres
 
 ## Observe and recover
 
-With Advanced Scheduling on, **Station Status** shows the selected schedule, **Transmit**, and **Next start estimate**. Expand **Station details** for the last confirmed schedule, output, and frequencies. A saved schedule may be waiting for the next start, a valid location, or a synchronized station clock. A forecast does not confirm that a transmission occurred.
+Open [Operation](../../Operations/index.md) and check the selected Pi’s transmission status. For a paired Pi, choose **Read status**. A saved schedule may still be waiting for the next start, a valid location, or a synchronized station clock. A successful save does not confirm that a transmission occurred.
 
 ### Correct a rejected schedule
 
-Keep the page open. Correct the highlighted entries, including any in disabled periods. The editor keeps invalid entries available for repair without requiring the period to transmit. If Advanced Scheduling is off, turn it back on to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Morning Gray Line** and `evening` for **Evening Gray Line**. A WSPR slot number counts entries from 1, including skips. Use **Refresh** if the editor needs to reconnect, then review the retained values before choosing **Save schedule** again.
+Keep the page open. Correct the highlighted entries, including any in disabled periods. The editor keeps invalid entries available for repair without requiring the period to transmit. If Advanced Scheduling is off, turn it back on to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Morning Gray Line** and `evening` for **Evening Gray Line**. A WSPR slot number counts entries from 1, including skips. If editing is paused, reconnect and reopen **Scheduling** in the same page. Review the retained entries before saving again.
 
 ### Check an interrupted save
 
-If **Schedule saved** appears with a request to refresh, the Pi confirmed the write. Choose **Refresh** to load the saved settings. Do not repeat the save.
+If **Schedule saved** appears but the editor cannot reload station settings, the Pi confirmed the write. Reconnect and reopen **Scheduling** in the same page to load the saved schedule. Do not repeat the save.
 
-If the result is unconfirmed, keep the page open.
+If the result is unconfirmed, keep the page open. **Cancel** is unavailable while the save is unresolved.
 
 1. Choose **Check save status**. This looks up the original request without sending another save. A result for an earlier request cannot confirm the current draft.
 2. If prompted, choose **Compare settings** and compare the Pi’s saved values with your entries. Choose **I reviewed these settings** after checking them. Acknowledging the comparison does not save the draft.
@@ -65,7 +69,7 @@ If the result is unconfirmed, keep the page open.
 
 ### Resolve a settings conflict
 
-A save in another editor can change the station settings while a schedule draft is open. **Draft mode** identifies the mode used to create the retained draft. It may differ from the Pi’s current mode. Copy the entries you need before choosing **Discard changes**. Confirm the discard to load the current settings, then reapply the intended edits for the current mode and save.
+A save in another editor can change the station settings while a schedule draft is open. **Draft mode** identifies the mode used to create the retained draft. It may differ from the Pi’s current mode. Copy any entries you need before choosing **Cancel**. Once the current settings load, check the mode, reapply the intended edits, and save.
 
 ### Keep drafts when switching devices
 
@@ -73,7 +77,7 @@ Switching devices retains each Pi’s valid or invalid draft in the open page. C
 
 Scheduling retains at most 64 target editing entries in the open page. If device changes fill that cache, a new target stays unavailable and existing entries remain intact. Return to retained devices to resolve or copy needed drafts before reloading. No save is sent by reaching the limit.
 
-When the device is busy, retain the draft and check or read again. Loss of contact does not prove output stopped. Use the separate output-stop workflow and verify its current observation when immediate shutdown is needed.
+If the device is busy, keep the page open and wait for the current request to finish. Loss of contact does not prove output stopped. Use the separate output-stop workflow and verify its current observation when immediate shutdown is needed.
 
 ## Pico scheduling
 
