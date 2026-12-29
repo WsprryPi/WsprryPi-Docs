@@ -35,11 +35,15 @@ The Pi checks the sun’s elevation at each scheduled start. An enabled gray-lin
 
 ### WSPR
 
-All four periods use [Random Offset](../Signal_Setup/wspr.md#random-offset) and [Planning Mode](../Signal_Setup/wspr.md#planning-mode) from **Signal Setup**, even when a period has its own frequency list. On **This Pi**, wait for Signal Setup to save any changes. On a paired Pi, open **WSPR**, edit **Use Random Offset** or **Planner Preference**, and choose **Save this Pi’s settings** before returning to Scheduling.
+All four periods use **Frequency Profile**, [Random Offset](../Signal_Setup/wspr.md#random-offset), and [Planning Mode](../Signal_Setup/wspr.md#planning-mode) from **Signal Setup**, even with a separate frequency list for each period. On **This Pi**, wait for changes to save automatically. On a paired Pi, open **WSPR**, edit **Frequency Profile**, **Use Random Offset**, or **Planner Preference**, and choose **Save this Pi’s settings**.
 
-While Advanced Scheduling is on, edit frequencies here. The default list in Signal Setup is locked. Leave **WSPR Frequencies** blank to use the saved Signal Setup list, including skips, frequency profile, and band preferences. Enter a list to override it for that period and reveal **WSPR Frequency Profile**. Both editors use the same [WSPR frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
+While Advanced Scheduling is on, the default frequency list in Signal Setup is locked. Open a period and enter **WSPR Frequencies** to set its list. Leave the field blank to use the saved Signal Setup list, including skips and band preferences. Both editors use the same [WSPR frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
 
 A new period list copies the station’s band preferences. An existing list keeps its own preferences when the station defaults change. To follow the current station defaults again, clear the period list and choose **Save schedule**.
+
+Check any period that uses `60m` before changing **Frequency Profile**. With the default band preference, **Existing/Common** selects a USB dial of 5,287,200 Hz and **WRC-15** selects 5,364,700 Hz. To keep a period on a specific dial regardless of the station profile, enter `60m:legacy`, `60m:wrc15`, or the dial frequency in hertz.
+
+If only the web interface was updated, an older Pi scheduler can still use the profile stored with a period list. Saving an edited WSPR schedule copies the current station profile to every period with its own list. Update the scheduler on the transmitting Pi so later profile changes apply without another schedule save.
 
 For example, use `20m` for **Day**, `40m` for **Night**, and `30m` for both **Morning Gray Line** and **Evening Gray Line**. Include the `m` in every band name. The entries `20`, `40`, and `30` mean hertz and fall below the transmitter range. To select a filter for one entry, use a value such as `20m@5H` if BCM GPIO5 is available and wired for active-high selection.
 
@@ -83,4 +87,4 @@ If the device is busy, keep the page open and wait for the current request to fi
 
 For a supported Pico, Scheduling exposes its existing WSPR recurrence, WSPR periods/phases and gray-line controls with their own reads, saves, and activation feedback. WSPR recurrence and keyed-message recurrence are independent; there is no combined master switch. The verified adapter cannot read or edit the independent keyed-message schedule state, so that state remains unavailable here; use the Pico’s own controls.
 
-Pi day/night frequency profiles are unavailable on Pico. The controller does not emulate them with sunrise writes. Unsupported controls stay unavailable, and reading or selecting a Pico does not change its schedule or output ownership. See [device selection and resource recovery](../index.md#choose-and-edit-a-device) before switching devices or reviewing an unknown Pico write.
+The Pi’s period frequency lists are unavailable on Pico. The controller does not emulate them with sunrise writes. Unsupported controls stay unavailable, and reading or selecting a Pico does not change its schedule or output ownership. See [device selection and resource recovery](../index.md#choose-and-edit-a-device) before switching devices or reviewing an unknown Pico write.

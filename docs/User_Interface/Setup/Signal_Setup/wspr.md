@@ -73,11 +73,11 @@ This should not make pairing invalid. Instead, when paired transmission is requi
 
 ## WSPR Transmission Plan
 
-With Basic Scheduling, the Pi repeats the saved list in order. With [Advanced Scheduling](../Scheduling/index.md), a period with a blank **WSPR Frequencies** field inherits this list, its skips, frequency profile, and band preferences. An explicit period list keeps its own settings.
+With Basic Scheduling, the Pi repeats the saved list in order. With [Advanced Scheduling](../Scheduling/index.md), a period with a blank **WSPR Frequencies** field inherits this list, its skips, and its band preferences. A period with its own list keeps its own band preferences.
 
 When **Advanced Scheduling** is on, the WSPR frequency list in Signal Setup is disabled. Edit period lists in **Setup → Scheduling**. To change the shared default without transmitting the basic list, turn **Transmit** off first. Turn off **Advanced Scheduling** and choose **Save schedule**. Edit the list in Signal Setup and wait for confirmation. Return to Scheduling, turn **Advanced Scheduling** back on, and save it before restoring **Transmit**.
 
-**Random Offset** and **Planning Mode** apply to every [Advanced Scheduling period](../Scheduling/index.md#wspr), including periods with their own frequency lists.
+**Frequency Profile**, **Random Offset**, and **Planning Mode** apply to every [Advanced Scheduling period](../Scheduling/index.md#wspr), including periods with their own frequency lists.
 
 ### Frequencies
 
@@ -98,7 +98,9 @@ For example, `20m@5H, 40m@6L, 0` selects a filter for each band and skips the th
 
 WSPR entries are USB dial frequencies. The nominal RF center is 1,500 Hz above the dial, plus optional random placement. Tone 0 is 2.197265625 Hz below that center. For the formulas and a complete 20m example, see [Dial, RF center, and tones](../../../Advanced_Operations/canonical_bands.md#dial-rf-center-and-tones).
 
-Using a bare band preset selects the current frequency profile's WSPR dial convention. **Frequency Profile** defaults to **Existing/Common** for compatibility. The initial alternate profile is **WRC-15**; it changes only the meaning of a bare `60m`. Open **Band preferences** to choose **Default**, **Preset**, or **Custom** independently for every canonical band. Each row shows the effective USB dial and RF center / Test Tone target without random placement. **Clear** removes only that band's override. On **This Pi**, valid edits save automatically. Invalid custom values remain visible and block autosave until corrected or cleared. Explicit qualified presets and numeric values entered in **Frequencies** never change when the profile changes.
+With the default band preference, **Frequency Profile** determines which dial a bare `60m` selects. The default is **Existing/Common**. Choosing **WRC-15** changes only bare `60m` entries, including those in scheduled periods. Explicit qualified presets and numeric frequencies keep their dial values.
+
+Open **Band preferences** to choose **Default**, **Preset**, or **Custom** independently for every canonical band. Each row shows the effective USB dial and RF center / Test Tone target without random placement. **Clear** removes only that band's override. On **This Pi**, valid edits save automatically. Invalid custom values remain visible and block autosave until corrected or cleared.
 
 The `8m` and `5m` rows have no built-in WSPR preset. Select **Custom** and enter a positive integral USB dial frequency inside the corresponding correlation envelope before using either bare name. Configured values then participate in scheduling and the effective WSPR/Test Tone catalog.
 
