@@ -17,51 +17,53 @@ An invitation PIN expires 24 hours after creation or on first redemption, whiche
 Use your workstation browser to open the Pi's normal HTTP interface on a trusted, directly connected LAN. No local HTTPS setup is required. Someone on the LAN could read or alter the review page, downloaded archive, consent, or PIN over HTTP. Prefer [SSH](#command-line-alternative) on an untrusted network. The Pi handles external HTTPS and needs outbound access to the support policy, support service, and Dropbox, with working certificate verification.
 
 1. Open **Maintenance → Support Bundle** and select **Start support bundle**.
-2. Under **How will you submit this bundle?**, choose the method before collection.
-   - **Use a GitHub issue number for an initial submission** — Enter the number in **Existing issue number**.
+2. Under **How Will You Submit This Bundle?**, choose the method before collection.
+   - **Use a GitHub issue number for an initial submission** — Enter the number in **Existing Issue Number**.
    - **Use a private PIN and create a GitHub issue afterward** — Choose this for an optional public report after private delivery.
-   - **Use a private PIN for a follow-up or without GitHub** — Choose this for additional diagnostics or private support. For either PIN option, fill in **Problem description** and **Contact information**. Describe what changed for a follow-up. Leave the PIN out of both fields.
+   - **Use a private PIN for a follow-up or without GitHub** — Choose this for additional diagnostics or private support. For either PIN option, fill in **Problem Description** and **Contact Information**. Describe what changed for a follow-up. Leave the PIN out of both fields.
 
-3. Leave **Actively probe I²C bus 1** cleared unless the maintainer requests a scan and the attached devices tolerate active probing. Passive information is collected either way.
-4. Select **Create readable candidate**. When collection finishes, record the **Case ID** privately and select **Download readable candidate**.
+3. Leave **Actively Probe I²C Bus 1** cleared unless the maintainer requests a scan and the attached devices tolerate active probing. Passive information is collected either way.
+4. Select **Create readable candidate**. When collection finishes, record the **Case ID** privately. All three browser downloads are optional.
 
 ![Existing GitHub issue selected with the issue number blank and active I²C probing off](support-bundle.jpg)
 
 ## Review and encrypt
 
-1. Open the current readable `.tar.gz` on your workstation. [Inspect the manifest and diagnostic files](#review-the-bundle-before-sharing) before approving anything. Editing a download leaves the Pi's copy unchanged. If anything is unsuitable, stop and recollect with safe contents.
-2. In **Review candidate**, check **I reviewed this candidate and approve these exact bytes for encryption.** Select **Approve reviewed candidate**.
-3. Select **Check private upload availability**. If the check fails, delivery is disabled, or an upgrade is required, keep the local export and consult the maintainer. Availability alone grants no issue allowance or invitation.
-4. Check **Encrypt the exact candidate I reviewed for the WsprryPi maintainer.** Select **Encrypt reviewed candidate**. The Pi encrypts the reviewed bytes locally with the maintainer's public key.
-5. Select **Download encrypted bundle**, then **Download receipt**. Keep the encrypted `.tar.gz.age` and matching `.receipt.json` together. Nothing has been sent yet.
+1. To [inspect the manifest and diagnostic files](#review-the-bundle-before-sharing), select **Download readable candidate** and open the `.tar.gz` archive on your workstation. Editing a download leaves the Pi’s copy unchanged. If anything is unsuitable, delete the candidate and collect a new one.
+2. Check **I approve this candidate for encryption.** Select **Approve candidate**. The Pi checks **Private Upload Availability** automatically. This check sends no files and does not reserve an issue submission or redeem a PIN.
+3. If the check fails, verify the Pi’s internet connection and select **Try again**. If uploads are temporarily disabled, select **Check again** later. If an upgrade is required, use **Download latest version**. Save any files you need before upgrading.
+4. When upload is available, check **Encrypt the approved candidate for the WsprryPi maintainer.** Select **Encrypt approved candidate**. The Pi encrypts the approved archive locally and prepares a matching receipt.
+5. To keep copies, select **Download encrypted bundle**, **Download receipt**, or both in either order. Keep the encrypted `.tar.gz.age` and matching `.receipt.json` together if you save both. Check your browser’s downloads to confirm that it saved the requested files.
+
+If the availability check expires before encryption or sending, select **Check again**. When availability returns, confirm the action again. For an invitation, reenter the PIN before sending.
 
 ## Send both files
 
 Dropbox receives the encrypted archive and a **readable receipt** with the case and artifact IDs, issue URL if supplied, filenames, sizes, and hashes. A filename can reveal the hostname.
 
-1. Under **Send both files for review**, verify the case and any issue number. Give separate permission by checking **I reviewed the bundle and agree to send both files to Dropbox.**
-2. For an invitation, enter the **Six-digit invitation PIN** now. Clearing consent clears the PIN.
-3. Select **Send both files** once. The Pi sends the encrypted archive first and the receipt second. Closing the page does not cancel an active submission. Check [the transfer result](#check-delivery) before taking any further action.
+1. Verify the **Case ID** under **Approve Candidate** and any issue number under **Send Both Files for Review**. Give separate permission by checking **I agree to send the encrypted bundle and readable receipt to Dropbox.**
+2. For an invitation, enter the **Six-Digit Invitation PIN** now. Clearing consent clears the PIN.
+3. Select **Send both files** once. The button shows a spinner and **Sending…** while the Pi checks permission and transfers the files. The Pi sends the encrypted archive first and the receipt second. Closing the page does not cancel an active submission. Check [the transfer result](#check-delivery) before taking any further action.
 
-To change methods after collection, save the files you need and start a new bundle. A PIN cannot be used with an issue-bound receipt. Each new case requires a fresh download, review, encryption approval, and submission consent, even for the same issue. Reloading the page or restoring it from browser history clears consent.
+To change methods before sending, save any files you need, select **Delete from Pi**, and start a new bundle. A PIN cannot be used with an issue-bound receipt. Approve each new candidate and give fresh encryption and send consent, even for the same issue. Reloading the page or restoring it from browser history clears consent.
 
 ## Check delivery
 
-**Confirmed delivery** means both Dropbox content hashes matched. It does not confirm that the maintainer has seen or accepted the files. Save both files and the new case ID.
+**Confirmed delivery** means both Dropbox content hashes matched. It does not confirm that the maintainer has seen or accepted the files. Keep the case ID and any files you choose to save.
 
-- For an existing issue submitted by number, review and copy the prepared comment, select **Open existing GitHub issue**, sign in, and post the comment yourself.
+- For an existing issue submitted by number, review the prepared text and select **Copy public comment**. If the browser blocks copying, use **Copy** on the selected text. Select **Open existing GitHub issue**, sign in, and post the comment yourself.
 - To open an issue after private delivery, select **Create prefilled GitHub issue**, sign in, and review the public case note. Add a safe summary before posting. The original description and contact details stay in the encrypted archive.
 - For a private case or follow-up, give the new case ID to the maintainer privately. No new issue is needed.
 
 WsprryPi does not post to GitHub automatically.
 
-**Stop if delivery is uncertain.** If you see **Transfer unconfirmed** or delivery is interrupted, partial, or uncertain, stop. Decline any retry prompt. Do not request fresh links, switch methods, or send files manually. Keep the case ID, encrypted archive, and matching receipt. Contact the maintainer privately to reconcile both stored objects and check the issue allowance or invitation status before any retry or replacement PIN.
+**Stop if delivery is uncertain.** If you see **Transfer unconfirmed** or delivery is interrupted, partial, or uncertain, stop. Decline any retry prompt. Do not request fresh links, switch methods, or send files manually. Keep the case ID and any local copies. Contact the maintainer privately to reconcile both stored objects and check the issue allowance or invitation status before any retry or replacement PIN.
 
-An issue allowance or PIN can be consumed before delivery is confirmed. Keep the case ID and any local files.
+An issue allowance or PIN can be consumed before delivery is confirmed.
 
 - **Issue upload unavailable** — Contact the maintainer. Request a private PIN if another submission is needed.
 - **Invitation unavailable** — Contact the maintainer privately. This result alone does not explain why the PIN was refused.
-- **Service unavailable or disabled** — Keep the local export and ask the maintainer about availability. If sending had started, treat missing confirmation as uncertain delivery.
+- **Service unavailable or disabled** — Save a local copy if needed and ask the maintainer about availability. If sending had started, treat missing confirmation as uncertain delivery.
 - **Protocol incompatible** — Stop and use a supported build or consult the maintainer. Never bypass verification.
 - **Local export only** — If you stop before approving delivery, the files remain local. Downloading them does not submit a case.
 
@@ -117,7 +119,7 @@ If Maintenance is available, you can also stop after **Download readable candida
 
 ## Retention on the Raspberry Pi
 
-The browser workflow retains the candidate on the Pi after download and encryption. Save the files you need before cleanup. Standalone SSH files are separate.
+The Pi retains the browser workflow’s files whether or not you download them. Save the files you need before cleanup. Standalone SSH files are separate.
 
 - Select **Delete from Pi** when you no longer need the retained candidate.
 - A retained successful bundle expires automatically after 24 hours.
