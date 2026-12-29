@@ -14,7 +14,7 @@ Before editing, check the selected Pi’s mode and grid in **Setup → Signal Se
 - **Paired Pi** — Choose **Read saved settings**. Check **Operation → Mode** and **WSPR → Grid Square**. If you edit them, choose **Save this Pi’s settings**.
 
 1. Open **Setup → Scheduling**. Leave **Advanced Scheduling** off for Basic Scheduling. WSPR repeats the frequency list in order. QRSS, FSKCW, and DFCW use the timing and frequency settings in Signal Setup.
-2. Turn on **Advanced Scheduling** to choose periods. Check **Signal Setup mode** at the top. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Return to Scheduling and choose **Refresh** if needed.
+2. Turn on **Advanced Scheduling** to choose periods. Check the mode at the top, for example **Signal Setup mode: WSPR**. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Return to Scheduling and choose **Refresh** if needed.
 3. Expand each period you want to use, turn it on, and enter any frequency overrides. **Review changes** shows the grid and selected periods without saving. Check the frequency entries in each period before saving.
 4. Choose **Save schedule** and wait for confirmation. Check **Station Status** for a waiting reason or a next start estimate. Saving a schedule leaves **Transmit** and the boot setting unchanged.
 
@@ -24,10 +24,12 @@ To return to Basic Scheduling, turn off **Advanced Scheduling** and choose **Sav
 
 The Pi calculates sunrise and sunset from the center of its saved Maidenhead grid. The **Station Setup** hint refers to the [station identity](../Signal_Setup/wspr.md#station-identity) in Signal Setup. Use a four- or six-character locator such as `EM18` or `EM18IG`. A saved grid change applies to subsequent solar calculations without another schedule save. If the grid is missing, invalid, or still set to `ZZ99`, solar scheduling waits. The Pi never substitutes a previous schedule location, the controller’s grid, or the browser’s location.
 
-- **Day** and **Night** each have an **Allow transmissions** switch.
-- **Sunrise** and **Sunset** each have a **Use this period** switch. Set **Sun’s Lower Angle (°)** and **Sun’s Upper Angle (°)** between −90 and +90, with up to three decimal places. The lower angle must be smaller. The period includes the lower limit and ends at the upper limit.
+Each heading shows the period’s current setting, for example **Day: Enabled** or **Evening Gray Line: Disabled**. The heading updates as you edit. Choose **Save schedule** to store the changes. Enabling a period leaves **Transmit** unchanged.
 
-The Pi checks the sun’s elevation at each scheduled start. An enabled Sunrise or Sunset window allows transmissions during that window even if Day and Night are both off. Outside those windows, the Pi uses Day or Night. If all four periods are off, the Pi waits.
+- **Day** and **Night** each have an **Allow transmissions** switch.
+- **Morning Gray Line** and **Evening Gray Line** each have a **Use this period** switch. Set **Sun’s Lower Angle (°)** and **Sun’s Upper Angle (°)** between −90 and +90, with up to three decimal places. The lower angle must be smaller. The period includes the lower limit and ends at the upper limit.
+
+The Pi checks the sun’s elevation at each scheduled start. An enabled gray-line window takes precedence over **Day** and **Night**, even when both are disabled. Outside those windows, the Pi uses **Day** or **Night**. If all four periods are disabled, the Pi waits.
 
 ### WSPR
 
@@ -35,7 +37,7 @@ While Advanced Scheduling is on, edit frequencies here. The default list in Sign
 
 A new period list copies the station’s band preferences. An existing list keeps its own preferences when the station defaults change. To follow the current station defaults again, clear the period list and choose **Save schedule**.
 
-For example, use `20m` for Day, `40m` for Night, and `30m` for both Sunrise and Sunset. Include the `m` in every band name. The entries `20`, `40`, and `30` mean hertz and fall below the transmitter range. To select a filter for one entry, use a value such as `20m@5H` if BCM GPIO5 is available and wired for active-high selection.
+For example, use `20m` for **Day**, `40m` for **Night**, and `30m` for both **Morning Gray Line** and **Evening Gray Line**. Include the `m` in every band name. The entries `20`, `40`, and `30` mean hertz and fall below the transmitter range. To select a filter for one entry, use a value such as `20m@5H` if BCM GPIO5 is available and wired for active-high selection.
 
 ### QRSS, FSKCW, and DFCW
 
@@ -49,7 +51,7 @@ With Advanced Scheduling on, **Station Status** shows the selected schedule, **T
 
 ### Correct a rejected schedule
 
-Keep the page open. Correct the highlighted entries, including any in periods that are off. The editor keeps invalid entries available for repair without requiring the period to transmit. If Advanced Scheduling is off, turn it back on to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Sunrise** and `evening` for **Sunset**. A WSPR slot number counts entries from 1, including skips. Use **Refresh** if the editor needs to reconnect, then review the retained values before choosing **Save schedule** again.
+Keep the page open. Correct the highlighted entries, including any in disabled periods. The editor keeps invalid entries available for repair without requiring the period to transmit. If Advanced Scheduling is off, turn it back on to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Morning Gray Line** and `evening` for **Evening Gray Line**. A WSPR slot number counts entries from 1, including skips. Use **Refresh** if the editor needs to reconnect, then review the retained values before choosing **Save schedule** again.
 
 ### Check an interrupted save
 

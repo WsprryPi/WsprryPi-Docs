@@ -88,13 +88,13 @@ For a storage or recovery hold, preserve the progress and transaction records. A
 
 ## Save schedule is disabled or the Pi rejected a schedule
 
-Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Scheduling**, including periods that are off. If necessary, turn **Advanced Scheduling** back on to reveal the errors.
+Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Scheduling**, including disabled periods. If necessary, turn **Advanced Scheduling** back on to reveal the errors.
 
 - **WSPR Frequencies** uses the same [frequency syntax](../User_Interface/Setup/Signal_Setup/wspr.md#frequencies) as Signal Setup. For the 20-, 40-, and 30-meter bands, enter `20m`, `40m`, and `30m`. Bare numbers are dial frequencies in hertz. Check any filter pin suffix against the selected Pi’s GPIO assignments.
 - For **CW Base Frequency (Hz)**, use a positive number with up to nine decimal places. Remove trailing fractional zeros.
-- For **Sunrise** or **Sunset**, check that the lower angle is below the upper angle. Both entries are in degrees.
+- For **Morning Gray Line** or **Evening Gray Line**, check that the lower angle is below the upper angle. Both entries are in degrees.
 
-If the Pi rejected the save, check the station log for details. The log identifies **Sunrise** as `morning` and **Sunset** as `evening`. For a WSPR list error, count slots from 1, including `0` skips. Correct the draft and choose **Save schedule** again. If **Schedule saved** appears but the settings did not reload, choose **Refresh**. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save). Reloading the page loses unsaved edits. Keep managed history and private state files intact. Preserve any storage or recovery error when requesting support.
+If the Pi rejected the save, check the station log for details. The log identifies **Morning Gray Line** as `morning` and **Evening Gray Line** as `evening`. For a WSPR list error, count slots from 1, including `0` skips. Correct the draft and choose **Save schedule** again. If **Schedule saved** appears but the settings did not reload, choose **Refresh**. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save). Reloading the page loses unsaved edits. Keep managed history and private state files intact. Preserve any storage or recovery error when requesting support.
 
 ## The Pi is missing scheduled transmissions
 
