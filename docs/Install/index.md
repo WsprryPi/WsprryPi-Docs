@@ -50,7 +50,7 @@ When ready, run the [full](#fresh-install) or [core-only](#core-only) command. I
 (before-conversion)=
 ## Move an existing installation to the new APT packages
 
-**Stop if WsprryPi manages your RP1 driver or you are unsure.** On RC.2.7 with managed RP1 2.0.6-1, keep both packages, hooks, and ownership records intact. Do not run the installer or upgrade either package. Contact the maintainer for help with this beta installation.
+**Stop if WsprryPi manages your RP1 driver or ownership is uncertain.** This includes RC.2.7 stations with managed RP1 2.0.6-1 and APT admission hooks. Do not upgrade either package, remove admission hooks, or run the installer. Leave the existing client, driver, and recovery tools installed. Preserve the hooks, receipts, and ownership records. A managed retirement procedure exists, but it has not been qualified for existing production stations. Contact the maintainer before attempting migration.
 
 Turn off **Transmit enabled** if the node must stay silent. Let active work finish, save changes, and resolve [interrupted updates](station_updates.md#interrupted-updates) and package holds before continuing.
 

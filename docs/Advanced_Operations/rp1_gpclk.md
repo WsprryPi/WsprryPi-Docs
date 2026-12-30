@@ -9,13 +9,15 @@
 
 ## After installation
 
+**Stop if WsprryPi manages your RP1 driver or ownership is uncertain.** Do not upgrade either package, remove admission hooks, or run the installer. Keep the existing client, driver, receipts, and recovery tools together. A managed retirement procedure exists, but it has not been qualified for existing production stations. Contact the maintainer before attempting migration.
+
 If the installer reported **RP1 installed**, restart the Pi before using GPIO output.
 
 ```bash
 sudo reboot
 ```
 
-If you skipped driver setup or have an existing station without the driver, [install it separately](#manual-rp1). Normal APT updates keep the driver and its supporting files up to date. Restart the Pi after a driver update.
+If you skipped driver setup or have an existing station without the driver, [install it separately](#manual-rp1). On stations with a standalone driver, normal APT updates keep the driver and its supporting files up to date. Restart the Pi after a driver update.
 
 (check-driver)=
 ## Check the driver

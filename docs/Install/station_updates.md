@@ -1,6 +1,6 @@
 # Node updates and recovery
 
-**Stop before any command if RP1 is managed or ownership is uncertain.** Keep the old client and recovery tools installed.
+**Stop before any command if RP1 is managed or ownership is uncertain.** Do not upgrade either package, remove admission hooks, or run the installer. Leave the existing client, driver, and recovery tools installed. Preserve the hooks, receipts, and ownership records. A managed retirement procedure exists, but it has not been qualified for existing production stations. Contact the maintainer before attempting migration.
 
 ## Ordinary updates
 
