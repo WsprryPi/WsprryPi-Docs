@@ -90,4 +90,4 @@ Management connections do not transfer schedule ownership. Each selected transmi
 
 ## Scheduling editor
 
-[Setup → Solar](../../User_Interface/Setup/Scheduling/index.md) manages the same target-owned scheduling and solar values through protected, revision-bound saves. **Save schedule** confirms the saved policy. Do not edit private authority or recovery files to bypass initialization, ownership, or unknown-operation holds. Disabled periods retain values and remain validated.
+[Setup → Solar](../../User_Interface/Setup/Scheduling/index.md) manages the same target-owned scheduling and solar values through protected, revision-bound saves. Valid changes save automatically. Wait for **Saved** to confirm the policy. Do not edit private authority or recovery files to bypass initialization, ownership, or unknown-operation holds. Disabled periods retain values and remain validated.

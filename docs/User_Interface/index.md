@@ -105,7 +105,7 @@ The clock at the right of the card header shows local time and UTC.
 
 The card body contains the page-specific controls and data. You may need to scroll to see all options. The layout is responsive and is intended to remain usable on both phones and desktop browsers.
 
-In ordinary Setup on **This Pi**, valid edits save automatically. Check the card header for the save result and any fields that need attention. For a paired Pi, select **Save this Pi’s settings** to save edits. On the [Solar](Setup/Scheduling/index.md) tab, choose **Save schedule** to apply changes. This leaves **Transmit** unchanged.
+In ordinary Setup on **This Pi**, valid edits save automatically. Check the card header for the save result and any fields that need attention. For a paired Pi, select **Save this Pi’s settings** to save edits. The [Solar](Setup/Scheduling/index.md) tab saves valid changes automatically on both local and paired Pis. Wait for **Saved** before leaving the tab. This leaves **Transmit** unchanged.
 
 Information related to each page follows.
 

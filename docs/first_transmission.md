@@ -35,7 +35,7 @@ WSPR frequency entries are USB dial frequencies. Their nominal RF center is 1,50
 
 ## Review the schedule
 
-Review [Setup → Solar](User_Interface/Setup/Scheduling/index.md) for the intended Pi. Leave **Enable Solar scheduling** off for this trial. If you change the policy, choose **Save schedule** and wait for confirmation. Keep **Transmit** off while configuring.
+Review [Setup → Solar](User_Interface/Setup/Scheduling/index.md) for the intended Pi. Leave **Enable Solar scheduling** off for this trial. If you change the policy, wait for **Saved** below the schedule. Keep **Transmit** off while configuring.
 
 ## Start and observe
 
