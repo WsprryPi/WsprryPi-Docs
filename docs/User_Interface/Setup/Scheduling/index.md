@@ -8,6 +8,8 @@ Upgrading a version 3 transmitter preserves its timing and frequency settings an
 
 ## Save a schedule
 
+Changes in **Scheduling** stay in a draft until you choose **Save schedule**. This lets you set the periods, angles, and frequencies together before the Pi uses them. The Pi continues to use its saved schedule while you edit.
+
 Before editing, check the selected Pi’s mode and grid in **Setup → Signal Setup**.
 
 - **This Pi** — Check **Station Identity → Grid Locator** and the signal mode. Wait for any changes to save.
@@ -39,13 +41,13 @@ The Pi checks the sun’s elevation at each scheduled start. An enabled gray-lin
 
 All four periods use **Frequency Profile**, [Random Offset](../Signal_Setup/wspr.md#random-offset), and [Planning Mode](../Signal_Setup/wspr.md#planning-mode) from **Signal Setup**, even with a separate frequency list for each period. On **This Pi**, wait for changes to save automatically. On a paired Pi, open **WSPR**, edit **Frequency Profile**, **Use Random Offset**, or **Planner Preference**, and choose **Save this Pi’s settings**.
 
-Edit the Basic frequency list in [Signal Setup](../Signal_Setup/wspr.md#wspr-transmission-plan) even while **Solar** is active. Leave a period’s **WSPR Frequencies** blank to use that list, including skips and band preferences. Enter a list in the period to override it. Both fields use the same [frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
+Clearing the Basic frequency list in [Signal Setup](../Signal_Setup/wspr.md#wspr-transmission-plan) saves `0` with either schedule type. This skips every Basic slot and every Solar slot that inherits the Basic list. Leave a period’s **WSPR Frequencies** blank to use that list, including skips and band preferences. Enter a list in the period to override it. Both fields use the same [frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
 
 To transmit only on 20 meters during the evening gray line, keep **Transmit** off while setting up the schedule.
 
 1. Select **Solar**, disable **Day**, **Night**, and **Morning Gray Line**, and enable **Evening Gray Line**. Enter `20m` in that period’s **WSPR Frequencies**.
 2. Choose **Save schedule** and wait for **Schedule saved**.
-3. In **Signal Setup**, clear the Basic frequency list and let the change save on **This Pi**, or choose **Save this Pi’s settings** on a paired Pi. With Solar saved, the web interface saves the blank list as `0`. Any period you later enable without its own list will skip its slots.
+3. In **Signal Setup**, clear the Basic frequency list and let the change save on **This Pi**, or choose **Save this Pi’s settings** on a paired Pi. Any period you later enable without its own list will skip its slots.
 4. Verify the saved settings before turning **Transmit** on.
 
 ![Solar schedule with only Evening Gray Line enabled, lower and upper angles of −6° and 6°, and 20m in WSPR Frequencies](solar-evening.png)
