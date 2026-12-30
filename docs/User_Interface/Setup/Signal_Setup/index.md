@@ -56,6 +56,6 @@ If your task concerns the RF output path or Raspberry Pi pins rather than signal
 
 ## Scheduling frequency inheritance
 
-[Advanced Scheduling](../Scheduling/index.md) shows the mode saved in Signal Setup. In WSPR mode, set **Frequency Profile**, **Random Offset**, and **Planning Mode** once in Signal Setup for all four periods. QRSS, FSKCW, and DFCW share one CW base frequency per period. Switching between WSPR and CW preserves the hidden overrides.
+[Solar scheduling](../Scheduling/index.md) shows the mode saved in Signal Setup. In WSPR mode, set **Frequency Profile**, **Random Offset**, and **Planning Mode** once in Signal Setup for all four periods. QRSS, FSKCW, and DFCW share one CW base frequency per period. Switching between WSPR and CW preserves the hidden overrides.
 
 Leave a period’s frequency field blank to use the selected Pi’s saved WSPR list and band preferences or its saved CW base. Enter a frequency override to change just that period.

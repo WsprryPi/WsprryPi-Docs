@@ -8,7 +8,7 @@ The planning preferences on this page belong to the **Pi host**. Pico member sta
 
 ## Station Identity
 
-Set your callsign and locator in **Station Identity**. [Advanced Scheduling](../Scheduling/index.md) uses this saved grid for sunrise and sunset in every Pi signal mode. For normal Type 1 WSPR messages, use a valid callsign of six characters or fewer. Enter a four- or six-character Maidenhead locator in **Grid Locator**. The Pi retains the station locator and encodes its first four characters in a Type 1 frame.
+Set your callsign and locator in **Station Identity**. [Solar scheduling](../Scheduling/index.md) uses this saved grid for sunrise and sunset in every Pi signal mode. For normal Type 1 WSPR messages, use a valid callsign of six characters or fewer. Enter a four- or six-character Maidenhead locator in **Grid Locator**. The Pi retains the station locator and encodes its first four characters in a Type 1 frame.
 
 For a callsign with an extension, a callsign longer than six characters, or a transmission that must report all six locator characters, use the examples below to identify the applicable message type or pair.
 
@@ -73,15 +73,19 @@ This should not make pairing invalid. Instead, when paired transmission is requi
 
 ## WSPR Transmission Plan
 
-With Basic Scheduling, the Pi repeats the saved list in order. With [Advanced Scheduling](../Scheduling/index.md), a period with a blank **WSPR Frequencies** field inherits this list, its skips, and its band preferences. A period with its own list keeps its own band preferences.
+With **Basic**, the Pi repeats the saved list in order. With [Solar scheduling](../Scheduling/index.md), a period with a blank **WSPR Frequencies** field inherits this list, its skips, and its band preferences. A period with its own list keeps its own band preferences.
 
-When **Advanced Scheduling** is on, the WSPR frequency list in Signal Setup is disabled. Edit period lists in **Setup → Scheduling**. To change the shared default without transmitting the basic list, turn **Transmit** off first. Turn off **Advanced Scheduling** and choose **Save schedule**. Edit the list in Signal Setup and wait for confirmation. Return to Scheduling, turn **Advanced Scheduling** back on, and save it before restoring **Transmit**.
+You can edit the Basic list while **Solar** is active. On **This Pi**, edit **Frequencies** and wait for autosave. On a paired Pi, edit **WSPR → Frequency** and choose **Save this Pi’s settings**. Changes apply to all periods that inherit the list.
 
-**Frequency Profile**, **Random Offset**, and **Planning Mode** apply to every [Advanced Scheduling period](../Scheduling/index.md#wspr), including periods with their own frequency lists.
+To use only period-specific frequencies, save **Solar** in **Setup → Scheduling** first. Then clear the Basic list in Signal Setup. The web interface saves it as `0`, so periods without their own list skip every slot. With **Basic** selected, enter a list or an explicit `0`. Switching back to Basic keeps the saved `0` until you replace it.
+
+![Editable Frequencies field showing 0 and the Solar scheduling hint for periods without a frequency list](solar-frequencies.png)
+
+**Frequency Profile**, **Random Offset**, and **Planning Mode** apply to every [Solar period](../Scheduling/index.md#wspr), including periods with their own frequency lists.
 
 ### Frequencies
 
-The local **Frequencies** field, the paired Pi’s **WSPR → Frequency** field, and **WSPR Frequencies** in Advanced Scheduling accept the same entries. Separate entries with spaces or commas. Keep each number, unit, and optional filter pin together.
+The local **Frequencies** field, the paired Pi’s **WSPR → Frequency** field, and **WSPR Frequencies** in Solar periods accept the same entries. Separate entries with spaces or commas. Keep each number, unit, and optional filter pin together.
 
 | Entry | Meaning |
 | --- | --- |

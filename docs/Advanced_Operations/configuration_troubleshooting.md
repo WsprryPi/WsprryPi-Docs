@@ -88,7 +88,7 @@ For a storage or recovery hold, preserve the progress and transaction records. A
 
 ## Save schedule is disabled or the Pi rejected a schedule
 
-Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Scheduling**, including disabled periods. If necessary, turn **Advanced Scheduling** back on to reveal the errors.
+Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Scheduling**, including disabled periods. If necessary, select **Solar** to reveal the errors.
 
 - **WSPR Frequencies** uses the same [frequency syntax](../User_Interface/Setup/Signal_Setup/wspr.md#frequencies) as Signal Setup. For the 20-, 40-, and 30-meter bands, enter `20m`, `40m`, and `30m`. Bare numbers are dial frequencies in hertz. Check any filter pin suffix against the selected Pi’s GPIO assignments.
 - For **CW Base Frequency (Hz)**, use a positive number with up to nine decimal places. Remove trailing fractional zeros.

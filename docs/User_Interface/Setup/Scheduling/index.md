@@ -13,14 +13,16 @@ Before editing, check the selected Pi’s mode and grid in **Setup → Signal Se
 - **This Pi** — Check **Station Identity → Grid Locator** and the signal mode. Wait for any changes to save.
 - **Paired Pi** — Choose **Read saved settings**. Check **Operation → Mode** and **WSPR → Grid Square**. If you edit them, choose **Save this Pi’s settings**.
 
-1. Open **Setup → Scheduling**. Leave **Advanced Scheduling** off for Basic Scheduling. WSPR repeats the frequency list in order. QRSS, FSKCW, and DFCW use the timing and frequency settings in Signal Setup.
-2. Turn on **Advanced Scheduling** to choose periods. Check the mode at the top, for example **Signal Setup mode: WSPR**. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Reopen **Scheduling** after saving the new mode.
+1. Open **Setup → Scheduling**. Under **Schedule type**, choose **Basic** to use Signal Setup throughout the day. WSPR repeats the frequency list in order. QRSS, FSKCW, and DFCW use the timing and frequency settings in Signal Setup. For Basic, skip to step 4.
+2. Choose **Solar** to set different frequencies or allow transmissions only during specific periods. Check the mode at the top, for example **Signal Setup mode: WSPR**. If the mode is wrong, resolve any unsaved scheduling edits before changing the mode in Signal Setup. Reopen **Scheduling** after saving the new mode.
 3. Expand each period you want to use, enable it, and enter any frequency overrides. Check all four headings and review the entries, including those in disabled periods.
-4. Choose **Save schedule** and wait for **Schedule saved**. The editor automatically reloads the settings from the selected Pi. Saving leaves **Transmit** and the boot setting unchanged.
+4. If you changed the schedule, choose **Save schedule** and wait for **Schedule saved**. The editor automatically reloads the settings from the selected Pi. Saving leaves **Transmit** and the boot setting unchanged.
 
 To abandon a draft, choose **Cancel**. This immediately requests the Pi’s saved settings without sending a save or asking for confirmation. A successful read replaces the scheduling draft, including invalid entries. If the read fails, the entries stay on the page. If the connection changed, reconnect and reopen **Scheduling** to verify the Pi before editing again.
 
-To return to Basic Scheduling, turn off **Advanced Scheduling** and choose **Save schedule**. The Pi keeps the period settings for later use.
+To return to **Basic**, check the list in Signal Setup first. If it contains only `0`, every WSPR slot will be skipped. Select **Basic** and choose **Save schedule**. The Pi keeps the Solar period settings for later use.
+
+![Schedule type set to Basic with instructions for editing WSPR frequencies in Signal Setup](basic.png)
 
 ## Solar periods and frequency inheritance
 
@@ -37,7 +39,16 @@ The Pi checks the sun’s elevation at each scheduled start. An enabled gray-lin
 
 All four periods use **Frequency Profile**, [Random Offset](../Signal_Setup/wspr.md#random-offset), and [Planning Mode](../Signal_Setup/wspr.md#planning-mode) from **Signal Setup**, even with a separate frequency list for each period. On **This Pi**, wait for changes to save automatically. On a paired Pi, open **WSPR**, edit **Frequency Profile**, **Use Random Offset**, or **Planner Preference**, and choose **Save this Pi’s settings**.
 
-While Advanced Scheduling is on, the default frequency list in Signal Setup is locked. Open a period and enter **WSPR Frequencies** to set its list. Leave the field blank to use the saved Signal Setup list, including skips and band preferences. Both editors use the same [WSPR frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
+Edit the Basic frequency list in [Signal Setup](../Signal_Setup/wspr.md#wspr-transmission-plan) even while **Solar** is active. Leave a period’s **WSPR Frequencies** blank to use that list, including skips and band preferences. Enter a list in the period to override it. Both fields use the same [frequency and filter pin syntax](../Signal_Setup/wspr.md#frequencies).
+
+To transmit only on 20 meters during the evening gray line, keep **Transmit** off while setting up the schedule.
+
+1. Select **Solar**, disable **Day**, **Night**, and **Morning Gray Line**, and enable **Evening Gray Line**. Enter `20m` in that period’s **WSPR Frequencies**.
+2. Choose **Save schedule** and wait for **Schedule saved**.
+3. In **Signal Setup**, clear the Basic frequency list and let the change save on **This Pi**, or choose **Save this Pi’s settings** on a paired Pi. With Solar saved, the web interface saves the blank list as `0`. Any period you later enable without its own list will skip its slots.
+4. Verify the saved settings before turning **Transmit** on.
+
+![Solar schedule with only Evening Gray Line enabled, lower and upper angles of −6° and 6°, and 20m in WSPR Frequencies](solar-evening.png)
 
 A new period list copies the station’s band preferences. An existing list keeps its own preferences when the station defaults change. To follow the current station defaults again, clear the period list and choose **Save schedule**.
 
@@ -59,7 +70,7 @@ Open [Operation](../../Operations/index.md) and check the selected Pi’s transm
 
 ### Correct a rejected schedule
 
-Keep the page open. Correct the highlighted entries, including any in disabled periods. The editor keeps invalid entries available for repair without requiring the period to transmit. If Advanced Scheduling is off, turn it back on to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Morning Gray Line** and `evening` for **Evening Gray Line**. A WSPR slot number counts entries from 1, including skips. If editing is paused, reconnect and reopen **Scheduling** in the same page. Review the retained entries before saving again.
+Keep the page open. Correct the highlighted entries, including any in disabled periods. The editor keeps invalid entries available for repair without requiring the period to transmit. If **Basic** is selected, switch to **Solar** to find the errors. If the Pi rejects a save, check the station log for details. The log uses `morning` for **Morning Gray Line** and `evening` for **Evening Gray Line**. A WSPR slot number counts entries from 1, including skips. If editing is paused, reconnect and reopen **Scheduling** in the same page. Review the retained entries before saving again.
 
 ### Check an interrupted save
 

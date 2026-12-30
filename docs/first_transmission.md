@@ -35,7 +35,7 @@ WSPR frequency entries are USB dial frequencies. Their nominal RF center is 1,50
 
 ## Review the schedule
 
-Review [Setup → Scheduling](User_Interface/Setup/Scheduling/index.md) for the intended Pi. Leave **Advanced Scheduling** off for this trial. If you change the policy, choose **Save schedule** and wait for confirmation. Keep **Transmit** off while configuring.
+Review [Setup → Scheduling](User_Interface/Setup/Scheduling/index.md) for the intended Pi. Select **Basic** for this trial. If you change the policy, choose **Save schedule** and wait for confirmation. Keep **Transmit** off while configuring.
 
 ## Start and observe
 
