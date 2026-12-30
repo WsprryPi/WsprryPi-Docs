@@ -6,7 +6,7 @@ The Pi keeps its schedule when **Transmit** is off. Turn **Transmit** on when yo
 
 Upgrading a version 3 transmitter preserves its timing and frequency settings and starts it with **Transmit** off.
 
-## Save a schedule
+## Configure a schedule
 
 On **This Pi** and a paired Pi, **Solar** saves valid changes automatically after you pause for 0.8 seconds. A saved change can affect the next eligible transmission. For example, if you enable **Evening Gray Line** with a blank frequency list and pause, the Pi can use the Basic list before you enter an override.
 
