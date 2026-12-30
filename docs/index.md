@@ -19,7 +19,7 @@ For an existing APT station, see [Updates and recovery](Install/station_updates.
 | Task | Where to go |
 | --- | --- |
 | Change station settings | Choose the [device](User_Interface/Setup/index.md), then configure [WSPR](User_Interface/Setup/Signal_Setup/wspr.md), [CW](User_Interface/Setup/Signal_Setup/cw.md), or the [transmitter output](User_Interface/Setup/Transmitter/index.md). |
-| Change when a station transmits | Open [Scheduling](User_Interface/Setup/Scheduling/index.md) to review, save, or enable the device’s schedule. |
+| Change when a station transmits | Open [Solar for a Pi or Scheduling for a Pico](User_Interface/Setup/Scheduling/index.md). |
 | Start, monitor, or stop output | Open [Operation](User_Interface/Operations/index.md). Use [Spots](User_Interface/Spots/index.md) to check reception reports. |
 | Investigate a problem | Check [Logs](User_Interface/Logs/index.md), then look up the symptom in [Configuration Troubleshooting](Advanced_Operations/configuration_troubleshooting.md) or [FAQ and Known Errors](FAQ/index.md). |
 | Maintain or recover a station | Use [Maintenance](User_Interface/Maintenance/index.md) for a test tone, update checks, or repair. See [Backup and restore](User_Interface/Maintenance/backup_restore.md) for saved station data. |

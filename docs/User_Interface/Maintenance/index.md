@@ -12,7 +12,7 @@ Opening Setup leaves the station settings unchanged. When you pause after an edi
 
 Stay on Setup while the Pi confirms the save and finishes startup. Afterward, ordinary station edits save automatically and the Maintenance controls become available. **Transmit** stays off until you enable it on **Operation**.
 
-Updates and configuration resets retain the installation's scheduling history. If established history is missing or damaged, the page opens read-only recovery; it cannot use initial setup or Reset to bypass that condition. Review the saved schedule under [Setup → Scheduling](../Setup/Scheduling/index.md).
+Updates and configuration resets retain the installation's scheduling history. If established history is missing or damaged, the page opens read-only recovery; it cannot use initial setup or Reset to bypass that condition. Review the saved schedule under [Setup → Solar](../Setup/Scheduling/index.md).
 
 ## Controller access
 

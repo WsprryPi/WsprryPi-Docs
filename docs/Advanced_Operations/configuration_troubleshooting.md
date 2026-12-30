@@ -78,7 +78,7 @@ After an unconfirmed save or stop, read authoritative current status and review 
 
 ## The Pi is waiting to transmit
 
-After an upgrade, check the saved schedule under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md). Turn **Transmit** on from Operation when the station is ready. If the Pi reports a storage or output error, preserve its settings and history while resolving the reported fault.
+After an upgrade, check the saved schedule under [Setup → Solar](../User_Interface/Setup/Scheduling/index.md). Turn **Transmit** on from Operation when the station is ready. If the Pi reports a storage or output error, preserve its settings and history while resolving the reported fault.
 
 Read the target's current settings and status separately. A saved policy does not establish active output. Complete transmitter setup and verify that Transmit is on. A solar wait keeps the saved output selection. After a lost reply, recover the original receipt and read authoritative settings before another action.
 
@@ -88,7 +88,7 @@ For a storage or recovery hold, preserve the progress and transaction records. A
 
 ## Save schedule is disabled or the Pi rejected a schedule
 
-Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Scheduling**, including disabled periods. If necessary, select **Solar** to reveal the errors.
+Keep the page open to preserve the draft. **Save schedule** requires a change, a writable connection, and valid entries. Check the highlighted fields in **Setup → Solar**, including disabled periods. If necessary, turn on **Enable Solar scheduling** to reveal the errors.
 
 - **WSPR Frequencies** uses the same [frequency syntax](../User_Interface/Setup/Signal_Setup/wspr.md#frequencies) as Signal Setup. For the 20-, 40-, and 30-meter bands, enter `20m`, `40m`, and `30m`. Bare numbers are dial frequencies in hertz. Check any filter pin suffix against the selected Pi’s GPIO assignments.
 - For **CW Base Frequency (Hz)**, use a positive number with up to nine decimal places. Remove trailing fractional zeros.
@@ -96,7 +96,7 @@ Keep the page open to preserve the draft. **Save schedule** requires a change, a
 
 If the Pi rejected the save, check the station log for details. The log identifies **Morning Gray Line** as `morning` and **Evening Gray Line** as `evening`. For a WSPR list error, count slots from 1, including `0` skips. Correct the draft and choose **Save schedule** again.
 
-After a confirmed save, the editor reloads the saved schedule automatically. If **Schedule saved** appears but the settings did not reload, reconnect and reopen **Scheduling** without repeating the save. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save).
+After a confirmed save, the editor reloads the saved schedule automatically. If **Schedule saved** appears but the settings did not reload, reconnect and reopen **Solar** without repeating the save. If the result is unconfirmed, choose **Check save status** and follow [the recovery steps](../User_Interface/Setup/Scheduling/index.md#check-an-interrupted-save).
 
 Use **Cancel** only to abandon scheduling edits. It replaces the draft with saved settings as soon as the read succeeds, without asking for confirmation. Reloading the browser page loses unsaved edits. Keep managed history and private state files intact. Preserve any storage or recovery error when requesting support.
 
@@ -104,7 +104,7 @@ Use **Cancel** only to abandon scheduling edits. It replaces the draft with save
 
 If initial setup is pending on the local Pi, follow **Review initial settings** to Setup, and correct any fields marked invalid. Setup saves valid edits automatically. If the save is unconfirmed, select **Check saved result** on Setup. Once the Pi confirms the save and finishes startup, transmission stays off until enabled on **Operation**.
 
-Check **Transmit** on the Pi’s Operation page and resolve any reported ownership hold before enabling transmission. To change the saved schedule, choose **Save schedule** under [Setup → Scheduling](../User_Interface/Setup/Scheduling/index.md) and wait for confirmed readback. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
+Check **Transmit** on the Pi’s Operation page and resolve any reported ownership hold before enabling transmission. To change the saved schedule, choose **Save schedule** under [Setup → Solar](../User_Interface/Setup/Scheduling/index.md) and wait for confirmed readback. For solar holds, check the target’s saved locator and clock observation; browser location and timezone cannot repair a target prerequisite. After a lost reply, check the original operation rather than repeat a save. Keep the draft during a conflict, disconnect, or busy response.
 
 ## Wsprry Insights observations are missing
 

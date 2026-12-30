@@ -105,7 +105,7 @@ The clock at the right of the card header shows local time and UTC.
 
 The card body contains the page-specific controls and data. You may need to scroll to see all options. The layout is responsive and is intended to remain usable on both phones and desktop browsers.
 
-In ordinary Setup on **This Pi**, valid edits save automatically. Check the card header for the save result and any fields that need attention. For a paired Pi, select **Save this Pi’s settings** to save edits. [Scheduling](Setup/Scheduling/index.md) has separate controls to save a policy and enable the saved schedule.
+In ordinary Setup on **This Pi**, valid edits save automatically. Check the card header for the save result and any fields that need attention. For a paired Pi, select **Save this Pi’s settings** to save edits. On the [Solar](Setup/Scheduling/index.md) tab, choose **Save schedule** to apply changes. This leaves **Transmit** unchanged.
 
 Information related to each page follows.
 
@@ -117,4 +117,4 @@ For a selected Pico, **Native schedule safety** provides **Read device status**,
 
 If stop is refused or its reply is lost, output is unknown. Read stop status; do not replay the mutation. If management is unavailable, use the Pico’s local USB Console recovery procedure. Draft settings remain separate from stop.
 
-See [Fleet setup](Setup/index.md#pi-and-pico-fleet-setup) for management connections and [Setup → Scheduling](Setup/Scheduling/index.md) to review and enable the selected device’s schedule.
+See [Fleet setup](Setup/index.md#pi-and-pico-fleet-setup) for management connections and [Solar for a Pi or Scheduling for a Pico](Setup/Scheduling/index.md) to review the selected device’s schedule.

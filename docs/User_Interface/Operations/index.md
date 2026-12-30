@@ -88,4 +88,4 @@ With **This Pi (controller)** selected, the card shows this Pi’s current state
 
 ## Device-owned scheduling
 
-Use [Setup → Scheduling](../Setup/Scheduling/index.md) for the selected Pi’s schedule and solar policy. Verify the execution owner and output destination there. Turning Transmit off prevents the next transmission. Transmit and immediate Stop remain separate controls; a disconnected observation cannot establish that output stopped.
+Use [Setup → Solar](../Setup/Scheduling/index.md) for the selected Pi’s schedule and solar policy. Verify the execution owner and output destination there. Turning Transmit off prevents the next transmission. Transmit and immediate Stop remain separate controls; a disconnected observation cannot establish that output stopped.

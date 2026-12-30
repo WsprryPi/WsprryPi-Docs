@@ -7,7 +7,7 @@ On a transmitter installation, **This Pi · local settings** opens the local set
 The Setup tabs appear in this order.
 
 - [Signal Setup](Signal_Setup/index.md): local WSPR/CW settings, or the selected Pico's station progress and station defaults.
-- [Scheduling](Scheduling/index.md): the selected Pi’s saved schedule and solar policy, or the Pico’s supported independent recurrence controls.
+- [Solar](Scheduling/index.md) controls the selected Pi’s solar periods. For a Pico, the tab is **Scheduling** and shows its independent recurrence controls.
 - [Transmitter](Transmitter/index.md): the selected device's supported output settings. Pico amplifier timing, drive, filters, and Si5351 have explicit actions.
 - [Device I/O](Pi_IO/index.md): local Pi pins, or Pico connections, logging, and the complete RF-engine, pin, and GPS plan.
 - **Fleet**: device discovery and saved management connection profiles.
@@ -41,9 +41,9 @@ Use [Operations → Device](../Operations/index.md#manage-another-transmitter) f
 
 ### Edit a paired Pi
 
-Select the verified Pi under **Device**, confirm its identity, and use **Read saved settings**. Its settings appear under the existing Signal Setup, Transmitter, and Device I/O tabs. Changes stay in that Pi’s browser draft until you select **Save this Pi’s settings**; switching tabs does not save them. Use the separate [Scheduling](Scheduling/index.md) tab for its schedule and solar policy.
+Select the verified Pi under **Device**, confirm its identity, and use **Read saved settings**. Its settings appear under the existing Signal Setup, Transmitter, and Device I/O tabs. Changes stay in that Pi’s browser draft until you select **Save this Pi’s settings**; switching tabs does not save them. Use the separate [Solar](Scheduling/index.md) tab for its schedule and solar policy.
 
-Switching devices retains each Pi’s draft, including an invalid entry. For the paired Pi’s general settings, **Discard draft and read again** asks before replacing the draft with saved values. In **Scheduling**, **Cancel** replaces only the scheduling draft when the read succeeds, without asking for confirmation. These drafts remain in the open browser page; resolve needed entries before reloading or closing it.
+Switching devices retains each Pi’s draft, including an invalid entry. For the paired Pi’s general settings, **Discard draft and read again** asks before replacing the draft with saved values. In **Solar**, **Cancel** replaces only the scheduling draft when the read succeeds, without asking for confirmation. These drafts remain in the open browser page; resolve needed entries before reloading or closing it.
 
 After a lost save reply, use **Check earlier request**. This checks the accepted operation without resending the save. If its outcome remains unknown, read current settings for review and use **I reviewed these settings** only after comparing them with your retained draft. Review allows a later deliberate change; it does not assert that the earlier save succeeded. Changed ownership, boot, or unavailable management pauses saving until a fresh verified read.
 

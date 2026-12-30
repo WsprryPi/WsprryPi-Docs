@@ -73,11 +73,11 @@ This should not make pairing invalid. Instead, when paired transmission is requi
 
 ## WSPR Transmission Plan
 
-The Basic frequency list is editable with either **Basic** or [**Solar**](../Scheduling/index.md) selected. On **This Pi**, edit **Frequencies** and wait for autosave. On a paired Pi, edit **WSPR → Frequency** and choose **Save this Pi’s settings**.
+The Basic frequency list is editable whether [Solar scheduling](../Scheduling/index.md) is on or off. On **This Pi**, edit **Frequencies** and wait for autosave. On a paired Pi, edit **WSPR → Frequency** and choose **Save this Pi’s settings**.
 
-**Clearing the Basic list saves `0`.** The web interface treats spaces alone the same way. With **Basic** selected, the Pi skips every WSPR slot until you enter a frequency. With **Solar** selected, only periods with their own frequencies can transmit. Clearing the list leaves **Transmit** unchanged.
+**Clearing the Basic list saves `0`.** The web interface treats spaces alone the same way. With Solar scheduling off, the Pi skips every WSPR slot until you enter a frequency. With Solar scheduling on, only periods with their own frequencies can transmit. Clearing the list leaves **Transmit** unchanged.
 
-![Blank Frequencies field accepted in Basic mode, with a hint that it saves as 0](basic-frequencies.png)
+![Blank Frequencies field accepted with Solar scheduling off, with a hint that it saves as 0](basic-frequencies.png)
 
 Leaving **WSPR Frequencies** blank inside a Solar period has a different effect. That period inherits the saved Basic list, including its skips and band preferences. A period with its own list keeps its own band preferences.
 
