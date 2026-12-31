@@ -4,7 +4,9 @@ The backend owns authoritative SQLite state for supported local configuration an
 
 ## One-time migration
 
-The SQLite implementation imports an existing INI once and retains the original as a `.sqlite-migrated` backup. The installer performs state admission and migration. After migration, changing the old INI does not change saved or active settings: there is no INI watcher, autosave, restart import, or fallback. Active `-i` / `--ini-file` startup is rejected. Preserve the migration backup and established application state.
+On eligible installations, the installer imports the existing INI into SQLite once. Successful migration removes the original INI without making an automatic backup. To keep the file, make a separate, protected copy before running the installer.
+
+Preserve the established application state. After migration, changes to an INI file have no effect on saved or active settings. WsprryPi does not watch or autosave the INI, import it on restart, or use it as a fallback. Active `-i` / `--ini-file` startup is rejected.
 
 Unknown migration fields are reported rather than activated. Use the exact canonical casing of supported names; an incorrectly cased replacement for a supported key is refused. Do not remove state directories to force migration again. An established database that is missing or corrupt requires recovery, not fresh initialization.
 

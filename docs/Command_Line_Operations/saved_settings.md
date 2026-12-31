@@ -92,7 +92,7 @@ Passphrases must not appear in arguments, environment variables, or shell histor
 
 ## Resume interrupted initial state admission
 
-The installer checks an existing state root and refuses incomplete or damaged state; it does not guess whether to initialize or migrate again. If installation was interrupted during the first state admission, keep the compatible executable, application root, `.prepare` staging, migration backup, and original installer log. Keep the backend stopped while resuming this operation. An admitted restore job uses its own status/resume workflow above, not these commands.
+The installer checks an existing state root and refuses incomplete or damaged state; it does not guess whether to initialize or migrate again. If installation was interrupted during the first state admission, keep the compatible executable, application root, `.prepare` staging, and original installer log. Keep the backend stopped while resuming this operation. An admitted restore job uses its own status/resume workflow above, not these commands.
 
 Resume only when the original operation (INI migration or fresh initialization), role, and absolute paths are known from the installation context. The installer log may not contain the inner admission command; do not infer the operation from a missing database or guess between the two commands. Repeat only the known original operation. For the standard Pi installation, an interrupted migration from the standard original INI uses:
 
@@ -102,7 +102,7 @@ sudo wsprrypi --migrate-state \
   --ini-source /usr/local/etc/wsprrypi.ini
 ```
 
-Keep the original `--ini-source` path even if retirement already moved that file to its `.sqlite-migrated` backup. The backend resumes its admitted private snapshot; do not recreate or edit the old INI to make the command succeed. Earlier preparation still requires the unchanged original source. A mismatch remains a refusal requiring investigation.
+Use the original absolute `--ini-source` path even if migration has already removed the file. At that stage, the backend resumes from its private snapshot. Earlier preparation still requires the unchanged original INI. Do not recreate or edit the file to force recovery. If the backend reports a mismatch, stop and investigate.
 
 For an interrupted fresh initialization, repeat its original `--initialize-state --state-directory /absolute/original/state` command instead. Preserve `--controller-only` if it was part of either original operation. These commands validate and resume the existing admission; they are not permission to create replacement state for an established installation. Do not switch operation, remove generations, or select another directory to bypass an error.
 
